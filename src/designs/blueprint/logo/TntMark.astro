@@ -1,0 +1,61 @@
+---
+// The club mark as inline SVG, built from stroked centerlines (mark.ts) so it can animate.
+// Groups: .outline (brain), .circuits, .stem, .letters (T-N-T or trident), .nodes (rings).
+import { MARKS, RING_R } from './mark';
+import { look as getLook } from './looks';
+import { LOGO_MARK, LOGO_LOOK } from './config';
+import './logo.css';
+
+interface Props { mark?: string; look?: string; dark?: boolean; small?: boolean; class?: string; title?: string; [k: string]: unknown }
+const { mark = LOGO_MARK, look = LOGO_LOOK, dark = false, small = false, class: cls = '', title, ...rest } = Astro.props;
+const g = MARKS[mark] ?? MARKS.tnt;
+const L = getLook(look);
+const order = ['outline', 'circuits', 'stem', 'letters'] as const;
+const uid = 'lm' + Math.random().toString(36).slice(2, 8);
+const [vx, vy, vw, vh] = g.viewBox;
+// geometric marks carry their own stroke + ring size; looks scale relative to the traced mark (55 / 50)
+const scale = g.sw ? `--lm-s:${(g.sw / 55).toFixed(4)};--lm-rs:${((g.r ?? 50) / 50).toFixed(4)}` : undefined;
+// badges: a disc or rounded square around the mark
+const B = L.badge === 'circle'
+  ? { cx: vx + vw / 2, cy: vy + vh / 2 + 10, r: 860 }
+  : { x: vx - 170, y: vy - 250, w: vw + 340, h: vw + 340, rx: 360 };
+const viewBox = L.badge
+  ? (L.badge === 'circle' ? `${B.cx - B.r} ${B.cy - B.r} ${B.r * 2} ${B.r * 2}` : `${B.x} ${B.y} ${B.w} ${B.h}`)
+  : `${vx} ${vy} ${vw} ${vh}`;
+---
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox={viewBox}
+  class:list={['logo-mark', `lm-look-${L.id}`, `lm-mark-${mark}`, { 'logo-dark': dark, 'logo-small': small }, cls]}
+  fill="none"
+  stroke-linecap={g.cap ?? 'round'}
+  stroke-linejoin={g.join ?? 'round'}
+  style={scale}
+  role={title ? 'img' : undefined}
+  aria-label={title}
+  aria-hidden={title ? undefined : 'true'}
+  focusable="false"
+  {...rest}
+>
+  {L.badge === 'circle' && <circle class="lm-badge" cx={B.cx} cy={B.cy} r={B.r} />}
+  {L.badge === 'square' && <rect class="lm-badge" x={B.x} y={B.y} width={B.w} height={B.h} rx={B.rx} />}
+  {L.fill && <path class="lm-fill" d={g.fill} />}
+  {L.knock && <clipPath id={uid}><path d={g.fill} /></clipPath>}
+  {order.map((k) => (
+    <g class={k}>{g.groups[k].map((p) => <path class={p.id} pathLength="1" d={p.d} />)}</g>
+  ))}
+  {L.knock && (
+    <g class="lm-inside" clip-path={`url(#${uid})`}>
+      <g class="stem">{g.groups.stem.map((p) => <path pathLength="1" d={p.d} />)}</g>
+    </g>
+  )}
+  <g class="nodes">
+    {g.nodes.map((n) => <circle class={`${n.id} node-${n.kind}`} cx={n.x} cy={n.y} r={g.r ?? RING_R} />)}
+  </g>
+  {L.engrave && (
+    <g class="lm-inset">
+      {order.map((k) => <g class={k}>{g.groups[k].map((p) => <path pathLength="1" d={p.d} />)}</g>)}
+      <g class="nodes">{g.nodes.map((n) => <circle class={`node-${n.kind}`} cx={n.x} cy={n.y} r={g.r ?? RING_R} />)}</g>
+    </g>
+  )}
+</svg>

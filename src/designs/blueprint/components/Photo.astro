@@ -1,0 +1,30 @@
+---
+// A club photo from the officers' Drive, in its own colours. No caption: the alt text
+// describes it, and the copy around it does the talking.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+const files = import.meta.glob<{ default: ImageMetadata }>('../img/drive/*.jpg', { eager: true });
+interface Props {
+  file: string;
+  alt: string;
+  wide?: boolean;
+  tall?: boolean;
+  position?: string;
+  eager?: boolean;
+  sizes?: string;
+}
+const { file, alt, wide = false, tall = false, position, eager = false, sizes } = Astro.props;
+const src = files[`../img/drive/${file}`]?.default;
+if (!src) throw new Error(`Blueprint photo not found: ${file}`);
+---
+<figure class:list={['bp-photo', { 'bp-photo-wide': wide, 'bp-photo-tall': tall }]} data-reveal>
+  <Image
+    src={src}
+    alt={alt}
+    widths={wide ? [800, 1280, 1920, 2560] : [640, 960, 1400, 1800, 2400]}
+    quality={88}
+    sizes={sizes ?? (wide ? '(max-width: 760px) 92vw, 84vw' : '(max-width: 760px) 92vw, 52vw')}
+    loading={eager ? 'eager' : 'lazy'}
+    style={position ? `object-position: ${position}` : undefined}
+  />
+</figure>

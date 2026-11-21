@@ -1,0 +1,32 @@
+---
+import Photo from '../designs/blueprint/components/Photo.astro';
+import Layout from '../designs/blueprint/components/Layout.astro';
+import PageHead from '../designs/blueprint/components/PageHead.astro';
+import NextPage from '../designs/blueprint/components/NextPage.astro';
+import { page, programs } from '../designs/blueprint/pages';
+const p = page('programs');
+---
+<Layout title="Programs" current="programs">
+  <section class="sg-chapter">
+    <div class="sg-wrap">
+      <PageHead p={p} />
+      <ol class="sg-programs">
+        {programs.map((g) => (
+          <li data-reveal>
+            <a href={g.href}>
+              <span class="pg-n">{g.n}</span>
+              <span class="pg-t">{g.title}<em>{g.em}</em></span>
+              <span class="pg-b">{g.body}</span>
+              <span class="pg-l">{g.link} <span aria-hidden="true">↗</span></span>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <div class="bp-photos bp-photo-row">
+        <Photo file="eeg-bootcamp-fall-2026-crowd.jpg" sizes="(max-width: 760px) 92vw, 42vw" alt="Students on their feet at the Fall 2026 EEG bootcamp, the title slide on the screen behind them." />
+        <Photo file="cntc-2026-poster-showcase.jpg" sizes="(max-width: 760px) 92vw, 42vw" alt="Four members grin beside their sEMG prosthetic hand poster and robotic hand at the California Neurotechnology Conference 2026." />
+      </div>
+    </div>
+  </section>
+  <NextPage slug="programs" />
+</Layout>

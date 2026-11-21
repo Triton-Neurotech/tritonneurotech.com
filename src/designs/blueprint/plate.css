@@ -1,0 +1,675 @@
+/* Blueprint: Living Network's plate (hero, type, figure captions) printed the other way
+   round, Prussian-blue ink on cream stock. Loaded after signal.css, so these tokens win. */
+
+:root {
+  --paper: #f3eee2;
+  --paper-2: #ebe5d6;
+  --paper-blue: #e4e7e6;
+  --blue: #1b416c;
+  --ink: var(--blue);
+  --text: #2c4f77;
+  --ink-2: #3f5f86;
+  --ink-3: #566f8f;
+  --muted: #5b7391;
+  --blue-mid: #6b8bb2;
+  --pink: #d9488f;
+  --pink-text: #b13a77;
+  --acc: #d9488f;
+  --trace: rgba(27, 65, 108, 0.8);
+  --rule: rgba(27, 65, 108, 0.22);
+  --rule-soft: rgba(27, 65, 108, 0.1);
+  --line: rgba(27, 65, 108, 0.6);
+
+  /* Living Network's two faces: Old Standard for display, Source Serif for reading */
+  --display: 'Old Standard TT', 'Bodoni 72', 'Didot', Georgia, serif;
+  --sans: var(--display);
+  --serif: var(--display);
+  --read: 'Source Serif 4', 'Iowan Old Style', Georgia, serif;
+  --mono: 'Source Serif 4', 'Iowan Old Style', Georgia, serif;
+
+  /* fine paper fibre, in blue pigment on the cream */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .25 0 0 0 0 .42 0 0 -1.6 0 .78'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+
+  --col-l: var(--m);
+  --col-r: var(--m);
+}
+
+body.sg {
+  background: var(--grain), var(--paper);
+  background-size: 240px 240px, auto;
+  color: var(--text);
+  font-family: var(--read);
+  font-size: 19px;
+  font-weight: 400;
+  font-optical-sizing: auto;
+  font-feature-settings: normal;
+}
+.sg em {
+  font-family: var(--display);
+  font-style: italic;
+  letter-spacing: 0;
+}
+.sg ::selection {
+  background: #f1cfe0;
+}
+
+/* ---------- nav: Living Network's, on cream ---------- */
+.sg-nav {
+  height: 64px;
+}
+.sg-brand {
+  font: 400 19px/1 var(--display) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  gap: 10px;
+}
+.sg-brand svg {
+  width: 26px !important;
+  height: 26px !important;
+  stroke: none !important;
+}
+.sg-nav-links a {
+  font: 500 16.5px/1 var(--read) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+.sg-nav-cta {
+  border-radius: 2px !important;
+  background: transparent !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--ink) !important;
+  padding: 9px 14px 10px !important;
+}
+.sg-nav-cta:hover {
+  border-color: var(--pink) !important;
+  color: var(--pink-text) !important;
+}
+
+/* ---------- hero: fig. 1 ---------- */
+.hero {
+  --hero-b: clamp(56px, 11vh, 120px);
+  position: relative;
+  min-height: max(640px, 100svh);
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: pan-y;
+  /* follows the palette: a whisper of the ink toward the edges */
+  background: radial-gradient(120% 95% at 62% 45%, var(--paper) 0%, var(--paper) 55%, color-mix(in srgb, var(--paper) 95%, var(--ink)) 100%);
+}
+.culture {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.culture canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.nn-sharp {
+  /* a lighter print than Living Network's: the copy stays the focus */
+  opacity: 0.62;
+}
+/* the deeper layers: drawn once, drift with pointer and scroll (network.ts sets size/transform) */
+.culture .nn-deep,
+.culture .nn-far,
+.culture .nn-dof {
+  opacity: 0;
+  transition: opacity 2.4s ease;
+  will-change: transform;
+}
+.is-ready .nn-deep {
+  opacity: 0.7;
+}
+.is-ready .nn-far {
+  opacity: 0.75;
+}
+.is-ready .nn-dof {
+  opacity: 0.8;
+}
+.nn-bloom {
+  display: none;
+}
+.culture:not(.is-ready) {
+  opacity: 0;
+}
+/* specimen labels and laminar rules (positioned by network.ts) */
+.nn-deco {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+.is-grown .nn-deco {
+  opacity: 1;
+}
+.nn-label {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font: italic 400 14px/1.2 var(--read);
+  color: var(--ink-3);
+  background: color-mix(in srgb, var(--paper) 80%, transparent);
+  padding: 1px 4px;
+}
+.nn-label-r {
+  transform: none;
+  font: 600 13px/1.2 var(--read);
+  letter-spacing: 0.04em;
+}
+.nn-lamina {
+  position: absolute;
+  height: 0;
+  border-top: 1px dashed color-mix(in srgb, var(--ink) 18%, transparent);
+}
+/* the copy has its own clear zone (nothing grows there), so the plate only needs to fade
+   out under the nav and into the page below */
+.scope-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(0deg, var(--paper) 0%, color-mix(in srgb, var(--paper) 0%, transparent) 12%);
+}
+.scope-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 110px;
+  background: linear-gradient(color-mix(in srgb, var(--paper) 92%, transparent), color-mix(in srgb, var(--paper) 0%, transparent));
+}
+
+/* Fig. 1: placed by main.ts in a clear spot the culture picks (hidden if there is none) */
+.fig1 {
+  position: absolute;
+  z-index: 3;
+  margin: 0;
+  font: 400 15px/1.45 var(--read);
+  color: var(--ink-3);
+  pointer-events: none;
+  text-wrap: balance;
+}
+.fig1 .sc {
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.fig1[hidden] {
+  display: none;
+}
+
+.hero-copy {
+  position: absolute;
+  z-index: 4;
+  left: var(--col-l);
+  /* sits low on ordinary screens, drifts toward the middle on very tall ones */
+  bottom: max(var(--hero-b), calc(50svh - 340px));
+  width: min(640px, calc(100% - 2 * var(--col-l)));
+}
+/* landscape: keep the copy to a column so the culture has room beside it */
+@media (min-width: 900px) and (min-aspect-ratio: 5/4) {
+  .hero-copy {
+    width: min(560px, 40vw);
+  }
+
+}
+.kicker {
+  font: 500 17px/1.4 var(--read);
+  letter-spacing: 0.01em;
+  color: var(--ink-2);
+  margin-bottom: 14px !important;
+}
+.hero h1 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(3.3rem, 9vw, 8.2rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+.hero h1 em {
+  display: block;
+  font-style: italic;
+  letter-spacing: -0.02em;
+}
+.h1-rule {
+  display: block;
+  width: min(360px, 70%);
+  height: 4px;
+  margin: 0 0 22px;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+.lede {
+  font-size: clamp(18px, 1.5vw, 21px);
+  line-height: 1.6;
+  color: var(--text);
+  max-width: 32em;
+  margin-bottom: 26px !important;
+}
+.btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 20px 11px;
+  border-radius: 2px;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font: 500 17px/1 var(--read);
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  transition: border-color 0.25s, background 0.25s, color 0.25s;
+}
+.btn:hover {
+  border-color: var(--pink);
+  color: var(--pink-text);
+}
+.btn-ink {
+  background: var(--ink);
+  color: var(--paper);
+}
+.btn-ink:hover {
+  background: var(--pink-text);
+  border-color: var(--pink-text);
+  color: #fff;
+}
+.hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px !important;
+  font: italic 400 17px/1.4 var(--read);
+  color: var(--muted);
+}
+.hint-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pink);
+  box-shadow: 0 0 0 0 rgba(217, 72, 143, 0.4);
+  animation: ping 2.2s var(--ease) 3.2s 3;
+}
+@keyframes ping {
+  0% { box-shadow: 0 0 0 0 rgba(217, 72, 143, 0.4); }
+  80%, 100% { box-shadow: 0 0 0 12px rgba(217, 72, 143, 0); }
+}
+.hint-coarse {
+  display: none;
+}
+@media (pointer: coarse) {
+  .hint-fine { display: none; }
+  .hint-coarse { display: inline; }
+}
+
+.js .hero-copy > * {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: rise 0.9s var(--ease) forwards;
+}
+.js .hero-copy > :nth-child(1) { animation-delay: 0.2s; }
+.js .hero-copy > :nth-child(2) { animation-delay: 0.3s; }
+.js .hero-copy > :nth-child(3) { animation-delay: 0.5s; }
+.js .hero-copy > :nth-child(4) { animation-delay: 0.5s; }
+.js .hero-copy > :nth-child(5) { animation-delay: 0.6s; }
+.js .hero-copy > :nth-child(6) { animation-delay: 1.8s; }
+@keyframes rise {
+  to { opacity: 1; transform: none; }
+}
+.js .fig1 {
+  opacity: 0;
+  animation: fade 1.2s ease 1.6s forwards;
+}
+@keyframes fade {
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .hero-copy > *,
+  .js .fig1 {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.cursor {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.cursor::before {
+  content: '';
+  position: absolute;
+  left: -22px;
+  top: -22px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--ink) 45%, transparent);
+  background:
+    linear-gradient(var(--ink), var(--ink)) 50% 0 / 1px 7px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) 50% 100% / 1px 7px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) 0 50% / 7px 1px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) 100% 50% / 7px 1px no-repeat;
+  opacity: 0.6;
+}
+.cursor.is-on {
+  opacity: 1;
+}
+
+@media (max-width: 760px) {
+  /* phones: the copy flows under a reserved band for the culture, whatever the screen height */
+  .hero {
+    --hero-b: 40px;
+    min-height: 0;
+    padding: calc(64px + clamp(270px, 80vw, 440px)) 0 48px;
+  }
+  .hero .hero-copy {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    margin-left: var(--col-l);
+  }
+  .hero-copy {
+    left: var(--col-l);
+    width: calc(100% - 2 * var(--col-l));
+  }
+  .hero h1 {
+    font-size: clamp(3rem, 15vw, 4.4rem);
+  }
+}
+
+/* ---------- the trace, leaving the plate ---------- */
+.sg-trace {
+  z-index: 2;
+  mix-blend-mode: normal; /* multiply over the full page height cost a blend pass every scroll frame */
+}
+.sg-trace path {
+  stroke: var(--trace);
+  stroke-width: 1.8;
+}
+.sg-trace path.spike {
+  stroke: var(--pink);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  opacity: 0;
+}
+.sg-trace path.spike.go {
+  animation: spike 1.5s cubic-bezier(0.35, 0, 0.6, 1) forwards;
+}
+@keyframes spike {
+  0% { stroke-dashoffset: 56; opacity: 1; }
+  85% { opacity: 1; }
+  100% { stroke-dashoffset: calc(-1px * var(--len)); opacity: 0; }
+}
+.sg-trace text {
+  font-family: var(--read);
+  font-style: italic;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ---------- Signal's chapters, set in Living Network's faces ---------- */
+.sg .btn-ink {
+  color: var(--paper);
+}
+.sg .btn-ink:hover {
+  color: #fff;
+}
+.sg .btn {
+  text-decoration: none;
+}
+/* display: Old Standard at its natural weight, never synthesised heavy */
+.sg-ch-title,
+.sg-figures b,
+.pg-t,
+.sg-tracks b,
+.sg-card-title,
+.sg-dispatch h3,
+.sg-standing-big,
+.sg-masthead-list dd,
+.sg-join-big,
+.sg-foot-name {
+  font-weight: 400 !important;
+  letter-spacing: -0.01em !important;
+}
+.sg-ch-title {
+  letter-spacing: -0.015em !important;
+}
+/* small labels: Living Network's quiet serif labels instead of a typewriter */
+.sg-kicker,
+.sg-facts dt,
+.pg-n,
+.plate-kind,
+.sg-card-meta,
+.sg-prose strong,
+.sg-headlines time,
+.sg-masthead-list dt,
+.sg-colophon,
+.sg-menu-btn {
+  font-family: var(--read) !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+}
+.sg-colophon {
+  font-weight: 400 !important;
+}
+/* buttons: Living Network's printed rectangles, not pills */
+.sg-btn {
+  border-radius: 2px;
+  min-height: 44px;
+  padding: 9px 20px 11px;
+  font: 500 17px/1 var(--read);
+  letter-spacing: 0.01em;
+}
+.sg-btn:hover {
+  background: transparent;
+  color: var(--pink-text);
+  border-color: var(--pink);
+}
+.sg-btn-solid:hover {
+  background: var(--pink-text);
+  border-color: var(--pink-text);
+  color: #fff !important;
+}
+.sg-lede {
+  max-width: 25ch;
+  text-wrap: balance;
+  letter-spacing: -0.005em;
+}
+.sg-menu-btn {
+  border-radius: 2px !important;
+}
+
+/* ---------- the axon ---------- */
+.sg-trace path {
+  stroke: rgba(30, 68, 112, 0.72);
+  stroke-width: 1.4;
+}
+.sg-trace path.wake {
+  stroke: var(--pink);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+.sg-trace .tl-node {
+  fill: var(--pink);
+  stroke: var(--paper);
+  stroke-width: 1.5;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.sg-trace .tl-node.on {
+  opacity: 1;
+}
+.sg-trace .tl-twig {
+  fill: none;
+  stroke: rgba(30, 68, 112, 0.72);
+  stroke-width: 1.1;
+  opacity: 0;
+  transition: opacity 0.8s;
+}
+.sg-trace .tl-bouton {
+  fill: rgba(30, 68, 112, 0.8);
+  opacity: 0;
+  transition: opacity 0.8s, fill 0.6s;
+}
+.sg-trace .tl-twig.on,
+.sg-trace .tl-bouton.on {
+  opacity: 1;
+}
+.sg-trace .tl-bouton.on {
+  fill: var(--pink);
+}
+.sg-trace .tl-dot {
+  display: none;
+}
+.sg-pen {
+  background: var(--pink) !important;
+  box-shadow: 0 0 0 4px rgba(217, 72, 143, 0.16) !important;
+}
+
+/* ---------- chapters: each one a new plate ---------- */
+.sg-chapter {
+  padding-top: calc(var(--section) * 0.7);
+  padding-bottom: calc(var(--section) * 0.5);
+}
+/* every other plate is printed on a slightly cooler sheet */
+.sg-chapter:nth-of-type(odd) {
+  background: linear-gradient(#edeade, #edeade);
+  box-shadow: inset 0 1px 0 rgba(27, 65, 108, 0.12), inset 0 -1px 0 rgba(27, 65, 108, 0.12);
+}
+/* the chapter head becomes: numeral | title | specimen */
+.sg-ch-head {
+  grid-template-columns: auto 1fr auto !important;
+}
+.sg-ch-head .sg-ch-rule {
+  grid-column: 1 / -1;
+}
+.spec {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: end;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+  padding: 0 clamp(4px, 1vw, 14px) 0.2em 0;
+}
+.spec-cell {
+  order: 2;
+  flex: none;
+  width: clamp(64px, 8vw, 112px);
+  height: clamp(64px, 8vw, 112px);
+  overflow: visible;
+}
+.spec-dend path {
+  fill: none;
+  stroke: rgba(30, 68, 112, 0.55);
+  stroke-linecap: round;
+  transition: stroke 0.9s;
+}
+.spec-soma {
+  fill: rgba(30, 68, 112, 0.7);
+  transition: fill 0.6s;
+}
+.spec-bouton {
+  fill: rgba(30, 68, 112, 0.55);
+  transition: fill 0.6s;
+}
+.spec figcaption {
+  order: 1;
+  font: 400 14px/1.4 var(--read);
+  color: var(--ink-3);
+  text-align: right;
+  width: max-content;
+  max-width: 15em;
+  text-wrap: balance;
+}
+.spec figcaption b {
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.lit .spec-soma,
+.lit .spec-bouton {
+  fill: var(--pink);
+}
+.lit .spec-dend path {
+  stroke: rgba(30, 68, 112, 0.7);
+}
+@media (max-width: 760px) {
+  .spec-cell {
+    width: 52px;
+    height: 52px;
+  }
+}
+@media (max-width: 1100px) {
+  .spec figcaption {
+    display: none;
+  }
+}
+/* tablets: the standing box gets the full width instead of a squeezed column */
+@media (max-width: 900px) {
+  .sg-dispatch,
+  .sg-standing {
+    grid-column: 1 / -1 !important;
+  }
+  .sg-standing {
+    position: static !important;
+    margin-top: var(--s-7);
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+@media (max-width: 560px) {
+  .sg-standing {
+    grid-template-columns: 1fr;
+  }
+}
+.spec-bouton {
+  display: none;
+}
+
+/* landscape: a slightly smaller title so the culture beside it has room */
+@media (min-width: 900px) and (min-aspect-ratio: 5/4) {
+  .hero h1 {
+    font-size: clamp(3.3rem, min(7.4vw, 14vh), 7.6rem);
+  }
+}
+
+/* short landscape screens (phones on their side, squat windows): a narrower column and a
+   title sized to the height, so the copy sits beside the culture instead of under it, and
+   the hero doesn't run two screens tall */
+@media (max-height: 560px) and (min-aspect-ratio: 3/2) and (min-width: 600px) {
+  .hero {
+    min-height: max(500px, 100svh);
+    --hero-b: 32px;
+  }
+  .hero-copy {
+    width: min(460px, 52vw);
+  }
+  .hero h1 {
+    font-size: clamp(2.6rem, 14vh, 4.6rem);
+  }
+  .kicker {
+    font-size: 15px;
+  }
+}

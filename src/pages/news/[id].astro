@@ -1,6 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
-import Base from '../../layouts/Base.astro';
+import Layout from '../../designs/blueprint/components/Layout.astro';
+import DocHead from '../../designs/blueprint/components/DocHead.astro';
+import { fmtDate } from '../../designs/blueprint/pages';
 
 export async function getStaticPaths() {
   const posts = await getCollection('news');
@@ -8,27 +10,13 @@ export async function getStaticPaths() {
 }
 const { post } = Astro.props;
 const { Content } = await render(post);
-const date = post.data.date.toLocaleDateString('en-US', {
-  month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC',
-});
 ---
-<Base title={post.data.title} description={post.data.summary}>
-  <article class="wrap">
-    <header class="page-head">
-      <p class="back"><a href="/news/">All news</a></p>
-      <h1>{post.data.title}</h1>
-      <time datetime={post.data.date.toISOString().slice(0, 10)}>{date}</time>
-    </header>
-    <div class="prose"><Content /></div>
-  </article>
-</Base>
-
-<style>
-  .back {
-    margin-bottom: 1.5em;
-    font-size: var(--step--1);
-  }
-  time {
-    color: var(--muted);
-  }
-</style>
+<Layout title={post.data.title} current="calendar" description={post.data.summary}>
+  <section class="sg-chapter">
+    <div class="sg-wrap">
+      <DocHead back={{ href: '/calendar/', label: 'Calendar' }} kicker={fmtDate(post.data.date)}>{post.data.title}</DocHead>
+      <p class="sg-ch-intro bp-doc-lede" data-reveal>{post.data.summary}</p>
+      <div class="sg-prose bp-doc-prose" data-reveal><Content /></div>
+    </div>
+  </section>
+</Layout>

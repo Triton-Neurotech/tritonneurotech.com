@@ -1,10 +1,11 @@
 ---
-title: Do brain-like learning rules make brain-like vision models?
+title: "Biologically plausible learning vs. backpropagation"
 year: "2026–27"
 status: active
 kind: research
 tracks: [EEG, ML]
-summary: Training vision networks with backprop and with biologically plausible learning rules, then comparing each one to human EEG responses to the same images.
+summary: "Do local learning rules make vision networks more brain-like? Comparing CNNs trained three ways against human EEG responses to the same images."
+team: [Amartya Raybo Ghosh, Zoey Du]
 ---
 
 ## The question

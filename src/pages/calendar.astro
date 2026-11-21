@@ -1,98 +1,87 @@
 ---
-import Base from '../layouts/Base.astro';
-import EventList from '../components/EventList.astro';
-import Icon from '../components/Icon.astro';
+import { getCollection, render } from 'astro:content';
 import { site } from '../site.config';
-
-const { id, timeZone } = site.calendar;
-const embed = id
-  ? `https://calendar.google.com/calendar/embed?${new URLSearchParams({
-      src: id, ctz: timeZone, mode: 'MONTH', showTitle: '0', showPrint: '0', showTz: '0', wkst: '1',
-    })}`
+import Photo from '../designs/blueprint/components/Photo.astro';
+import Layout from '../designs/blueprint/components/Layout.astro';
+import PageHead from '../designs/blueprint/components/PageHead.astro';
+import SubHead from '../designs/blueprint/components/SubHead.astro';
+import NextPage from '../designs/blueprint/components/NextPage.astro';
+import EventList from '../components/EventList.astro';
+import { page, fmtDate } from '../designs/blueprint/pages';
+const p = page('calendar');
+const { id: calId, timeZone } = site.calendar;
+const embed = calId
+  ? `https://calendar.google.com/calendar/embed?${new URLSearchParams({ src: calId, ctz: timeZone, mode: 'MONTH', showTitle: '0', showPrint: '0', showTz: '0', wkst: '1' })}`
   : '';
-const googleAdd = id ? `https://calendar.google.com/calendar/u/0/r?cid=${encodeURIComponent(id)}` : '';
-const ics = id ? `https://calendar.google.com/calendar/ical/${encodeURIComponent(id)}/public/basic.ics` : '';
+const googleAdd = calId ? `https://calendar.google.com/calendar/u/0/r?cid=${encodeURIComponent(calId)}` : '';
+const ics = calId ? `https://calendar.google.com/calendar/ical/${encodeURIComponent(calId)}/public/basic.ics` : '';
+const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data.date);
+const lead = news[0];
+const { Content: LeadContent } = lead ? await render(lead) : { Content: null };
 ---
-<Base title="Calendar" description="Upcoming Triton NeuroTech bootcamps, socials, speakers and workdays. Subscribe to get new events automatically.">
-  <header class="wrap page-head">
-    <h1>Calendar</h1>
-    <p>Subscribe once and new events show up in your own calendar.</p>
-  </header>
-
-  <div class="wrap">
-    <div class="subscribe">
-      {id ? (
-        <>
-          <a class="btn btn-primary" href={googleAdd}><Icon name="calendar" /> Add to Google Calendar</a>
-          <a class="btn" href={ics.replace(/^https:/, 'webcal:')}>Add to Apple or Outlook</a>
-        </>
-      ) : (
-        <p class="muted setup">Calendar subscription links appear here once the club's Google Calendar is connected.</p>
-      )}
-    </div>
-
-    <div class="layout">
-      <section aria-labelledby="up-h">
-        <h2 id="up-h">Coming up</h2>
-        <EventList limit={10} />
-        <p class="recurring">
-          <strong>Every week:</strong> project workdays, {site.workdays.when}, {site.workdays.where}.
-        </p>
-      </section>
-
-      {embed && (
-        <section aria-labelledby="month-h">
-          <h2 id="month-h">Month view</h2>
-          <iframe src={embed} title="Triton NeuroTech Google Calendar, month view" loading="lazy"></iframe>
+<Layout title="Calendar" current="calendar">
+  <section class="sg-chapter">
+    <div class="sg-wrap">
+      <PageHead p={p} />
+      <div class="sg-news bp-cal">
+        <section class="bp-cal-list" aria-labelledby="up-h" data-reveal>
+          <h2 id="up-h" class="sg-kicker">Coming up</h2>
+          <EventList limit={8} />
+          {calId && (
+            <p class="bp-cal-sub">
+              <a class="btn btn-ink" href={googleAdd}>Add to Google Calendar</a>
+              <a class="btn" href={ics.replace(/^https:/, 'webcal:')}>Apple or Outlook</a>
+            </p>
+          )}
         </section>
+        <aside class="sg-standing" data-reveal>
+          <div class="sg-standing-box">
+            <p class="sg-kicker">Every week</p>
+            <p class="sg-standing-big">Project workdays</p>
+            <p class="sg-standing-when">{site.workdays.when}</p>
+            <p>{site.workdays.where}</p>
+          </div>
+          <ul class="sg-links">
+            <li><a href={site.links.discord}><span>Reminders on Discord</span><span aria-hidden="true">↗</span></a></li>
+            <li><a href={site.links.instagram}><span>Instagram</span><span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </aside>
+      </div>
+      {embed && (
+        <div class="bp-cal-month" data-reveal>
+          <iframe src={embed} title="Triton NeuroTech Google Calendar, month view" loading="lazy"></iframe>
+        </div>
+      )}
+      <div class="bp-photos">
+        <Photo wide file="olympics-fall-2026-full-club-golden-hour.jpg" position="50% 68%" alt="About forty-five students pose together on the sand at La Jolla Shores in warm late-afternoon light, with Scripps Pier, palm trees and a yellow lifeguard tower behind them." />
+      </div>
+      <div class="bp-photo-row3">
+        <Photo file="olympics-fall-2026-egg-and-spoon-race.jpg" sizes="(max-width: 760px) 92vw, 28vw" alt="Students line up on the sand balancing eggs on spoons held in their mouths during an egg-and-spoon race, with palm trees and a green canopy tent behind." />
+        <Photo file="olympics-fall-2026-watermelon-break.jpg" sizes="(max-width: 760px) 46vw, 28vw" alt="Smiling students pass around plates of sliced watermelon on the beach in golden afternoon light, palm trees in the background." />
+        <Photo file="olympics-fall-2026-egg-race-peace-signs.jpg" position="70% 50%" sizes="(max-width: 760px) 46vw, 28vw" alt="Two students grin around plastic eggs held in their mouths and flash peace signs on the beach, with the ocean behind them." />
+      </div>
+      {lead && (
+        <>
+          <SubHead>Latest news</SubHead>
+          <article class="sg-dispatch bp-cal-news" data-reveal>
+            <p class="sg-kicker"><time datetime={lead.data.date.toISOString()}>{fmtDate(lead.data.date)}</time></p>
+            <h3>{lead.data.title}</h3>
+            <p class="sg-dispatch-sum">{lead.data.summary}</p>
+            <div class="sg-prose">{LeadContent && <LeadContent />}</div>
+          </article>
+        </>
+      )}
+      {news.length > 1 && (
+        <>
+          <SubHead>Earlier news</SubHead>
+          <ul class="sg-headlines bp-headlines">
+            {news.slice(1).map((n) => (
+              <li data-reveal><a href={`/news/${n.id}/`}><time>{fmtDate(n.data.date)}</time>{n.data.title}</a></li>
+            ))}
+          </ul>
+        </>
       )}
     </div>
-  </div>
-</Base>
-
-<style>
-  .subscribe {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 40px;
-  }
-  .setup {
-    margin: 0;
-  }
-  .layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-    gap: clamp(32px, 5vw, 64px);
-    align-items: start;
-  }
-  .layout:has(> section:only-child) {
-    grid-template-columns: minmax(0, 1fr);
-    max-width: 760px;
-  }
-  h2 {
-    font-size: var(--step-2);
-    margin-bottom: 16px;
-  }
-  .recurring {
-    margin-top: 20px;
-    padding: 14px 16px;
-    border-left: 4px solid var(--foam);
-    background: var(--paper-deep);
-  }
-  iframe {
-    width: 100%;
-    height: 620px;
-    border: 1px solid var(--rule);
-    border-radius: var(--radius-s);
-    background: #fff;
-  }
-  @media (max-width: 760px) {
-    .layout {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    iframe {
-      height: 480px;
-    }
-  }
-</style>
+  </section>
+  <NextPage slug="calendar" />
+</Layout>

@@ -1,10 +1,11 @@
 ---
-title: sEMG-based third arm
+title: "sEMG Supernumerary Robotic Arm"
 year: "2026–27"
 status: active
 kind: build
 tracks: [EMG, ML, Hardware]
-summary: Reconstructing the full 3D pose of the hand from forearm EMG, then using it to control an extra robotic limb, not just a prosthetic.
+summary: "Reconstructing a continuous 3D hand pose from forearm sEMG, then using it to drive an extra robotic limb worn alongside your own two."
+team: [Vilem Olmstead (Software lead), Aaran Kyros (Hardware lead)]
 ---
 
 ## The idea

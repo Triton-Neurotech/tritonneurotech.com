@@ -8,14 +8,14 @@ export const site = {
     "UC San Diego's neurotechnology club: EEG and EMG projects, research, bootcamps and events.",
   email: 'hello@tritonneurotech.com', // TODO: set up forwarding for this address
   workdays: {
-    when: 'Sundays, 11am–4pm',
+    when: 'Saturdays, 11am–2pm',
     where: 'Franklin Antonio Hall, 2nd floor',
   },
   links: {
-    discord: 'https://discord.gg/DCA7Cbg2H',
+    discord: 'https://discord.gg/kTBabRrAXn',
     instagram: 'https://www.instagram.com/tritonneurotech/',
     linktree: 'https://linktr.ee/UCSD_TNT',
-    conference: 'https://caneurotech.vercel.app/',
+    conference: 'https://cntc2026.vercel.app/',
     linkedin: '', // optional
   },
   calendar: {

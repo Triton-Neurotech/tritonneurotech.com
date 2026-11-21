@@ -1,200 +1,89 @@
 ---
+// Blueprint home: Living Network's plate on cream, then a table of contents.
+// Every chapter of the old one-page version is now its own page.
 import { getCollection } from 'astro:content';
-import Base from '../layouts/Base.astro';
-import EegMontage from '../components/EegMontage.astro';
-import EventList from '../components/EventList.astro';
-import NewsList from '../components/NewsList.astro';
-import Icon from '../components/Icon.astro';
 import { site } from '../site.config';
+import Photo from '../designs/blueprint/components/Photo.astro';
+import Layout from '../designs/blueprint/components/Layout.astro';
+import TritonWord from '../designs/blueprint/components/TritonWord.astro';
+import Spec from '../designs/blueprint/components/Spec.astro';
+import SubHead from '../designs/blueprint/components/SubHead.astro';
+import { pages, href, fmtDate } from '../designs/blueprint/pages';
 
-const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
-
-const whatWeDo = [
-  { title: 'Projects', body: 'Year-long teams building BCIs and doing EEG/EMG research.', href: '/projects/', link: 'See projects' },
-  { title: 'Bootcamps', body: 'Fall workshops on EEG, EMG, ML and hardware. No experience needed.', href: '/calendar/', link: 'See dates' },
-  { title: 'Conference', body: 'We co-host the California Neurotechnology Conference with other UC and USC neurotech clubs.', href: site.links.conference, link: 'Visit the conference site' },
-  { title: 'Events', body: 'Speakers, lab panels, journal club and socials.', href: '/calendar/', link: 'See calendar' },
-];
+const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data.date);
+const lead = news[0];
+const upcoming = lead && +lead.data.date >= Date.now() - 864e5;
 ---
-<Base>
-  <section class="hero">
-    <div class="wrap hero-text">
-      <h1>Triton<br />NeuroTech</h1>
-      <div class="hero-side">
-        <p class="lede">UC San Diego's neurotechnology club.</p>
-        <div class="btn-row">
-          <a class="btn btn-primary" href={site.links.discord}><Icon name="discord" /> Join our Discord</a>
-          <a class="btn" href="/calendar/">See upcoming events</a>
-        </div>
+<Layout>
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="culture" data-culture></div>
+    <div class="scope-overlay" aria-hidden="true"></div>
+    <p class="fig1" data-fig hidden aria-hidden="true"><span class="sc">Fig. 1.</span> <i>Cortical neurons, living preparation.</i></p>
+    <div class="hero-copy" data-avoid>
+      <p class="kicker">UC San Diego · Neurotechnology<span class="k-est"><span class="k-sep"> · </span>est. 2018</span></p>
+      <h1 id="hero-title" class="ht" aria-label="Triton NeuroTech">
+        <TritonWord />
+        <em class="ht-l2" aria-hidden="true">{'NeuroTech'.split('').map((c, i) => <span class="ht-c" style={`--i:${i}`}>{c}</span>)}</em>
+      </h1>
+      <script is:inline>
+        (function () {
+          var q = new URLSearchParams(location.search);
+          var t = q.get('title');
+          var ok = ['classic', 'wordmark', 'twotone', 'highlight', 'signal', 'outline'];
+          var tr = q.get('trident');
+          var okT = ['none', 'spear', 'flared', 'short'];
+          var h = document.getElementById('hero-title');
+          h.dataset.title = ok.indexOf(t) >= 0 ? t : 'highlight';
+          h.dataset.trident = okT.indexOf(tr) >= 0 ? tr : 'none';
+        })();
+      </script>
+      <span class="h1-rule" aria-hidden="true"></span>
+      <p class="lede">We build brain–computer interfaces, decode EEG and EMG, and do neurotech research. All majors welcome.</p>
+      <div class="btns">
+        <a class="btn btn-ink" href={site.links.discord}>Join our Discord</a>
+        <a class="btn" href={href('calendar')}>Upcoming events</a>
       </div>
+      <p class="hint" aria-hidden="true"><span class="hint-dot"></span><span class="hint-fine">Move through the culture to stimulate it</span><span class="hint-coarse">Tap the culture to stimulate it</span></p>
     </div>
-    <EegMontage />
+    <div class="cursor" data-cursor aria-hidden="true"></div>
+    <!-- The recording comes in from the left edge along this band, like The Signal's cover strip. -->
+    <div class="hero-band" data-tr="cover" aria-hidden="true"><span data-tr-rule></span></div>
   </section>
 
-  <section class="section wrap about" id="about">
-    <div class="about-intro">
-      <h2>About us</h2>
-      <p>
-        Triton NeuroTech is a student club at UC San Diego, founded in 2018. We build EEG and EMG projects
-        and do neurotech research. All majors are welcome.
-      </p>
-      <p>
-        Our lab space is in the CENI collaboratory in Franklin Antonio Hall. We placed 2nd at the
-        <a href={site.links.conference}>California Neurotechnology Conference</a>.
-      </p>
-      <p class="workdays">
-        <strong>Project workdays:</strong> {site.workdays.when}, {site.workdays.where}.
-      </p>
+  <section class="sg-wrap bp-home">
+    <div class="bp-photos bp-home-photo">
+      <Photo wide file="gbm-fall-2026-full-room.jpg" alt="A full room of Triton NeuroTech members at the first general body meeting of Fall 2026, many of them smiling toward the front." />
     </div>
-    <dl class="what">
-      {whatWeDo.map((w) => (
-        <div class="what-item">
-          <dt>{w.title}</dt>
-          <dd>
-            <p>{w.body}</p>
-            <a href={w.href}>{w.link}</a>
-          </dd>
-        </div>
+    <SubHead>Contents</SubHead>
+    <ol class="bp-toc">
+      {pages.map((p) => (
+        <li data-reveal>
+          <a href={href(p.slug)}>
+            <span class="bp-toc-n">{p.num}</span>
+            <span class="bp-toc-t">{p.title}</span>
+            <span class="bp-toc-b">{p.blurb}</span>
+            <span class="bp-toc-cell"><Spec p={p} caption={false} /></span>
+          </a>
+        </li>
       ))}
-    </dl>
-  </section>
+    </ol>
 
-  <section class="section wrap split" aria-labelledby="events-h">
-    <div class="split-head">
-      <h2 id="events-h">Upcoming events</h2>
-      <a class="btn" href="/calendar/"><Icon name="calendar" /> Full calendar</a>
-    </div>
-    <EventList limit={4} />
-  </section>
-
-  <section class="section wrap split" aria-labelledby="news-h">
-    <div class="split-head">
-      <h2 id="news-h">Latest news</h2>
-      <a class="btn" href="/news/">All news</a>
-    </div>
-    <NewsList posts={news} />
-  </section>
-
-  <section class="join">
-    <div class="wrap join-inner">
-      <h2>New to neurotech? Start with a bootcamp.</h2>
-      <p>No experience needed. Bootcamps lead straight into project teams.</p>
-      <div class="btn-row">
-        <a class="btn btn-primary" href={site.links.discord}><Icon name="discord" /> Join our Discord</a>
-        <a class="btn btn-light" href={site.links.instagram}><Icon name="instagram" /> Follow on Instagram</a>
+    <SubHead>This week</SubHead>
+    <div class="bp-week">
+      <div class="sg-standing-box" data-reveal>
+        <p class="sg-kicker">Every week</p>
+        <p class="sg-standing-big">Project workdays</p>
+        <p class="sg-standing-when">{site.workdays.when}</p>
+        <p>{site.workdays.where}</p>
       </div>
+      {lead && (
+        <a class="bp-week-news" href={href('calendar')} data-reveal>
+          <p class="sg-kicker">{upcoming ? 'Coming up' : 'Latest'} · <time datetime={lead.data.date.toISOString()}>{fmtDate(lead.data.date)}</time></p>
+          <p class="bp-week-title">{lead.data.title}</p>
+          <p>{lead.data.summary}</p>
+          <span class="sg-more">Calendar <span aria-hidden="true">→</span></span>
+        </a>
+      )}
     </div>
   </section>
-</Base>
-
-<style>
-  .hero {
-    background: var(--sea);
-  }
-  .hero-text {
-    display: grid;
-    grid-template-columns: 1.25fr 1fr;
-    gap: clamp(24px, 4vw, 56px);
-    align-items: end;
-    padding-block: clamp(40px, 7vw, 88px) clamp(28px, 4vw, 48px);
-  }
-  h1 {
-    font-size: var(--step-4);
-    font-weight: 800;
-    letter-spacing: -0.045em;
-    line-height: 0.9;
-  }
-  .lede {
-    font-size: var(--step-1);
-    line-height: 1.45;
-    margin-bottom: 24px;
-  }
-
-  .about {
-    display: grid;
-    grid-template-columns: 1fr 1.1fr;
-    gap: clamp(32px, 6vw, 80px);
-  }
-  .about h2 {
-    margin-bottom: 0.6em;
-  }
-  .workdays {
-    padding: 14px 16px;
-    border-left: 4px solid var(--foam);
-    background: var(--paper-deep);
-  }
-  .what {
-    margin: 0;
-    border-top: 2px solid var(--ink);
-  }
-  .what-item {
-    display: grid;
-    grid-template-columns: 11rem 1fr;
-    gap: 16px;
-    padding-block: 18px;
-    border-bottom: 1px solid var(--rule);
-  }
-  dt {
-    font-weight: 700;
-    font-size: var(--step-1);
-    line-height: 1.2;
-  }
-  dd {
-    margin: 0;
-  }
-  dd p {
-    margin-bottom: 0.4em;
-  }
-  dd a {
-    font-weight: 600;
-  }
-
-  .split {
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: clamp(24px, 5vw, 64px);
-    border-top: 1px solid var(--rule);
-  }
-  .split-head h2 {
-    margin-bottom: 0.4em;
-  }
-  .split-head .btn {
-    margin-top: 12px;
-  }
-
-  .join {
-    background: var(--sea);
-    color: var(--ink);
-    margin-top: clamp(24px, 4vw, 48px);
-    margin-bottom: calc(-1 * clamp(48px, 8vw, 96px));
-  }
-  .join-inner {
-    padding-block: clamp(56px, 8vw, 96px);
-  }
-  .join h2 {
-    font-size: clamp(2rem, 5vw, 3.5rem);
-    letter-spacing: -0.03em;
-    max-width: 18ch;
-    margin-bottom: 0.5em;
-  }
-  .join p {
-    color: var(--on-sea-muted);
-    font-size: var(--step-1);
-    max-width: 52ch;
-    margin-bottom: 28px;
-  }
-
-  @media (max-width: 680px) {
-    .hero-text,
-    .about,
-    .split {
-      grid-template-columns: 1fr;
-    }
-  }
-  @media (max-width: 520px) {
-    .what-item {
-      grid-template-columns: 1fr;
-      gap: 6px;
-    }
-  }
-</style>
+</Layout>

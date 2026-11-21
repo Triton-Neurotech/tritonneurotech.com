@@ -1,36 +1,52 @@
-# One entry per officer. `id` must be unique (use first-last).
+# One entry per officer (2026–27 board, from the officers contact sheet). `id` must be unique (use first-last).
 # Photos go in public/officers/ (square, at least 600×600), then add e.g. `photo: /officers/sanjith.jpg`.
 # Lower `order` shows first.
-- id: hansel
-  name: Hansel
+- id: sanjith-shanmugavel
+  name: Sanjith Shanmugavel
   role: Co-President
   order: 1
-- id: sanjith
-  name: Sanjith
+- id: hansel-puthenparambil
+  name: Hansel Puthenparambil
   role: Co-President
   order: 2
-- id: uddhav
+- id: uddhav-panchavati
   name: Uddhav Panchavati
   role: Project Director
   photo: /officers/uddhav-panchavati.jpg
   order: 3
-- id: skye
-  name: Skye B.
+- id: skylar-belsher
+  name: Skylar Belsher
   role: Project Director
   order: 4
-- id: rona-cetin
-  name: Rona Cetin
-  role: Operations Chair
+- id: olivia-cong
+  name: Olivia Cong
+  role: Internal Events Chair
   order: 5
 - id: thejo-tattala
   name: Thejo Tattala
   role: External Events Chair
   order: 6
-- id: raymond
-  name: Raymond
-  role: Marketing Chair
+- id: rona-cetin
+  name: Rona Cetin
+  role: Operations Chair
   order: 7
-- id: olivia
-  name: Olivia
-  role: Internal Affairs
+- id: neil-bango
+  name: Neil Bango
+  role: Operations Officer
   order: 8
+- id: raymond-quilario
+  name: Raymond Quilario
+  role: Marketing Chair
+  order: 9
+- id: antonio-dimafelix
+  name: Antonio Dimafelix
+  role: Multimedia Producer
+  order: 10
+- id: sakura-nishikawa
+  name: Sakura Nishikawa
+  role: Brand Designer
+  order: 11
+- id: samin-chowdhury
+  name: Samin Chowdhury
+  role: Community Lead
+  order: 12

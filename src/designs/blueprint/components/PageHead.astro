@@ -1,0 +1,36 @@
+---
+// The title block of an inner page. The trace comes in from the left edge of the page
+// and runs once across the band under it ([data-tr-rule]), then drops into the margin.
+import Spec from './Spec.astro';
+import type { PageDef } from '../pages';
+interface Props { p: PageDef; kicker?: string }
+const { p, kicker } = Astro.props;
+---
+<header class="sg-ch-head bp-cover" data-tr="cover">
+  <span class="sg-ch-num" data-reveal>{p.num}</span>
+  <div class="sg-ch-titles">
+    {kicker && <p class="sg-kicker">{kicker}</p>}
+    <h1 class="sg-ch-title" data-reveal><slot>{p.title}</slot></h1>
+  </div>
+  <span class="sg-ch-rule" data-tr-rule></span>
+  <Spec p={p} />
+</header>
+<script is:inline>
+  // Long titles stay on one line but never run into the figure caption: if the title is wider
+  // than its column, scale its font down just enough to fit.
+  (function () {
+    function fit() {
+      document.querySelectorAll('.bp-cover .sg-ch-title').forEach(function (h) {
+        h.style.fontSize = '';
+        if (getComputedStyle(h).whiteSpace !== 'nowrap') return;
+        var box = h.parentElement.clientWidth;
+        var w = h.scrollWidth;
+        if (w > box) h.style.fontSize = (parseFloat(getComputedStyle(h).fontSize) * box) / w * 0.98 + 'px';
+      });
+    }
+    fit();
+    if (document.fonts) document.fonts.ready.then(fit);
+    var t;
+    addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 100); });
+  })();
+</script>

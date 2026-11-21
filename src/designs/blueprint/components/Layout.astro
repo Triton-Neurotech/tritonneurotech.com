@@ -1,0 +1,118 @@
+---
+// Shared frame for every Blueprint page: nav, the trace overlay, footer and scripts.
+import { site } from '../../../site.config';
+import { pages, href, BASE } from '../pages';
+import TntMark from '../logo/TntMark.astro';
+import LogoLoader from './LogoLoader.astro';
+import '../signal.css';
+import '../plate.css';
+import '../pages.css';
+
+interface Props { title?: string; current?: string; description?: string }
+const { title, current = '', description = site.description } = Astro.props;
+// the logo intro plays on the Blueprint home page only
+const isHome = Astro.url.pathname.replace(/\/$/, '') === BASE;
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · UC San Diego`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/svg+xml" href="/designs/blueprint/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/designs/blueprint/favicon-64.png" />
+    <link rel="apple-touch-icon" href="/designs/blueprint/apple-touch-icon.png" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      history.scrollRestoration = 'manual';
+      window.scrollTo(0, 0);
+      // ?frame=1: a preview inside the arrangements page. Pin it to the hero and hand the
+      // wheel to the parent page, so scrolling over a preview scrolls the comparison page.
+      if (new URLSearchParams(location.search).get('frame') === '1') {
+        document.documentElement.classList.add('is-frame');
+        addEventListener('wheel', function (e) { e.preventDefault(); try { parent.scrollBy(0, e.deltaY); } catch (_) {} }, { passive: false });
+      }
+    </script>
+    <style is:inline>html.is-frame, html.is-frame body { overflow: hidden !important; }</style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..500&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap"
+    />
+  </head>
+  <body class={`sg bp-page-${current || 'home'}`}>
+    {isHome && <LogoLoader />}
+    <a class="sg-skip" href="#main">Skip to content</a>
+
+    <header class="sg-nav" data-nav>
+      <a class="sg-brand" href={href('')} aria-label={`${site.name} home`}>
+        <TntMark class="sg-brand-mark" />
+        <span>Triton NeuroTech</span>
+      </a>
+      <nav aria-label="Main">
+        <ul class="sg-nav-links" data-menu>
+          {pages.map((p) => (
+            <li><a href={href(p.slug)} aria-current={p.slug === current ? 'page' : undefined}>{p.title}</a></li>
+          ))}
+          <li><a class="sg-nav-cta" href={site.links.discord}>Join Discord</a></li>
+        </ul>
+      </nav>
+      <button class="sg-menu-btn" type="button" aria-expanded="false" data-menu-btn>Menu</button>
+    </header>
+
+    <div class="sg-trace" data-trace aria-hidden="true">
+      <svg data-trace-svg xmlns="http://www.w3.org/2000/svg"><g data-trace-g></g><g data-trace-labels></g></svg>
+      <span class="sg-pen" data-pen></span>
+    </div>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="sg-footer" data-tr="footer">
+      <div class="sg-wrap">
+        <span class="sg-foot-rule" data-tr-foot></span>
+        <div class="sg-foot-grid">
+          <div class="sg-foot-brand">
+            <a class="sg-foot-logo" href={href("")} aria-label="Triton NeuroTech home"><TntMark class="sg-foot-mark" /></a>
+            <p class="sg-foot-name">Triton <em>NeuroTech</em></p>
+            <p>{site.description}</p>
+          </div>
+          <div>
+            <p class="sg-kicker">Visit</p>
+            <p>{site.workdays.when}<br />{site.workdays.where}</p>
+            <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+          </div>
+          <div>
+            <p class="sg-kicker">Pages</p>
+            <ul>
+              {pages.map((p) => <li><a href={href(p.slug)}>{p.title}</a></li>)}
+              <li><a href="/contact/">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="sg-kicker">Elsewhere</p>
+            <ul>
+              <li><a href={site.links.discord}>Discord</a></li>
+              <li><a href={site.links.instagram}>Instagram</a></li>
+              <li><a href={site.links.linktree}>Linktree</a></li>
+              <li><a href={site.links.conference}>CA Neurotech Conference</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="sg-colophon">
+          <span>© {new Date().getFullYear()} Triton NeuroTech, UC San Diego</span>
+          <a href="#main" data-top>Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      import '../main.ts';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,66 @@
+---
+// Home-page intro: the mark builds itself on white, then fades away. Once per session, skipped
+// for reduced motion and inside preview frames, never on screen longer than CAP ms.
+// Switch the look/animation in ../logo/config.ts.
+import TntMark from '../logo/TntMark.astro';
+import { LOGO_MARK, LOGO_LOOK, INTRO_ANIMATION } from '../logo/config';
+---
+<script is:inline>
+  (function () {
+    var d = document.documentElement;
+    try {
+      if (d.classList.contains('is-frame') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (sessionStorage.getItem('tnt-intro')) return;
+      sessionStorage.setItem('tnt-intro', '1');
+    } catch (e) { return; }
+    d.classList.add('loader-on');
+    window.__tntIntro = performance.now();
+    // failsafe if the module below never runs
+    setTimeout(function () { d.classList.remove('loader-on'); }, 2700);
+  })();
+</script>
+<div class="loader" data-loader data-anim={INTRO_ANIMATION} aria-hidden="true">
+  <TntMark mark={LOGO_MARK} look={LOGO_LOOK} class="loader-mark" />
+</div>
+<style is:global>
+  .loader { display: none; }
+  html.loader-on .loader {
+    display: grid;
+    place-items: center;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #fff;
+    transition: opacity 0.38s ease;
+  }
+  html.loader-on .loader .loader-mark { width: min(220px, 46vw); height: auto; visibility: hidden; }
+  html.loader-on .loader.is-playing .loader-mark { visibility: visible; }
+  html.loader-on .loader.is-out { opacity: 0; pointer-events: none; }
+</style>
+<script>
+  import { play } from '../logo/animate';
+
+  const root = document.documentElement;
+  const el = document.querySelector<HTMLElement>('[data-loader]');
+  if (el && root.classList.contains('loader-on')) {
+    const CAP = 2200;
+    const t0: number = (window as any).__tntIntro ?? performance.now();
+    const svg = el.querySelector('svg') as SVGSVGElement;
+    const animEnd = performance.now() + play(svg, el.dataset.anim) + 150;
+    el.classList.add('is-playing');
+    let loaded = document.readyState === 'complete';
+    let out = false;
+    const done = () => {
+      if (out) return;
+      out = true;
+      el.classList.add('is-out');
+      setTimeout(() => root.classList.remove('loader-on'), 400);
+    };
+    const maybe = () => { if (loaded && performance.now() >= animEnd) done(); };
+    addEventListener('load', () => { loaded = true; maybe(); });
+    setTimeout(maybe, Math.max(0, animEnd - performance.now()));
+    setTimeout(done, Math.max(0, t0 + CAP - performance.now()));
+    el.addEventListener('click', done);
+    addEventListener('keydown', done, { once: true });
+  }
+</script>

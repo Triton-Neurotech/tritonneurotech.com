@@ -1,0 +1,16 @@
+---
+// A small specimen cell drawn beside a page title.
+import { arbor } from '../arbor';
+import type { PageDef } from '../pages';
+interface Props { p: PageDef; caption?: boolean }
+const { p, caption = true } = Astro.props;
+const a = arbor(p.seed, 200);
+---
+<figure class="spec" aria-hidden="true">
+  <svg class="spec-cell" viewBox="0 0 200 200">
+    <g class="spec-dend">{a.branches.map((b) => <path d={b.d} stroke-width={b.w * 0.8} />)}</g>
+    {a.boutons.map((b) => <circle class="spec-bouton" cx={b.x} cy={b.y} r="2" />)}
+    <path class="spec-soma" d={a.soma} />
+  </svg>
+  {caption && <figcaption><b>{p.fig}.</b> <i>{p.cell}, {p.where}.</i></figcaption>}
+</figure>

@@ -1,0 +1,14 @@
+---
+// Header for pages outside the numbered set (a project, a news post, contact, 404):
+// a back link above the title, and the trace runs once under it like on every page.
+interface Props { back?: { href: string; label: string }; kicker?: string }
+const { back, kicker } = Astro.props;
+---
+<header class="sg-ch-head bp-cover bp-doc" data-tr="cover">
+  <div class="sg-ch-titles">
+    {back && <p class="bp-doc-back"><a href={back.href}><span aria-hidden="true">←</span> {back.label}</a></p>}
+    {kicker && <p class="sg-kicker">{kicker}</p>}
+    <h1 class="sg-ch-title bp-doc-title" data-reveal><slot /></h1>
+  </div>
+  <span class="sg-ch-rule" data-tr-rule></span>
+</header>

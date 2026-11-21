@@ -1,0 +1,29 @@
+---
+import { site } from '../site.config';
+import Photo from '../designs/blueprint/components/Photo.astro';
+import Layout from '../designs/blueprint/components/Layout.astro';
+import PageHead from '../designs/blueprint/components/PageHead.astro';
+import NextPage from '../designs/blueprint/components/NextPage.astro';
+import { page } from '../designs/blueprint/pages';
+const p = page('join');
+---
+<Layout title="Join" current="join">
+  <section class="sg-chapter sg-join">
+    <div class="sg-wrap">
+      <PageHead p={p} />
+      <p class="sg-join-big" data-reveal>New to neurotech?<br class="sg-br" /> Start with a <span class="sg-loop-word">bootcamp.</span></p>
+      <div class="sg-join-foot">
+        <p data-reveal>No experience needed. Bootcamps run in the fall and lead straight into project teams. Come to a workday, say hi on Discord, or write to us.</p>
+        <div class="sg-btns" data-reveal>
+          <a class="sg-btn sg-btn-solid" href={site.links.discord}>Join our Discord <span aria-hidden="true">→</span></a>
+          <a class="sg-btn" href={site.links.instagram}>Instagram</a>
+          <a class="sg-btn" href={`mailto:${site.email}`}>Email us</a>
+        </div>
+      </div>
+      <div class="bp-photos bp-photos-solo">
+        <Photo file="join-cntc-2025-smiles.jpg" sizes="(max-width: 760px) 92vw, 880px" alt="Two Triton NeuroTech members smile arm in arm in front of the CNTC backdrop at the California Neurotechnology Conference 2025." />
+      </div>
+    </div>
+  </section>
+  <NextPage slug="join" />
+</Layout>

@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import Photo from '../designs/blueprint/components/Photo.astro';
+import Layout from '../designs/blueprint/components/Layout.astro';
+import PageHead from '../designs/blueprint/components/PageHead.astro';
+import NextPage from '../designs/blueprint/components/NextPage.astro';
+import { page } from '../designs/blueprint/pages';
+const p = page('people');
+const officers = (await getCollection('officers')).sort((a, b) => a.data.order - b.data.order);
+---
+<Layout title="People" current="people">
+  <section class="sg-chapter">
+    <div class="sg-wrap">
+      <PageHead p={p} />
+      <p class="sg-people-intro bp-people-intro" data-reveal>The <em>2026–27 board</em>, who run the workdays, bootcamps and events.</p>
+      <ul class="bp-officers">
+        {officers.map((o) => {
+          return (
+            <li class="bp-officer" data-reveal>
+              {/* real photo when officers.yaml has one, otherwise a placeholder */}
+              <div class="bp-officer-ph" aria-hidden={o.data.photo ? undefined : 'true'}>
+                {o.data.photo ? (
+                  <img src={o.data.photo} alt={o.data.name} loading="lazy" />
+                ) : (
+                  <svg viewBox="0 0 100 100" class="bp-officer-sil"><circle cx="50" cy="38" r="17" /><path d="M16 100c2-20 16-32 34-32s32 12 34 32z" /></svg>
+                )}
+              </div>
+              <p class="bp-officer-name">{o.data.name}</p>
+              <p class="bp-officer-role">{o.data.role}</p>
+            </li>
+          );
+        })}
+      </ul>
+      <div class="bp-photos">
+        <Photo wide file="olympics-fall-2026-group-by-lifeguard-tower.jpg" position="50% 62%" alt="Twelve students stand in a row on the beach smiling, some giving thumbs-up and peace signs, in front of a yellow-and-white lifeguard tower and coastal cliffs." />
+      </div>
+    </div>
+  </section>
+  <NextPage slug="people" />
+</Layout>

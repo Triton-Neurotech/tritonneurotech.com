@@ -1,10 +1,11 @@
 ---
-title: Workload-adaptive control interface
+title: "EEG Workload-Adaptive Control Interface"
 year: "2026–27"
 status: active
 kind: build
 tracks: [EEG, ML, Hardware]
-summary: An interface that reads your mental workload from EEG and takes over some of the work when you're overloaded.
+summary: "An interface that reads your mental workload from EEG and takes over some of the work when you’re overloaded."
+team: [Shreyas Rajesh (Software lead), Shakil Musthafa (Hardware lead)]
 ---
 
 ## The idea

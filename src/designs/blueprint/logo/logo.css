@@ -1,0 +1,101 @@
+/* Blueprint logo looks for TntMark. px here = SVG user units (the mark is 1386 wide).
+   Each look only sets variables; .logo-dark is the same look on a navy ground. */
+.logo-mark {
+  --lm-outline: #1b416c;
+  --lm-circuit: var(--lm-outline);
+  --lm-stemc: var(--lm-circuit);
+  --lm-letter: var(--lm-outline);
+  --lm-node: var(--lm-circuit);
+  --lm-lnode: var(--lm-letter);
+  --lm-snode: var(--lm-node);
+  --lm-nfill: none;
+  --lm-snfill: var(--lm-nfill);
+  --lm-r: 50px;
+  --lm-ow: 55px;
+  --lm-cw: var(--lm-ow);
+  --lm-lw: var(--lm-ow);
+  --lm-rw: 50px;
+  --lm-k: 1; /* line weight multiplier (small sizes) */
+  --lm-kr: 1; /* ring weight multiplier */
+  --lm-fillc: transparent;
+  --lm-knock: #fff;
+  --lm-badge: #1b416c;
+  --lm-in: #fff; /* engraved inset colour = the ground */
+  --lm-iw: 0px;
+  display: block;
+  overflow: visible;
+}
+.logo-mark .outline path { stroke: var(--lm-outline); stroke-width: calc(var(--lm-ow) * var(--lm-k) * var(--lm-s, 1)); }
+.logo-mark .circuits path { stroke: var(--lm-circuit); stroke-width: calc(var(--lm-cw) * var(--lm-k) * var(--lm-s, 1)); }
+.logo-mark .stem path { stroke: var(--lm-stemc); stroke-width: calc(var(--lm-cw) * var(--lm-k) * var(--lm-s, 1)); }
+.logo-mark .letters path { stroke: var(--lm-letter); stroke-width: calc(var(--lm-lw) * var(--lm-k) * var(--lm-s, 1)); }
+.logo-mark .nodes circle {
+  stroke: var(--lm-node);
+  stroke-width: calc(var(--lm-rw) * var(--lm-kr) * var(--lm-s, 1));
+  fill: var(--lm-nfill);
+  r: calc(var(--lm-r) * var(--lm-rs, 1));
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.logo-mark .nodes .node-letter { stroke: var(--lm-lnode); }
+.logo-mark .nodes .node-stem { stroke: var(--lm-snode); fill: var(--lm-snfill); }
+.logo-mark .nodes .node-soma { stroke: var(--lm-lnode); fill: var(--lm-lnode); r: calc((var(--lm-r) - 4px) * var(--lm-rs, 1)); }
+.logo-mark .lm-fill { fill: var(--lm-fillc); }
+.logo-mark .lm-badge { fill: var(--lm-badge); }
+.logo-mark .lm-inside .stem path { stroke: var(--lm-knock); }
+.logo-mark .lm-inset path,
+.logo-mark .lm-inset circle { stroke: var(--lm-in); stroke-width: calc(var(--lm-iw) * var(--lm-s, 1)); fill: none; }
+.logo-mark .lm-inset .node-soma { fill: none; }
+
+/* small sizes (nav, favicon): heavier so the rings stay open and lines don't vanish */
+.logo-mark.logo-small { --lm-k: 1.55; --lm-kr: 1.4; }
+
+/* official two-tone (the club's "Blue and Grey" file) */
+.lm-look-official { --lm-outline: #00629b; --lm-letter: #595959; --lm-lnode: var(--lm-outline); }
+.lm-look-official.logo-dark { --lm-outline: #5aaee3; --lm-letter: #d3d9e1; }
+/* solid navy */
+.lm-look-navy.logo-dark { --lm-outline: #ffffff; }
+/* hairline monoline */
+.lm-look-hairline { --lm-ow: 20px; --lm-rw: 18px; --lm-r: 44px; }
+.lm-look-hairline.logo-dark { --lm-outline: #ffffff; }
+.lm-look-hairline.logo-small { --lm-k: 3.2; --lm-kr: 2.8; }
+/* heavy */
+.lm-look-bold { --lm-ow: 92px; --lm-lw: 104px; --lm-rw: 84px; --lm-r: 56px; }
+.lm-look-bold.logo-dark { --lm-outline: #ffffff; }
+.lm-look-bold.logo-small { --lm-k: 1.2; --lm-kr: 1.05; }
+/* silhouette: navy brain, everything inside cut out in white */
+.lm-look-knockout { --lm-fillc: #1b416c; --lm-circuit: #ffffff; --lm-letter: #ffffff; --lm-stemc: #1b416c; --lm-snode: #1b416c; --lm-knock: #ffffff; --lm-cw: 46px; --lm-lw: 50px; --lm-rw: 42px; }
+.lm-look-knockout.logo-dark { --lm-outline: #ffffff; --lm-fillc: #ffffff; --lm-circuit: #1b416c; --lm-letter: #1b416c; --lm-stemc: #ffffff; --lm-snode: #ffffff; --lm-knock: #1b416c; }
+/* solid nodes */
+.lm-look-dots { --lm-nfill: var(--lm-outline); --lm-rw: 30px; --lm-r: 52px; --lm-cw: 44px; --lm-snode: #ff48b0; --lm-snfill: #ff48b0; }
+.lm-look-dots .nodes .node-letter { fill: var(--lm-lnode); }
+.lm-look-dots.logo-dark { --lm-outline: #ffffff; }
+/* nodes forward */
+.lm-look-nodes { --lm-outline: #9fb3cc; --lm-ow: 30px; --lm-node: #1b416c; --lm-lnode: #1b416c; --lm-snode: #ff48b0; --lm-letter: #9fb3cc; --lm-rw: 36px; --lm-r: 64px; }
+.lm-look-nodes.logo-dark { --lm-outline: rgba(255, 255, 255, 0.38); --lm-letter: rgba(255, 255, 255, 0.38); --lm-node: #ffffff; --lm-lnode: #ffffff; }
+.lm-look-nodes.logo-small { --lm-k: 2.2; --lm-kr: 1.3; }
+/* navy + pink */
+.lm-look-pink { --lm-letter: #e0288e; --lm-lw: 62px; --lm-lnode: #e0288e; }
+.lm-look-pink.logo-dark { --lm-outline: #ffffff; --lm-letter: #ff48b0; --lm-lnode: #ff48b0; }
+/* Triton blue + gold */
+.lm-look-triton { --lm-outline: #00629b; --lm-letter: #f2b400; --lm-lw: 64px; --lm-lnode: #f2b400; }
+.lm-look-triton.logo-dark { --lm-outline: #6cc0f0; --lm-letter: #ffcd00; --lm-lnode: #ffcd00; }
+/* engraved: lines drawn wide in navy, then hollowed with the ground colour */
+.lm-look-engraved { --lm-ow: 70px; --lm-rw: 62px; --lm-iw: 26px; --lm-r: 54px; }
+.lm-look-engraved.logo-dark { --lm-outline: #ffffff; --lm-in: #1b416c; }
+.lm-look-engraved.logo-small { --lm-k: 1.2; --lm-kr: 1.1; }
+/* pink on a navy tile */
+.lm-look-pinkbadge { --lm-outline: #ff48b0; --lm-badge: #1b416c; }
+/* circle seal */
+.lm-look-circle { --lm-outline: #ffffff; --lm-badge: #1b416c; --lm-snode: #ff48b0; }
+/* app icon */
+.lm-look-app { --lm-outline: #ffffff; --lm-letter: #ffcd00; --lm-lw: 64px; --lm-lnode: #ffcd00; --lm-badge: #00629b; }
+.lm-look-pinkbadge.logo-small,
+.lm-look-circle.logo-small,
+.lm-look-app.logo-small { --lm-k: 1.7; --lm-kr: 1.45; }
+.logo-mark .lm-badge,
+.logo-mark .lm-fill { transform-box: fill-box; transform-origin: center; }
+
+/* white mark on a navy rounded tile */
+.lm-look-tile { --lm-outline: #ffffff; --lm-badge: #1b416c; }
+.lm-look-tile.logo-small { --lm-k: 1.7; --lm-kr: 1.45; }

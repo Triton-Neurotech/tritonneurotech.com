@@ -1,0 +1,1246 @@
+/* ============================================================
+   BLUEPRINT, multi-page: what the split into separate pages adds.
+   ============================================================ */
+
+/* ---------- palette: Bionic's cool white stock, navy ink, The Signal's pink and violet ----------
+   Loaded last, so these tokens win over signal.css and plate.css. The hero canvas reads
+   --paper, --ink, --blue, --pink and --violet from :root. */
+:root {
+  --paper: #ffffff;
+  --paper-2: #f4f6fa;
+  --paper-blue: #f4f6fa;
+  --line-1: #e2e6ee;
+  --line-2: #cfd6e3;
+  --blue: #1b416c;
+  --ink: var(--blue);
+  --text: #2c4f77; /* 8.4:1 on white */
+  --ink-2: #3f5f86; /* 6.6:1 */
+  --ink-3: #566f8f; /* 5.2:1 */
+  --muted: #56607d;
+  --blue-mid: #6b8bb2; /* large decorative type only */
+  --blue-hover: #234f80;
+  --pink: #ff48b0; /* marks, dots, the pen: never small text */
+  --pink-text: #c2187a; /* 5.7:1 on white, 5.2:1 on --paper-2 */
+  --pink-tint: #f8d2df;
+  --pink-wash: #fdf0f6;
+  --violet: #321871; /* 14:1 */
+  --violet-text: #5a3aa6; /* 8.1:1, italic accents */
+  --violet-mid: #6b4bc0; /* 6.2:1, big numerals */
+  --violet-wash: #f3f0fa;
+  --accent-blue: #2340b8; /* Bionic's blue: 7.9:1, numerals and resting accents */
+  --blue-wash: #eef2fc;
+  --acc: var(--pink);
+  --trace: rgba(27, 65, 108, 0.75);
+  --rule: #cfd6e3;
+  --rule-soft: #e2e6ee;
+  --line: rgba(27, 65, 108, 0.55);
+  --grain: none;
+  --radius: 14px;
+}
+body.sg {
+  background: var(--paper);
+}
+body.sg::after {
+  display: none; /* no paper tooth on the white stock */
+}
+.sg ::selection {
+  background: var(--pink-tint);
+  color: var(--ink);
+}
+
+/* the hero plate on white: a faint cool vignette instead of cream */
+.hero {
+  background: radial-gradient(120% 95% at 62% 45%, #ffffff 0%, #fbfcfe 55%, var(--paper-2) 100%);
+}
+.scope-overlay {
+  background: linear-gradient(0deg, var(--paper) 0%, rgba(255, 255, 255, 0) 12%);
+}
+.scope-overlay::before {
+  background: linear-gradient(rgba(255, 255, 255, 0.92), transparent);
+}
+
+/* alternate chapters on the pale grey sheet */
+.sg-chapter:nth-of-type(odd) {
+  background: var(--paper-2);
+  box-shadow: inset 0 1px 0 var(--line-1), inset 0 -1px 0 var(--line-1);
+}
+
+/* a single-chapter page stays on white */
+.sg-chapter:only-of-type {
+  background: var(--paper);
+  box-shadow: none;
+}
+
+/* ---------- one colour rule, everywhere ----------
+   BLUE  (--blue, navy)  the main stuff: headings, body, buttons, figures, brand.
+   PINK  (--pink / --pink-text) the extra stuff: every numeral, dot, italic accent word,
+         underline, the trace's pen and nodes.
+   Hover and focus states go pink too (no violet anywhere). */
+/* the "Next" link is the one tinted band on every inner page */
+.bp-next a {
+  padding: var(--s-6) clamp(20px, 3vw, 40px) !important;
+  border: 0 !important;
+  border-radius: var(--radius);
+  background: var(--blue-wash);
+  transition: background 0.3s var(--ease);
+}
+.bp-next a:hover {
+  background: var(--pink-wash);
+}
+.bp-next a:hover .bp-next-t,
+.bp-next a:hover .bp-next-n,
+.bp-next a:hover .bp-next-a {
+  color: var(--pink-text) !important;
+}
+.sg-kicker::before {
+  border-radius: 50%;
+}
+.sg-ch-num,
+.plate-n,
+.pg-n {
+  color: var(--pink-text);
+}
+.sg-ch-title em,
+.pg-t em,
+.sg-lede em,
+.sg-ch-intro em,
+.sg-people-intro em,
+.sg-join-big em {
+  color: var(--pink-text);
+}
+.sg-nameplate > .np-line em,
+.sg-foot-name > em {
+  color: var(--blue);
+}
+.sg-btn-solid:hover,
+.btn-ink:hover {
+  background: var(--pink-text) !important;
+  border-color: var(--pink-text) !important;
+}
+.sg-standing-box {
+  background: var(--blue-wash);
+  border-radius: var(--radius);
+}
+.sg-standing-box .sg-standing-big {
+  color: var(--blue);
+}
+.sg-card-fig {
+  border-radius: var(--radius);
+  background: var(--paper-2);
+}
+.sg-card-plate {
+  border-radius: var(--radius);
+  border-color: var(--line-2);
+}
+.sg-card-plate::before {
+  background: radial-gradient(circle, var(--pink) 0.9px, transparent 1.3px) 0 0 / 7px 7px;
+  opacity: 0.18;
+}
+.sg-card a:hover .sg-card-plate {
+  border-color: var(--pink);
+}
+.sg-card a:hover .sg-card-title {
+  color: var(--pink-text);
+}
+.sg-loop-word {
+  color: var(--pink-text);
+}
+
+/* ---------- the trace: navy line, pink pen, wake and nodes ---------- */
+.sg-trace path {
+  stroke: var(--trace);
+}
+.sg-trace path.wake,
+.sg-trace path.spike,
+.sg-trace path.hot {
+  stroke: var(--pink);
+}
+.sg-trace .tl-node {
+  fill: var(--pink);
+  stroke: var(--paper);
+}
+.sg-trace .tl-twig {
+  stroke: var(--trace);
+}
+.sg-trace .tl-bouton {
+  fill: var(--ink);
+}
+.sg-trace .tl-bouton.on {
+  fill: var(--pink);
+}
+.sg-pen {
+  background: var(--pink) !important;
+  box-shadow: 0 0 0 4px rgba(255, 72, 176, 0.18), 0 0 14px 4px rgba(255, 72, 176, 0.2) !important;
+}
+.hint-dot {
+  background: var(--pink);
+}
+.lit .spec-soma,
+.lit .spec-bouton {
+  fill: var(--pink);
+}
+
+/* current page in the nav */
+.sg-nav-links a[aria-current='page'] {
+  color: var(--ink);
+}
+.sg-nav-links a[aria-current='page']:not(.sg-nav-cta)::after {
+  transform: scaleX(1);
+  background: var(--pink);
+}
+
+/* inner pages open with the title block, a little closer under the nav */
+.sg-chapter:first-child {
+  padding-top: calc(var(--nav-h) + clamp(48px, 7vw, 104px));
+}
+.bp-cover .sg-ch-title {
+  font-size: clamp(54px, 9vw, 156px);
+}
+
+/* section titles inside a page: the trace lights a node beside them in the margin */
+.sg .bp-sub {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-3);
+  margin: clamp(64px, 8vw, 112px) 0 var(--s-6);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--rule);
+  font: 600 var(--label) / 1.4 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.bp-sub-n {
+  color: var(--pink-text);
+}
+.bp-figures {
+  margin-top: 0 !important;
+}
+
+/* ---------- home: contents ---------- */
+.bp-home {
+  padding-bottom: var(--s-9);
+}
+.sg .bp-home > .bp-sub:first-child {
+  margin-top: clamp(56px, 7vw, 96px);
+}
+.bp-toc {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--gap);
+}
+.bp-toc li {
+  border-bottom: 1px solid var(--rule);
+}
+.bp-toc a {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas: 'n t cell' 'n b cell';
+  column-gap: var(--s-5);
+  row-gap: var(--s-1);
+  align-items: center;
+  padding: var(--s-6) 0;
+  color: inherit;
+  text-decoration: none;
+}
+.bp-toc-n {
+  grid-area: n;
+  align-self: start;
+  font: italic 400 clamp(36px, 3.6vw, 52px) / 0.9 var(--serif);
+  color: var(--pink-text);
+  min-width: 1.6em;
+}
+.bp-toc-t {
+  grid-area: t;
+  font: 700 clamp(26px, 2.4vw, 36px) / 1.05 var(--sans);
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  transition: color 0.3s var(--ease);
+}
+.bp-toc-b {
+  grid-area: b;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--text);
+  max-width: 34ch;
+}
+.bp-toc-cell {
+  grid-area: cell;
+  width: clamp(64px, 6vw, 88px);
+  opacity: 0.55;
+  transition: opacity 0.4s var(--ease), transform 0.6s var(--ease);
+}
+.bp-toc-cell .spec {
+  position: static;
+  margin: 0;
+  width: 100%;
+}
+.bp-toc-cell .spec-cell {
+  width: 100%;
+  height: auto;
+}
+.bp-toc a:hover .bp-toc-t,
+.bp-toc a:focus-visible .bp-toc-t {
+  color: var(--pink-text);
+}
+.bp-toc a:hover .bp-toc-cell {
+  opacity: 1;
+  transform: rotate(8deg) scale(1.06);
+}
+
+/* ---------- home: this week ---------- */
+.bp-week {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: var(--gap);
+  align-items: stretch;
+}
+.bp-week-news {
+  display: block;
+  padding: var(--s-6);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.3s var(--ease);
+}
+.bp-week-news:hover {
+  border-color: var(--pink);
+}
+.bp-week-title {
+  margin: var(--s-3) 0 var(--s-3);
+  font: 700 clamp(24px, 2.2vw, 32px) / 1.1 var(--sans);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.bp-week-news .sg-more {
+  display: inline-block;
+  margin-top: var(--s-4);
+}
+
+/* ---------- next page ---------- */
+.bp-next {
+  margin-top: clamp(96px, 11vw, 160px);
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+.bp-next a {
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  grid-template-areas: 'k k k k' 'n t b a';
+  align-items: baseline;
+  column-gap: var(--s-5);
+  row-gap: var(--s-3);
+  padding: var(--s-6) 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--rule);
+  color: inherit;
+  text-decoration: none;
+}
+.bp-next-k {
+  grid-area: k;
+  font: 600 var(--label) / 1 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pink-text);
+}
+.bp-next-n {
+  grid-area: n;
+  font: italic 400 clamp(40px, 4.4vw, 64px) / 0.9 var(--serif);
+  color: var(--pink-text);
+}
+.bp-next-t {
+  grid-area: t;
+  font: 800 clamp(36px, 4.4vw, 64px) / 0.95 var(--sans);
+  letter-spacing: -0.045em;
+  color: var(--ink);
+  transition: color 0.3s var(--ease);
+}
+.bp-next-b {
+  grid-area: b;
+  color: var(--text);
+  font-size: 17px;
+  max-width: 40ch;
+}
+.bp-next-a {
+  grid-area: a;
+  font-size: clamp(28px, 3vw, 44px);
+  color: var(--ink);
+  transition: transform 0.4s var(--ease);
+}
+.bp-next a:hover .bp-next-t {
+  color: var(--pink-text);
+}
+.bp-next a:hover .bp-next-a {
+  color: var(--pink-text);
+  transform: translateX(8px);
+}
+
+.bp-headlines {
+  margin-top: 0;
+}
+
+@media (max-width: 900px) {
+  .bp-toc {
+    grid-template-columns: 1fr;
+  }
+  .bp-week {
+    grid-template-columns: 1fr;
+  }
+  .bp-next a {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: 'k k k' 'n t a' 'b b b';
+  }
+}
+@media (max-width: 560px) {
+  .bp-toc a {
+    grid-template-columns: auto 1fr;
+    grid-template-areas: 'n t' 'n b';
+  }
+  .bp-toc-cell {
+    display: none;
+  }
+}
+
+/* ---------- club photos: full colour, no captions ---------- */
+.bp-photos {
+  margin-top: clamp(48px, 6vw, 88px);
+}
+.bp-photo {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--paper-2);
+}
+.bp-photo-wide {
+  aspect-ratio: 21 / 9;
+}
+.bp-photo-tall {
+  aspect-ratio: 4 / 5;
+}
+.bp-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+.bp-photo:hover img {
+  transform: scale(1.02);
+}
+
+/* photos stand on their own between sections: one wide frame, a two-up row, or one at two-thirds width */
+.bp-photo-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 24px);
+}
+.bp-photos-solo {
+  max-width: min(100%, 880px);
+}
+@media (max-width: 760px) {
+  .bp-photo-row {
+    grid-template-columns: 1fr;
+  }
+  .bp-photo-wide {
+    aspect-ratio: 4 / 3;
+  }
+  .bp-photo-tall {
+    aspect-ratio: 1 / 1;
+  }
+}
+.sg .bp-sub + .bp-photos {
+  margin-top: 0;
+}
+
+/* the band along the foot of the hero that the recording enters on */
+.hero-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(20px, 4vh, 48px);
+  height: clamp(56px, 7vh, 84px);
+  pointer-events: none;
+}
+.hero-band > span {
+  display: block;
+  height: 100%;
+}
+
+/* the skip link is light on navy (`.sg a` would otherwise inherit body ink) */
+.sg .sg-skip {
+  color: var(--paper);
+}
+/* phones: the trace band would run over the hint line, so the hint goes */
+@media (max-width: 760px) {
+  .hero .hint {
+    display: none;
+  }
+}
+
+/* hover / focus: pink */
+.sg-nav-links a:not(.sg-nav-cta):hover,
+.sg-nav-links a:not(.sg-nav-cta):focus-visible {
+  color: var(--pink-text);
+}
+.sg-nav-links a:not(.sg-nav-cta):hover::after {
+  background: var(--pink);
+}
+.sg-nav-cta:hover {
+  background: var(--pink-text) !important;
+  border-color: var(--pink-text) !important;
+  color: #fff !important;
+}
+.sg .bp-toc a:hover .bp-toc-t,
+.sg .bp-toc a:focus-visible .bp-toc-t,
+.sg .bp-toc a:hover .bp-toc-n {
+  color: var(--pink-text);
+}
+.sg-programs a:hover .pg-t,
+.sg-programs a:hover .pg-l,
+.sg-links a:hover,
+.sg-headlines a:hover,
+.sg-foot-grid a:hover,
+.sg-more:hover,
+.bp-week-news:hover .bp-week-title {
+  color: var(--pink-text);
+}
+.sg-more:hover,
+.sg-about-cols a:hover,
+.sg-prose a:hover {
+  text-decoration-color: var(--pink);
+  border-color: var(--pink);
+}
+.bp-week-news:hover {
+  border-color: var(--pink);
+}
+.sg-btn:not(.sg-btn-solid):hover,
+.btn:not(.btn-ink):hover {
+  color: var(--pink-text);
+  border-color: var(--pink-text);
+}
+
+/* the recording starts at an electrode: on the home page, the underline of the club's name
+   (drawn by the trace itself, so the static rule steps aside once the script runs) */
+.js .hero .h1-rule {
+  visibility: hidden;
+}
+.sg-trace .tl-start {
+  fill: var(--paper);
+  stroke: var(--pink);
+  stroke-width: 2;
+  opacity: 1;
+}
+
+/* the club's real mark in the nav */
+.sg-brand {
+  gap: 10px;
+}
+.sg-brand-mark {
+  display: block;
+  width: 34px;
+  height: auto;
+}
+
+/* ---------- the club's name ----------
+   Hovering the name sends a small wave through "NeuroTech", like a signal passing. The second
+   t of "Triton" can carry a subtle trident (tridents.ts, drawn by TritonWord.astro). */
+.hero .ht {
+  cursor: default;
+}
+.ht-l1,
+.ht-l2 {
+  display: block;
+  white-space: nowrap;
+}
+.ht-t {
+  position: relative;
+  display: inline-block;
+}
+.ht-t .tt {
+  display: inline-block;
+}
+/* a trident is chosen: the SVG draws the whole letter; the real t stays for spacing only */
+.ht[data-trident]:not([data-trident='none']) .ht-t .tt {
+  color: transparent;
+}
+.ht-t .tri {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: currentColor;
+  pointer-events: none;
+}
+.ht-t .tri > g {
+  display: none;
+}
+.ht[data-trident='spear'] .tri-spear,
+.ht[data-trident='flared'] .tri-flared,
+.ht[data-trident='short'] .tri-short {
+  display: inline;
+}
+.ht-c {
+  display: inline-block;
+  transform-origin: 50% 80%;
+}
+/* no hover wave on the letters (removed by request) */
+
+/* ---------- title treatments (?title=<id>, see titles.ts) ---------- */
+/* classic: no hover wave */
+.ht[data-title='classic']:hover .ht-c { animation: none; }
+
+/* wordmark: small spaced capitals over the big italic */
+.ht[data-title='wordmark'] .ht-l1 {
+  font-size: 0.34em;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  font-style: normal;
+  color: var(--ink-2);
+  margin: 0 0 0.12em 0.06em;
+}
+.ht[data-title='wordmark'] .ht-l2 { font-size: 1.04em; line-height: 0.95; white-space: nowrap; }
+
+/* two-tone: Tech in pink */
+.ht[data-title='twotone'] .ht-c:nth-child(n + 6) { color: var(--pink-text); }
+
+/* highlighter: a soft marker stroke behind NeuroTech */
+.ht[data-title='highlight'] .ht-l2 {
+  display: inline-block;
+  padding: 0 0.12em 0 0.04em;
+  margin-left: -0.04em;
+  background: linear-gradient(100deg, transparent 0.5%, rgba(255, 72, 176, 0.2) 2%, rgba(255, 72, 176, 0.16) 96%, transparent 99%) 0 72% / calc(var(--hl, 1) * 100%) 42% no-repeat;
+}
+/* with the script on, the marker starts empty and is inked by the trace's pen (main.ts) */
+.js .ht[data-title='highlight'] .ht-l2 {
+  --hl: 0;
+}
+
+/* signal: the letters ride a faint EEG baseline */
+.ht[data-title='signal'] .ht-c:nth-child(1) { transform: translateY(0.015em); }
+.ht[data-title='signal'] .ht-c:nth-child(2) { transform: translateY(-0.03em); }
+.ht[data-title='signal'] .ht-c:nth-child(3) { transform: translateY(0.02em); }
+.ht[data-title='signal'] .ht-c:nth-child(4) { transform: translateY(-0.015em); }
+.ht[data-title='signal'] .ht-c:nth-child(5) { transform: translateY(0.035em); }
+.ht[data-title='signal'] .ht-c:nth-child(6) { transform: translateY(-0.075em); color: var(--pink-text); }
+.ht[data-title='signal'] .ht-c:nth-child(7) { transform: translateY(0.03em); }
+.ht[data-title='signal'] .ht-c:nth-child(8) { transform: translateY(-0.02em); }
+.ht[data-title='signal'] .ht-c:nth-child(9) { transform: translateY(0.01em); }
+.ht[data-title='signal']:hover .ht-c { animation: none; }
+
+/* outline: Triton engraved, NeuroTech solid */
+.ht[data-title='outline'] .ht-l1 {
+  color: transparent;
+  -webkit-text-stroke: 1.4px var(--blue);
+}
+
+/* the vector mark in the nav (TntMark): 34px tall. !important beats the old
+   `.sg-brand svg { 26px !important }` icon rule from the plate theme. */
+.sg-brand svg.sg-brand-mark {
+  width: 40px !important;
+  height: 34px !important;
+  aspect-ratio: 1386 / 1170;
+  flex: none;
+}
+
+/* ============================================================
+   Responsive QA pass (all pages, 360px phones to 3440px ultrawide)
+   ============================================================ */
+:root {
+  --nav-h: 64px; /* plate.css draws the bar 64px tall; the menu sheet and page tops follow it */
+}
+
+/* no lone last words in titles and running copy */
+.sg-ch-title,
+.sg .bp-sub,
+.bp-toc-t,
+.bp-next-t,
+.bp-week-title,
+.sg-card-title,
+.sg-dispatch h3 {
+  text-wrap: balance;
+}
+.sg p,
+.bp-toc-b,
+.bp-next-b,
+.pg-b,
+.sg-card-sum,
+.sg-masthead-list dd {
+  text-wrap: pretty;
+}
+/* "Latest · date": the date sits one space after the dot, not a flex gap away */
+.sg-kicker > time {
+  margin-left: -4px;
+}
+
+/* the four tracks: long words ("electroencephalography") must never widen the grid */
+.sg-tracks {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.sg-tracks span {
+  overflow-wrap: break-word;
+}
+@media (max-width: 1100px) {
+  .sg-tracks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--s-6);
+  }
+}
+@media (max-width: 480px) {
+  /* one per row: the name and what it stands for side by side */
+  .sg-tracks {
+    grid-template-columns: 1fr;
+    row-gap: 0;
+  }
+  .sg-tracks li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--s-4);
+    padding: var(--s-4) 0;
+  }
+  .sg-tracks li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .sg-tracks span {
+    text-align: right;
+  }
+}
+
+/* hero kicker on phones: "est. 2018" drops to its own line instead of leaving a dangling dot */
+@media (max-width: 480px) {
+  .kicker .k-est {
+    display: block;
+  }
+  .kicker .k-sep {
+    display: none;
+  }
+}
+
+/* page titles on phones: the specimen cell steps aside (as in the home contents), and the
+   numeral and title scale with the screen so long titles ("Programs") never collide */
+@media (max-width: 560px) {
+  .sg-ch-head .spec {
+    display: none;
+  }
+  .bp-cover .sg-ch-title {
+    font-size: clamp(40px, 12.5vw, 54px);
+  }
+  .bp-cover .sg-ch-num {
+    font-size: clamp(44px, 13vw, 64px);
+  }
+}
+
+/* ---------- touch: every control at least 44px tall ---------- */
+.sg-brand {
+  min-height: 44px;
+}
+@media (max-width: 900px) {
+  .sg-brand {
+    min-height: 44px;
+  }
+  .sg-menu-btn {
+    min-height: 44px;
+    padding: 0 14px !important;
+  }
+  .sg-brand > span {
+    white-space: nowrap;
+  }
+  .sg-nav-links a:not(.sg-nav-cta) {
+    padding: 12px 0;
+  }
+  .sg-nav-cta {
+    padding: 12px 14px !important;
+  }
+  /* short landscape phones: the sheet scrolls rather than running off the screen */
+  .sg-nav nav {
+    max-height: calc(100svh - var(--nav-h));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+@media (max-width: 1100px), (pointer: coarse) {
+  .sg-foot-grid li + li {
+    margin-top: 0;
+  }
+  .sg-foot-grid li a,
+  .sg-foot-grid p a {
+    display: inline-block;
+    padding: 10px 0;
+  }
+  .sg-foot-grid .sg-kicker {
+    margin-bottom: 4px;
+  }
+  .sg-colophon a {
+    display: inline-block;
+    padding: 12px 0;
+  }
+}
+@media (min-width: 901px) and (pointer: coarse) {
+  /* tablets in landscape keep the full nav: give each link a full-height hit area */
+  .sg-nav-links a:not(.sg-nav-cta) {
+    padding: 12px 0;
+  }
+  .sg-nav-links a:not(.sg-nav-cta)::after {
+    bottom: 9px;
+  }
+}
+
+/* the intro mark never fills a short landscape screen */
+html.loader-on body .loader .loader-mark {
+  width: min(220px, 46vw, 50svh);
+}
+
+/* ======================================================================
+   Round of 21 Nov 2026
+   ====================================================================== */
+
+/* a softer pink for hovered rows and cards */
+:root {
+  --pink-wash: #fdeef5;
+}
+
+/* page titles stay on one line ("Events & news" no longer stacks); phones may wrap */
+.bp-cover .sg-ch-title {
+  white-space: nowrap;
+  font-size: clamp(48px, 7.2vw, 128px);
+}
+@media (max-width: 560px) {
+  .bp-cover .sg-ch-title {
+    white-space: normal;
+  }
+}
+
+/* home contents: the whole row lights up pink on hover, not just the title */
+.bp-toc a {
+  margin-inline: calc(-1 * var(--s-4));
+  padding-inline: var(--s-4);
+  border-radius: var(--radius);
+  transition: background-color 0.3s var(--ease);
+}
+.bp-toc a:hover,
+.bp-toc a:focus-visible {
+  background: var(--pink-wash);
+}
+
+/* home "this week": both cards tint pink on hover */
+.sg-standing-box,
+.bp-week-news {
+  transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+.sg-standing-box:hover,
+.bp-week-news:hover {
+  background: var(--pink-wash);
+  border-color: var(--pink);
+}
+
+/* projects: current teams with their leads */
+.bp-proj-note {
+  margin: calc(-1 * var(--s-3)) 0 var(--s-7);
+  max-width: 60ch;
+  color: var(--text);
+}
+.bp-current .sg-card-title {
+  margin-top: var(--s-4);
+}
+.bp-leads {
+  margin-top: var(--s-3);
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.bp-leads-k {
+  color: var(--pink-text);
+  margin-right: 0.35em;
+}
+.bp-current .sg-card a:hover .sg-card-plate,
+.bp-current .sg-card a:focus-visible .sg-card-plate {
+  background: var(--pink-wash);
+}
+
+/* people: the board with placeholder portraits */
+.bp-people-intro {
+  max-width: 28ch;
+  margin-top: var(--head-gap);
+  margin-bottom: var(--s-7);
+}
+.bp-officers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  gap: var(--s-7) var(--gap);
+}
+.bp-officer-ph {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius);
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.bp-officer-sil {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 82%;
+  fill: color-mix(in srgb, var(--blue) 10%, transparent);
+}
+.bp-officer-ini {
+  position: relative;
+  font: italic 400 clamp(30px, 3vw, 42px) / 1 var(--serif);
+  color: var(--pink-text);
+  transform: translateY(-34%);
+}
+.bp-officer-name {
+  margin-top: var(--s-3);
+  font: 400 clamp(19px, 1.5vw, 22px) / 1.2 var(--serif);
+  color: var(--ink);
+}
+.bp-officer-role {
+  margin-top: 2px;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+/* footer: the mark above the wordmark */
+.sg-foot-logo {
+  display: inline-block;
+  margin-bottom: var(--s-4);
+}
+.sg-foot-mark {
+  width: 64px;
+  height: auto;
+  display: block;
+}
+@media (max-width: 560px) {
+  .bp-officers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-6) var(--s-4);
+  }
+  .bp-officer-name {
+    font-size: 17px;
+  }
+}
+.bp-people-intro em {
+  text-decoration: none;
+}
+
+/* ---------- spacing pass (21 Nov 2026) ----------
+   `.sg p` resets margins at (0,1,1), so page-level spacing needs the .sg prefix to apply. */
+.sg .bp-people-intro {
+  margin-top: var(--head-gap);
+  margin-bottom: clamp(40px, 4.5vw, 64px);
+}
+/* 12 officers: column counts that divide 12, so no orphan row */
+.bp-officers {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(36px, 3.6vw, 52px) clamp(16px, 1.8vw, 28px);
+}
+@media (max-width: 1100px) {
+  .bp-officers { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .bp-officers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .bp-officers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7) var(--s-4); }
+}
+.sg .bp-officer-name {
+  margin-top: 14px;
+  line-height: 1.2;
+}
+.sg .bp-officer-role {
+  margin-top: 4px;
+  line-height: 1.35;
+}
+/* projects: note sits under its section title, with air before the cards */
+.sg .bp-proj-note {
+  margin: calc(-1 * var(--s-2)) 0 var(--s-6);
+}
+.bp-current .bp-leads { margin-top: var(--s-3); }
+/* events: the lead paragraph above the When/Where/Who list */
+.sg-dispatch .sg-prose > p + ul { margin-top: var(--s-4); }
+.sg-dispatch .sg-prose > ul + p { margin-top: var(--s-5); }
+@media (max-width: 760px) {
+  .sg-standing { margin-top: var(--s-5); }
+}
+/* the run-out: photo -> next card -> footer, tightened and even */
+.bp-next {
+  margin-top: clamp(40px, 4vw, 64px);
+  margin-bottom: 0;
+}
+.sg-footer {
+  padding-top: clamp(56px, 6vw, 96px);
+}
+@media (min-width: 1101px) {
+  .sg .bp-officer-name { font-size: clamp(17px, 1.3vw, 20px); }
+}
+
+/* about: one large group photo with two smaller ones stacked beside it */
+.bp-photo-mosaic {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: clamp(12px, 1.6vw, 24px);
+}
+.bp-photo-mosaic .bp-photo:first-child {
+  grid-row: 1 / span 2;
+  aspect-ratio: 3 / 2;
+}
+.bp-photo-mosaic {
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+/* the small ones take their height from the big photo, not from their own pixels */
+.bp-photo-mosaic .bp-photo:not(:first-child) {
+  aspect-ratio: auto;
+  min-height: 0;
+  height: 100%;
+}
+.bp-photo-mosaic .bp-photo:not(:first-child) img {
+  position: absolute;
+  inset: 0;
+}
+@media (max-width: 760px) {
+  .bp-photo-mosaic {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+  .bp-photo-mosaic .bp-photo:not(:first-child) {
+    height: auto;
+  }
+  .bp-photo-mosaic .bp-photo:first-child {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  .bp-photo-mosaic .bp-photo:not(:first-child) {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+/* a row of three candids under a wide photo */
+.bp-photo-row3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 24px);
+  margin-top: clamp(12px, 1.6vw, 24px);
+}
+@media (max-width: 760px) {
+  .bp-photo-row3 {
+    grid-template-columns: 1fr 1fr;
+  }
+  .bp-photo-row3 .bp-photo:first-child {
+    grid-column: 1 / -1;
+  }
+}
+/* a row3 that opens a photo block (not under a wide photo) keeps the block's own top margin */
+.bp-photos.bp-photo-row3 {
+  margin-top: clamp(48px, 6vw, 88px);
+}
+/* the photo block between the two project groups needs air before the next section title */
+.bp-current + .bp-photo-mosaic {
+  margin-top: clamp(40px, 5vw, 72px);
+}
+
+/* ---------- calendar: live event list from the club Google Calendar ---------- */
+.bp-cal {
+  --muted: var(--ink-3);
+  --step--1: 15px;
+  --step-1: clamp(19px, 1.6vw, 22px);
+}
+.bp-cal-list {
+  grid-column: 1 / span 7;
+}
+.sg .bp-cal-list > .sg-kicker {
+  margin-bottom: var(--s-4);
+}
+.bp-cal .event h3 {
+  font: 400 var(--step-1) / 1.2 var(--serif);
+  color: var(--ink);
+}
+.bp-cal .event-date strong {
+  font: italic 400 clamp(22px, 2vw, 28px) / 1 var(--serif);
+  color: var(--pink-text);
+}
+.bp-cal .event-desc,
+.bp-cal .event-meta {
+  font-size: 15px;
+  color: var(--text);
+}
+.sg .bp-cal-sub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: var(--s-6);
+}
+.bp-cal-month {
+  margin-top: clamp(48px, 6vw, 88px);
+}
+.bp-cal-month iframe {
+  display: block;
+  width: 100%;
+  height: 620px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: #fff;
+}
+.bp-cal-news {
+  max-width: 68ch;
+}
+@media (max-width: 760px) {
+  .bp-cal-list {
+    grid-column: 1 / -1;
+  }
+  .bp-cal-month iframe {
+    height: 480px;
+  }
+}
+
+/* ---------- pages outside the numbered set: project, news post, contact, 404 ---------- */
+.sg-ch-head.bp-doc {
+  grid-template-columns: 1fr !important;
+}
+.bp-cover .sg-ch-title.bp-doc-title {
+  white-space: normal;
+  font-size: clamp(40px, 5.4vw, 88px);
+  line-height: 1.02;
+  max-width: 18ch;
+}
+.sg .bp-doc-back {
+  margin-bottom: var(--s-5);
+  font-size: 15px;
+}
+.bp-doc-back a {
+  color: var(--ink-2);
+  text-decoration: none;
+}
+.bp-doc-back a:hover {
+  color: var(--pink-text);
+}
+.sg .bp-doc .sg-kicker {
+  margin-bottom: var(--s-3);
+}
+.sg .bp-doc-lede {
+  margin-top: var(--head-gap);
+  max-width: 34ch;
+}
+.bp-doc-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: clamp(32px, 4vw, 56px);
+  border-radius: var(--radius);
+}
+.bp-doc-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(200px, 280px);
+  gap: clamp(32px, 6vw, 96px);
+  margin-top: clamp(40px, 5vw, 72px);
+  align-items: start;
+}
+.sg .bp-doc-prose {
+  margin-top: clamp(32px, 4vw, 56px);
+}
+.bp-doc-side ul {
+  margin: var(--s-3) 0 var(--s-6);
+}
+.bp-doc-side li {
+  color: var(--text);
+}
+.sg .bp-doc-actions {
+  margin-top: var(--s-7);
+}
+.bp-contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 96px);
+  margin-top: clamp(40px, 5vw, 72px);
+  align-items: start;
+}
+.bp-contact .form {
+  display: grid;
+  gap: 18px;
+  max-width: 620px;
+}
+.bp-contact label {
+  display: grid;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.bp-contact input,
+.bp-contact select,
+.bp-contact textarea {
+  font: 400 17px / 1.4 var(--read);
+  color: var(--ink);
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: #fff;
+  width: 100%;
+}
+.bp-contact input:focus,
+.bp-contact select:focus,
+.bp-contact textarea:focus {
+  outline: 2px solid var(--pink);
+  outline-offset: 1px;
+  border-color: var(--pink);
+}
+.bp-contact .form .btn {
+  justify-self: start;
+}
+.bp-contact .form {
+  position: relative;
+}
+.bp-contact .bp-hp {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 0;
+  border: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.sg .bp-contact-visit {
+  margin-top: var(--s-5);
+  font-size: 15px;
+  color: var(--text);
+}
+@media (max-width: 820px) {
+  .bp-doc-body,
+  .bp-contact {
+    grid-template-columns: 1fr;
+  }
+}
+.bp-officer-ph img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* project and news write-ups: space above each heading */
+.bp-doc-body .sg-prose h2,
+.bp-doc-body .sg-prose h3,
+.bp-doc-prose h2,
+.bp-doc-prose h3 {
+  margin-top: 1.8em;
+  margin-bottom: 0.5em;
+}
+.bp-doc-body .sg-prose > :first-child,
+.bp-doc-prose > :first-child {
+  margin-top: 0;
+}

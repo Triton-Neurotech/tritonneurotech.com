@@ -1,0 +1,6 @@
+---
+// A section title inside a page. The trace passes it in the margin and lights a node.
+interface Props { n?: string }
+const { n } = Astro.props;
+---
+<h2 class="bp-sub" data-tr="ch">{n && <span class="bp-sub-n">{n}</span>}<span data-tr-rule><slot /></span></h2>

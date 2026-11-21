@@ -1,0 +1,14 @@
+---
+import { nextOf, href } from '../pages';
+interface Props { slug: string }
+const n = nextOf(Astro.props.slug);
+---
+<nav class="bp-next sg-wrap" aria-label="Next page">
+  <a href={href(n.slug)}>
+    <span class="bp-next-k">Next</span>
+    <span class="bp-next-n">{n.num}</span>
+    <span class="bp-next-t">{n.title}</span>
+    <span class="bp-next-b">{n.blurb}</span>
+    <span class="bp-next-a" aria-hidden="true">→</span>
+  </a>
+</nav>

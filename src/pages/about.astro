@@ -1,0 +1,47 @@
+---
+import { getCollection } from 'astro:content';
+import { site } from '../site.config';
+import Photo from '../designs/blueprint/components/Photo.astro';
+import Layout from '../designs/blueprint/components/Layout.astro';
+import PageHead from '../designs/blueprint/components/PageHead.astro';
+import NextPage from '../designs/blueprint/components/NextPage.astro';
+import { page } from '../designs/blueprint/pages';
+const p = page('about');
+const all = await getCollection('projects');
+---
+<Layout title="About" current="about">
+  <section class="sg-chapter">
+    <div class="sg-wrap">
+      <PageHead p={p} />
+      <div class="sg-about">
+        <p class="sg-lede" data-reveal>
+          Triton NeuroTech is a student club at UC San Diego, founded in 2018. We build EEG and EMG projects and do
+          neurotech research. <em>All majors are welcome.</em>
+        </p>
+        <div class="sg-about-cols">
+          <p data-reveal>
+            Our lab space is in the CENI collaboratory in Franklin Antonio Hall. Teams meet there on project
+            workdays to wire sensors, record signals and train models on them.
+          </p>
+          <p data-reveal>
+            Every spring our teams present at the{' '}
+            <a href={site.links.conference}>California Neurotechnology Conference</a>, which we co-host with other
+            UC and USC neurotech clubs. Last time, we placed second.
+          </p>
+        </div>
+        <ul class="sg-figures">
+        <li data-reveal><b>2018</b><span>Founded at UC San Diego</span></li>
+        <li data-reveal><b>2<sup>nd</sup></b><span>Place, California Neurotechnology Conference</span></li>
+        <li data-reveal><b>{all.length}</b><span>Projects in our archive</span></li>
+        <li data-reveal><b>4</b><span>Tracks: EEG, EMG, ML and hardware</span></li>
+        </ul>
+      </div>
+      <div class="bp-photos bp-photo-mosaic">
+        <Photo file="cntc-2026-group-on-the-steps.jpg" sizes="(max-width: 760px) 92vw, 56vw" alt="About twenty-five Triton NeuroTech members in conference attire smile together on outdoor steps at the California Neurotechnology Conference 2026." />
+        <Photo file="about-members-at-the-front.jpg" sizes="(max-width: 760px) 92vw, 28vw" alt="Four Triton NeuroTech members laugh together at the front of the meeting room." />
+        <Photo file="about-members-in-the-seats.jpg" sizes="(max-width: 760px) 92vw, 28vw" alt="Two members smile from their seats with a laptop open, the room filling in behind them." />
+      </div>
+    </div>
+  </section>
+  <NextPage slug="about" />
+</Layout>
