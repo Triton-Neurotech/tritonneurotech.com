@@ -9,7 +9,7 @@ export const site = {
   email: 'hello@tritonneurotech.com', // TODO: set up forwarding for this address
   workdays: {
     when: 'Saturdays, 11am–2pm',
-    where: 'Franklin Antonio Hall, 2nd floor',
+    where: 'Franklin Antonio Hall (FAH), 2nd floor',
   },
   links: {
     discord: 'https://discord.gg/kTBabRrAXn',

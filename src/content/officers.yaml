@@ -14,9 +14,10 @@
   role: Project Director
   photo: /officers/uddhav-panchavati.jpg
   order: 3
-- id: skylar-belsher
+- id: skye
   name: Skylar Belsher
   role: Project Director
+  photo: /officers/skylar-belsher.jpg
   order: 4
 - id: olivia-cong
   name: Olivia Cong

@@ -1,5 +1,5 @@
 ---
-title: "Biologically plausible learning vs. backpropagation"
+title: Bio-plausible Learning vs Traditional Backpropagation
 year: "2026–27"
 status: active
 kind: research

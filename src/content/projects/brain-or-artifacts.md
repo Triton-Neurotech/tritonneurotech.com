@@ -1,5 +1,5 @@
 ---
-title: "Are cheap EEG/sEMG systems decoding the brain or artifacts?"
+title: Investigating Cheap EEG/EMG Systems
 year: "2026–27"
 status: active
 kind: research

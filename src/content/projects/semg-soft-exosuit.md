@@ -1,10 +1,10 @@
 ---
-title: "sEMG Soft-Exosuit for Hand Rehabilitation and Learning"
+title: sEMG Soft-Exosuit for Rehabilitation and Learning
 year: "2026–27"
 status: active
 kind: build
-tracks: [EMG, Hardware]
-summary: "A low-cost, fabric-based glove that helps move the fingers and wrist, triggered by muscle signals from the forearm."
+tracks: [EMG, ML, Hardware]
+summary: A low-cost, fabric-based glove that helps move the fingers and wrist for rehabilitation, triggered by muscle signals from the forearm.
 team: [Tristan Lee (Software lead), Hriday Somaiya (Hardware lead)]
 ---
 
