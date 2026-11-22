@@ -17,8 +17,8 @@ const ORDER = ['semg-third-arm', 'workload-adaptive-interface', 'semg-soft-exosu
 const rank = (id: string) => (ORDER.indexOf(id) + 1 || 99);
 const sorted = [...current].sort((a, b) => rank(a.id) - rank(b.id));
 const groups = [
-  { title: 'BCI projects', note: 'Hardware + software. End-to-end brain– or muscle–computer interfaces.', items: sorted.filter((x) => x.data.kind === 'build') },
-  { title: 'Research projects', note: 'Software. An open question, real data, a write-up of what we found.', items: sorted.filter((x) => x.data.kind === 'research') },
+  { title: 'BCI projects', note: 'Hardware + Software. End-to-end brain–computer & muscle-computer interfaces.', items: sorted.filter((x) => x.data.kind === 'build') },
+  { title: 'Research projects', note: 'Software. An open question, real data, applied & theoretical ML, a write-up of what we found.', items: sorted.filter((x) => x.data.kind === 'research') },
 ];
 const pad = (n: number) => String(n).padStart(2, '0');
 let n = 0;
@@ -29,7 +29,7 @@ let n = 0;
       <PageHead p={p} />
       <div class="sg-proj-intro">
         <p class="sg-ch-intro" data-reveal>
-          Five teams for {YEAR}. They formed after the fall bootcamps and are working toward symposiums and the annual <em>California Neurotechnology Conference</em>. They will deliver a poster, a demo, a report, an open-source GitHub repo, and even papers at a workshop, conference or journal.
+          Five teams for {YEAR}. They form after fall bootcamps and work toward symposiums and the annual <em>California Neurotechnology Conference</em>. They will deliver a poster, a demo, a report, an open-source GitHub repo, and even papers at a workshop, conference or journal.
         </p>
       </div>
 
