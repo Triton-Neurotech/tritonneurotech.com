@@ -4,7 +4,7 @@ date: 2026-11-20
 summary: Learn and discuss neuroscience with us!
 ---
 
-Triton NeuroTech is hosting our **Week 8 Journal Club**, and it’s open to everyone across campus: whether you’re in neurotech, bioengineering, mechanical engineering, computer science, cognitive science, or just curious about the brain!
+Triton NeuroTech is hosting our __Week 8 Journal Club__, and it’s open to everyone across campus: whether you’re in neurotech, bioengineering, mechanical engineering, computer science, cognitive science, or just curious about the brain!
 
 ## We want you on stage to share anything neurotech-adjacent that excites you:
 
