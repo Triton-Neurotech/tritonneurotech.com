@@ -7,9 +7,11 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "prebuild": "node scripts/fetch-notion-calendar.mjs",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "calendar:fetch": "node scripts/fetch-notion-calendar.mjs"
   },
   "dependencies": {
     "astro": "^7.3.5",

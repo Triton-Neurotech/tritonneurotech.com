@@ -1,0 +1,96 @@
+{
+  "source": "notion",
+  "timeZone": "America/Los_Angeles",
+  "items": [
+    {
+      "id": "seed0000000040008000000000000005",
+      "title": "Winter Project Application Release",
+      "type": "deadline",
+      "start": "2026-12-03",
+      "end": null,
+      "allDay": true,
+      "tentative": false
+    },
+    {
+      "id": "seed0000000040008000000000000008",
+      "title": "Bingo Board scavenger hunt",
+      "type": "event",
+      "start": "2027-01-09",
+      "end": null,
+      "allDay": true,
+      "tentative": false
+    },
+    {
+      "id": "seed0000000040008000000000000010",
+      "title": "GBM",
+      "type": "event",
+      "start": "2027-01-12T16:30:00-08:00",
+      "end": "2027-01-12T19:30:00-08:00",
+      "allDay": false,
+      "tentative": false
+    },
+    {
+      "id": "seed0000000040008000000000000011",
+      "title": "Project Deadline",
+      "type": "deadline",
+      "start": "2027-01-14",
+      "end": null,
+      "allDay": true,
+      "tentative": false
+    },
+    {
+      "id": "seed0000000040008000000000000013",
+      "title": "Movie Night",
+      "type": "event",
+      "start": "2027-01-26",
+      "end": null,
+      "allDay": true,
+      "tentative": false
+    },
+    {
+      "id": "seed0000000040008000000000000015",
+      "title": "HACKATHON",
+      "type": "event",
+      "start": "2027-02-06",
+      "end": "2027-02-07",
+      "allDay": true,
+      "tentative": false
+    },
+    {
+      "id": "seed0000000040008000000000000017",
+      "title": "Project Teams Dinner",
+      "type": "event",
+      "start": "2027-02-10",
+      "end": null,
+      "allDay": true,
+      "tentative": false
+    },
+    {
+      "id": "seed0000000040008000000000000018",
+      "title": "Grad Student Panel",
+      "type": "event",
+      "start": "2027-02-17",
+      "end": null,
+      "allDay": true,
+      "tentative": false
+    },
+    {
+      "id": "seed0000000040008000000000000019",
+      "title": "Project Poster Due",
+      "type": "deadline",
+      "start": "2027-02-20",
+      "end": null,
+      "allDay": true,
+      "tentative": false
+    },
+    {
+      "id": "seed0000000040008000000000000020",
+      "title": "Winter Project Symposium",
+      "type": "event",
+      "start": "2027-03-01",
+      "end": null,
+      "allDay": true,
+      "tentative": false
+    }
+  ]
+}
