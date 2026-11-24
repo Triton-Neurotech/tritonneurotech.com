@@ -1,0 +1,63 @@
+name: Update calendar from Notion
+
+# Pulls the Notion "Calendar" database into src/data/calendar.json, commits it
+# to main if it changed, then starts the "Deploy site" workflow.
+# Setup and the officer "button": docs/notion-calendar.md
+on:
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: Redeploy even if the calendar did not change
+        type: boolean
+        default: false
+  repository_dispatch:
+    types: [notion-calendar-update]
+  schedule:
+    - cron: '17 */6 * * *' # fallback, every 6 hours
+
+permissions:
+  contents: write # commit the snapshot
+  actions: write # start deploy.yml
+
+concurrency:
+  group: notion-calendar
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # No npm install needed: the script only uses Node built-ins.
+      - name: Fetch from Notion
+        run: node scripts/fetch-notion-calendar.mjs --strict
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_CALENDAR_DB_ID: ${{ vars.NOTION_CALENDAR_DB_ID || '41a024ba8e3580e08796d1b8e563adca' }}
+      - name: Commit the snapshot if it changed
+        id: commit
+        run: |
+          if git diff --quiet -- src/data/calendar.json; then
+            echo "No calendar changes."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/calendar.json
+          git commit -m "Update calendar from Notion"
+          # Officers edit main on github.com; replay on top of anything pushed meanwhile.
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      # Pushes made with GITHUB_TOKEN don't trigger other workflows, so start the deploy explicitly.
+      - name: Redeploy the site
+        if: steps.commit.outputs.changed == 'true' || inputs.deploy
+        run: gh workflow run deploy.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
