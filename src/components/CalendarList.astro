@@ -1,0 +1,139 @@
+---
+// Upcoming events and deadlines from the Notion snapshot, soonest first.
+// Split into upcoming/past at build time, then again in the browser, so the
+// page stays right between rebuilds.
+import { items, firstDay, lastDay, laDate, weekday, monthDay, whenText } from '../lib/calendar';
+
+const today = laDate();
+const upcoming = items.filter((e) => lastDay(e) >= today);
+const past = items.filter((e) => lastDay(e) < today).reverse();
+---
+<div class="tc" data-cal>
+  {[upcoming, past].map((list, i) => {
+    const ol = (
+      <ol class="tc-list" data-cal-list={i ? 'past' : 'upcoming'}>
+        {list.map((e) => (
+          <li class={`tc-item tc-${e.type}`} data-last={lastDay(e)}>
+            <time class="tc-date" datetime={e.start}>
+              <span>{weekday(firstDay(e))}</span>
+              <strong>{monthDay(firstDay(e))}</strong>
+            </time>
+            <div>
+              <p class="tc-kind">{e.type === 'deadline' ? 'Deadline' : 'Event'}{e.tentative && <em> · tentative</em>}</p>
+              <h3>{e.title}</h3>
+              {whenText(e) && <p class="tc-meta">{whenText(e)}</p>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    );
+    return i ? (
+      <details class="tc-past" hidden={!past.length}>
+        <summary>Earlier this year (<span data-cal-count>{past.length}</span>)</summary>
+        {ol}
+      </details>
+    ) : ol;
+  })}
+  <p class="tc-empty" hidden={upcoming.length > 0}>
+    Nothing on the calendar right now. Join the Discord to hear about the next event first.
+  </p>
+</div>
+
+<script>
+  const today = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit',
+  }).format(new Date());
+  document.querySelectorAll<HTMLElement>('[data-cal]').forEach((root) => {
+    const up = root.querySelector('[data-cal-list="upcoming"]')!;
+    const past = root.querySelector('[data-cal-list="past"]')!;
+    const moved = [...up.querySelectorAll<HTMLElement>('li')].filter((li) => li.dataset.last! < today);
+    if (!moved.length) return;
+    past.prepend(...moved.reverse());
+    root.querySelector<HTMLElement>('.tc-past')!.hidden = false;
+    root.querySelector('[data-cal-count]')!.textContent = String(past.children.length);
+    root.querySelector<HTMLElement>('.tc-empty')!.hidden = up.children.length > 0;
+  });
+</script>
+
+<style>
+  .tc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .tc-item {
+    display: grid;
+    grid-template-columns: 88px 1fr;
+    gap: 20px;
+    padding: 18px 12px 18px 14px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .tc-date {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+  .tc-date span {
+    color: var(--ink-3);
+    font-size: 15px;
+  }
+  .tc-date strong {
+    font: italic 400 clamp(22px, 2vw, 28px) / 1 var(--serif);
+    color: var(--accent-blue);
+  }
+  .tc-deadline .tc-date strong {
+    color: var(--pink-text);
+  }
+  .tc-kind {
+    margin: 0 0 2px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-blue);
+  }
+  .tc-kind em {
+    color: var(--ink-3);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .tc-deadline .tc-kind {
+    color: var(--pink-text);
+  }
+  .tc-item h3 {
+    font: 400 clamp(19px, 1.6vw, 22px) / 1.2 var(--serif);
+    color: var(--ink);
+    margin: 0;
+  }
+  .tc-deadline {
+    background: linear-gradient(90deg, var(--pink-wash), transparent 70%);
+    box-shadow: inset 3px 0 0 var(--pink);
+  }
+  .tc-meta {
+    margin: 4px 0 0;
+    font-size: 15px;
+    color: var(--text);
+  }
+  .tc-past {
+    margin-top: 20px;
+  }
+  .tc-past summary {
+    cursor: pointer;
+    color: var(--ink-3);
+    font-size: 15px;
+  }
+  .tc-past .tc-list {
+    margin-top: 12px;
+    opacity: 0.75;
+  }
+  .tc-empty {
+    padding-block: 20px;
+    color: var(--ink-3);
+  }
+  @media (max-width: 520px) {
+    .tc-item {
+      grid-template-columns: 64px 1fr;
+      gap: 14px;
+    }
+  }
+</style>
