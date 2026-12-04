@@ -15,6 +15,8 @@ const projects = defineCollection({
       team: z.array(z.string()).default([]),
       github: z.string().optional(),
       image: image().optional(),
+      // Photos and figures from the team's own work, shown under the write-up
+      gallery: z.array(z.object({ src: image(), caption: z.string() })).default([]),
     }),
 });
 

@@ -10,35 +10,79 @@ export async function getStaticPaths() {
   return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
 }
 const { project } = Astro.props;
-const { Content } = await render(project);
-const { title, summary, year, tracks, team, github, image, status } = project.data;
-const state = status === 'proposed' ? 'Proposed for 2026–27' : status === 'active' ? 'In progress' : 'Complete';
+const { Content, headings } = await render(project);
+const { title, summary, year, tracks, team, github, image, status, kind, gallery } = project.data;
+const state = status === 'proposed' ? 'Proposed' : status === 'active' ? 'In progress' : 'Complete';
+const type = kind === 'research' ? 'Research project' : 'BCI build';
+const leads = team.map(parseLead);
+const sections = headings.filter((h) => h.depth === 2);
+const isModel = image?.format === 'png';
 ---
 <Layout title={title} current="projects" description={summary}>
   <section class="sg-chapter">
     <div class="sg-wrap">
-      <DocHead back={{ href: '/projects/', label: 'All projects' }} kicker={`${year} · ${state} · ${tracks.join(' / ')}`}>{title}</DocHead>
-      <p class="sg-ch-intro bp-doc-lede" data-reveal>{summary}</p>
-      {image && <Image src={image} alt="" class="bp-doc-cover" />}
-      <div class="bp-doc-body">
-        <div class="sg-prose" data-reveal><Content /></div>
-        <aside class="bp-doc-side" data-reveal>
-          {team.length > 0 && (
-            <>
-              <p class="sg-kicker">Leads</p>
-              <ul class="bp-side-leads">
-                {team.map(parseLead).map((l) => (
-                  <li>
-                    {l.photo ? <img src={l.photo} alt="" loading="lazy" /> : <span class="bp-side-ph" aria-hidden="true" />}
-                    <span>{l.name}{l.role !== 'Lead' && <small>{l.role}</small>}</span>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
-          {github && <a class="btn" href={github}>View the code <span aria-hidden="true">↗</span></a>}
-        </aside>
+      <DocHead back={{ href: '/projects/', label: 'All projects' }} kicker={`${year} · ${type}`}>{title}</DocHead>
+
+      <div class:list={['pj-hero', { 'no-img': !image }]}>
+        <div class="pj-hero-text" data-reveal>
+          <p class="sg-ch-intro pj-lede">{summary}</p>
+          <dl class="pj-facts">
+            {leads.length > 0 && (
+              <div class="pj-fact pj-fact-leads">
+                <dt>Leads</dt>
+                <dd>
+                  <ul class="bp-side-leads">
+                    {leads.map((l) => (
+                      <li>
+                        {l.photo ? <img src={l.photo} alt="" loading="lazy" /> : <span class="bp-side-ph" aria-hidden="true" />}
+                        <span>{l.name}{l.role !== 'Lead' && <small>{l.role}</small>}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            )}
+            <div class="pj-fact"><dt>Status</dt><dd>{state}</dd></div>
+            {tracks.length > 0 && (
+              <div class="pj-fact"><dt>Focus</dt><dd class="pj-tags">{tracks.map((t) => <span>{t}</span>)}</dd></div>
+            )}
+          </dl>
+          {github && <a class="btn pj-code" href={github}>View the code <span aria-hidden="true">↗</span></a>}
+        </div>
+        {image && (
+          <div class:list={['pj-hero-img', { 'is-model': isModel }]} data-reveal>
+            <Image src={image} alt="" widths={[480, 800, 1200]} sizes="(max-width: 900px) 92vw, 46vw" />
+          </div>
+        )}
       </div>
+
+      <div class:list={['pj-body', { 'no-toc': sections.length < 3 }]}>
+        {sections.length >= 3 && (
+          <nav class="pj-toc" aria-label="On this page">
+            <p class="sg-kicker">On this page</p>
+            <ol>
+              {sections.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+            </ol>
+          </nav>
+        )}
+        <div class="sg-prose pj-prose" data-reveal><Content /></div>
+      </div>
+
+      {gallery.length > 0 && (
+        <div class="pj-gallery-wrap">
+          <p class="sg-kicker">From the workbench</p>
+          <div class="pj-gallery">
+            {gallery.map((g) => (
+              <figure class:list={[{ 'is-figure': g.src.format === 'png' }]}>
+                <div class="pj-shot">
+                  <Image src={g.src} alt={g.caption} widths={[360, 640, 960]} sizes="(max-width: 760px) 92vw, 30vw" />
+                </div>
+                <figcaption>{g.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   </section>
 </Layout>

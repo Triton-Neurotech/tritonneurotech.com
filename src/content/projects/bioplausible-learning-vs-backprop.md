@@ -4,27 +4,54 @@ year: "2026–27"
 status: active
 kind: research
 tracks: [EEG, ML]
-summary: "Do local learning rules make vision networks more brain-like? Comparing CNNs trained three ways against human EEG responses to the same images."
+summary: "Do brain-like learning rules make a network see images more like a human brain does, or do they just make it worse?"
 team: [Amartya Raybo Ghosh, Sanaa Taneja]
 image: ./images/bioplausible-model.png
 ---
 
 ## The question
 
-Do local, biologically plausible learning rules explain the visual cortex better than standard backpropagation?
+Every AI vision model learns with backpropagation, where errors travel back through the same weights. The brain can't do that: a real neuron would need to know the strength of every connection downstream of it. This is the "weight transport" problem.
 
-## The plan
+Bio-plausible rules learn from local signals only. The first one the team tests, **feedback alignment**, sends errors back through fixed random wiring instead.
 
-1. Train the same convolutional neural network on the same image classification task three ways: standard backpropagation, feedback alignment and predictive coding.
-2. Extract each trained model's layer activations.
-3. Compare those activation patterns with real human EEG responses to the same images.
+Do these rules make a network see more like a human brain does, or just make it worse?
 
-## Example
+## The approach
 
-- Classify natural images from the THINGS image set.
-- Build a representational dissimilarity matrix (RDM) for each model layer.
-- Correlate each one against EEG-derived RDMs from the THINGS-EEG2 dataset, at each timepoint.
-- Find which learning rule best predicts the time course of the brain's visual response.
+The same 200 everyday photos from the THINGS image set go to two kinds of "brain":
+
+1. **A network** A CNN trained with backpropagation or feedback alignment. For each layer, a representational dissimilarity matrix (RDM) records how differently it sees every pair of photos.
+2. **People** The same photos were shown to 10 people while EEG recorded 17 channels over the visual cortex, from the [THINGS-EEG2 dataset](https://pmc.ncbi.nlm.nih.gov/articles/PMC9771828). A brain RDM is built every 10 ms after a photo appears.
+3. **The comparison** Representational similarity analysis (RSA) shows which network layer matches the brain, and when.
+
+## Progress this fall
+
+1. **Foundations** How backprop works, why it can't work in the brain, and a first CNN trained on MNIST.
+2. **Feedback alignment from scratch** Wrote the feedback alignment backward pass in PyTorch and ran it on MNIST.
+3. **Feedback alignment in a CNN, plus RSA** On CIFAR-10, backprop reached 75% and feedback alignment 53%. Introduced RDMs, RSA and UMAP.
+4. **The real comparison** Two teams: one trained backprop and feedback alignment on 16,540 photos, the other built the brain RDMs.
+
+Between workdays, members do weekly homework, Kahoot quizzes and workbooks.
+
+## First results
+
+Both rules learn; backpropagation learns faster. Across 1,654 image categories, where chance is 0.06%:
+
+- **Backpropagation:** 1.7% top-1 accuracy after 20 epochs, 28× chance.
+- **Feedback alignment:** 0.7% top-1, 12× chance.
+
+The brain-similarity comparison of untrained, backprop and feedback-alignment networks is in progress.
+
+## What's next
+
+A new bio-plausible learning rule every two workdays:
+
+1. **Winter break · Baselines** Final backprop and feedback alignment runs, 5 seeds each.
+2. **January · Predictive coding and target propagation**
+3. **February · Equilibrium propagation and e-prop,** a spiking-style rule.
+4. **March · Compare all** Match every rule against the brain on several metrics.
+5. **April · Poster** at the California Neurotechnology Conference 2027.
 
 ## What it produces
 
@@ -32,5 +59,3 @@ Do local, biologically plausible learning rules explain the visual cortex better
 - A brain-similarity (RSA) score for each rule at each timepoint
 - A comparison of compute and training cost
 - A test of whether "biologically plausible" rules are actually more brain-like, not just less accurate
-
-Dataset: [THINGS-EEG2](https://pmc.ncbi.nlm.nih.gov/articles/PMC9771828).
