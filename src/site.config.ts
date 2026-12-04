@@ -5,7 +5,7 @@ export const site = {
   name: 'Triton NeuroTech',
   shortName: 'TNT',
   description:
-    "UC San Diego's neurotechnology club: EEG and EMG projects, research, bootcamps and events.",
+    "UC San Diego’s neurotechnology club: EEG and EMG projects, research, bootcamps and events.",
   email: 'hello@tritonneurotech.com', // TODO: set up forwarding for this address
   workdays: {
     when: 'Saturdays, 11am–2pm',

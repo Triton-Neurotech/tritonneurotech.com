@@ -1,5 +1,5 @@
 ---
-title: Fall 2026 - NeuroTech Olympics
+title: "Fall 2026: NeuroTech Olympics"
 date: 2026-10-24
 summary: Our kickoff field day at La Jolla Shores, where Project Teams met for the first time!
 cover: olympics-fall-2026-pizza-circle.jpg
@@ -11,54 +11,53 @@ Huge thank you to all the project members and leads who came out today for the N
 
 Congratulations to the top 3 teams!
 
-**NeuroTech Olympics Team Placements:**
+## Team placements
 
-- 1st. Break an arm
-- 2nd. Butter fingers
-- 3rd. EEG monkeys
+- **1st:** Break an arm
+- **2nd:** Butter fingers
+- **3rd:** EEG monkeys
 
-## Official Team Names
+## Official team names
 
-- Arm: Break an arm
-- Exosuit: Butter fingers
-- Workload: Kenny the 5th
-- Bioplausible: Blue coma
-- EEG/EMG Research: EEG monkeys
+- **Arm:** Break an arm
+- **Exosuit:** Butter fingers
+- **Workload:** Kenny the 5th
+- **Bioplausible:** Blue coma
+- **EEG/EMG Research:** EEG monkeys
 
+## Event results
 
-## Event Results
+### Wheelbarrow Race
 
-**Wheelbarrow Race**
+- **1st:** Kenny the 5th
+- **2nd:** Butter fingers
+- **3rd:** Break an arm
 
-- 1st. Kenny the 5th
-- 2nd. Butter fingers
-- 3rd. Break an arm
+### Tug of War
 
-**Tug of War**
+- **1st:** Break an arm
+- **2nd:** Officers
+- **3rd:** EEG monkeys
 
-- 1st. Break an arm
-- 2nd. Officers
-- 3rd. EEG monkeys
+### Egg Race
 
-**Egg Race**
+- **1st:** Officers
+- **2nd:** Break an arm
+- **3rd:** Butter fingers
 
-- 1st. Officers
-- 2nd. Break an arm
-- 3rd. Butter fingers
+### Soccer
 
-**Soccer**
+- **1st:** Break an arm
+- **2nd & 3rd:** Draw
 
-- 1st. Break an arm
-- 2nd & 3rd. Draw
+### Sack Race
 
-**Sack Race**
+- **1st:** Break an arm
+- **2nd:** Butter fingers
+- **3rd:** Blue coma
 
-- 1st. Break an arm
-- 2nd. Butter fingers
-- 3rd. Blue coma
+### Watermelon Eating Contest
 
-**Watermelon Eating Contest**
-
-- 1st. EEG monkeys
-- 2nd. Blue coma
-- 3rd. Officers
+- **1st:** EEG monkeys
+- **2nd:** Blue coma
+- **3rd:** Officers

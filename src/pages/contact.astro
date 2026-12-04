@@ -21,7 +21,7 @@ const action = site.formspreeId ? `https://formspree.io/f/${site.formspreeId}` :
             <input name="email" type="email" autocomplete="email" required />
           </label>
           <label>
-            <span>What's this about?</span>
+            <span>What’s this about?</span>
             <select name="topic">
               <option>Joining the club</option>
               <option>Sponsorship</option>
@@ -76,7 +76,7 @@ const action = site.formspreeId ? `https://formspree.io/f/${site.formspreeId}` :
       form.reset();
       status!.textContent = 'Message sent. We usually reply within a few days.';
     } catch {
-      status!.textContent = `Your message didn't send. Try again, or email ${form.dataset.email}.`;
+      status!.textContent = `Your message didn’t send. Try again, or email ${form.dataset.email}.`;
     } finally {
       btn.disabled = false;
     }

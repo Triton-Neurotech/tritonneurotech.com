@@ -16,7 +16,17 @@ const projects = defineCollection({
       github: z.string().optional(),
       image: image().optional(),
       // Photos and figures from the team's own work, shown under the write-up
-      gallery: z.array(z.object({ src: image(), caption: z.string() })).default([]),
+      gallery: z
+        .array(
+          z.object({
+            src: image(),
+            caption: z.string(),
+            // 'contain' for drawings on white; photos fill the frame
+            fit: z.enum(['cover', 'contain']).default('cover'),
+            position: z.string().optional(), // e.g. '50% 20%' to keep heads in frame
+          }),
+        )
+        .default([]),
     }),
 });
 

@@ -39,9 +39,9 @@ It's low-cost, gel-free and lets you place electrodes where you want. The trade-
 
 ## What's next
 
-1. **SSVEP first** Data collection starts with SSVEP, then moves through P300 and motor imagery.
-2. **Artifact tests** For each paradigm, test whether facial EMG or eye movements alone can predict the class, then drop frontal electrodes and contaminated trials and check whether the EEG result still holds.
-3. **More participants** Experiments run within Triton NeuroTech, and hopefully through UCSD's SONA research pool.
+1. **SSVEP first.** Data collection starts with SSVEP, then moves through P300 and motor imagery.
+2. **Artifact tests.** For each paradigm, test whether facial EMG or eye movements alone can predict the class, then drop frontal electrodes and contaminated trials and check whether the EEG result still holds.
+3. **More participants.** Experiments run within Triton NeuroTech, and hopefully through UCSD’s SONA research pool.
 
 ## What it produces
 

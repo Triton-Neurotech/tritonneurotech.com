@@ -8,16 +8,18 @@ interface Props {
   file: string;
   alt: string;
   wide?: boolean;
+  /** keep the 21:9 panorama on phones too (group photos) */
+  pano?: boolean;
   tall?: boolean;
   position?: string;
   eager?: boolean;
   sizes?: string;
 }
-const { file, alt, wide = false, tall = false, position, eager = false, sizes } = Astro.props;
+const { file, alt, wide = false, pano = false, tall = false, position, eager = false, sizes } = Astro.props;
 const src = files[`../img/drive/${file}`]?.default;
 if (!src) throw new Error(`Blueprint photo not found: ${file}`);
 ---
-<figure class:list={['bp-photo', { 'bp-photo-wide': wide, 'bp-photo-tall': tall }]} data-reveal>
+<figure class:list={['bp-photo', { 'bp-photo-wide': wide, 'bp-photo-pano': pano, 'bp-photo-tall': tall }]} data-reveal>
   <Image
     src={src}
     alt={alt}

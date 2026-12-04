@@ -30,7 +30,7 @@ export const nextOf = (slug: string) => pages[(pages.findIndex((p) => p.slug ===
 
 export const programs = [
   { n: '2.1', title: 'Projects', em: 'year-long teams', body: 'Small teams build brain–computer interfaces and run EEG and EMG research from fall to spring, then present at the conference.', href: href('projects'), link: 'See projects' },
-  { n: '2.2', title: 'Bootcamps', em: 'no experience needed', body: 'Fall bootcamp sessions on EEG, EMG, deep learning and hardware. No experience needed, and they lead straight into project teams.', href: href('calendar'), link: 'See dates' },
+  { n: '2.2', title: 'Bootcamps', em: 'no experience needed', body: 'Fall bootcamp sessions on EEG, EMG, deep learning and hardware. They lead straight into project teams.', href: href('calendar'), link: 'See dates' },
   { n: '2.3', title: 'Conference', em: 'co-hosted', body: 'We co-host the annual California Neurotechnology Conference with UC Berkeley, UCLA, UC Davis, UC Santa Barbara, USC, Stanford and others.', href: site.links.conference, link: 'Conference site' },
   { n: '2.4', title: 'Events', em: 'all quarter', body: 'Speakers, lab panels, symposiums, showcases, journal club and socials. Open to every major.', href: href('calendar'), link: 'See calendar' },
 ];

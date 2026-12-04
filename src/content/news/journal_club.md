@@ -1,5 +1,5 @@
 ---
-title: Week 8 Journal Club 
+title: Week 8 Journal Club
 date: 2026-11-20
 summary: Learn and discuss neuroscience with us!
 cover: about-members-in-the-seats.jpg
@@ -7,20 +7,20 @@ cover: about-members-in-the-seats.jpg
 
 Triton NeuroTech is hosting our __Week 8 Journal Club__, and it’s open to everyone across campus: whether you’re in neurotech, bioengineering, mechanical engineering, computer science, cognitive science, or just curious about the brain!
 
-## We want you on stage to share anything neurotech-adjacent that excites you:
+We want you on stage to share anything neurotech-adjacent that excites you:
 
 - Your own research, lab work, senior design, or side projects
 - Recent news, breakthrough papers, or industry tech you’ve followed
 - Cool concepts you want to talk about (BCIs, neuroprosthetics, neural decoding, biosignals, bio-robotics, etc.)
 
-## Event Details:
+## Event details
 
-- **Date**: Friday, November 20, 2026
-- **Time**: 6:30 PM
-- **Location**: 2512 Henry Booker Room (Jacobs Hall, ECE Student Orgs)
-- **Who**: Open to ANY UCSD student (undergrad, MS, PhD) from ANY major/club!
+- **Date:** Friday, November 20, 2026
+- **Time:** 6:30 PM
+- **Location:** 2512 Henry Booker Room (Jacobs Hall, ECE Student Orgs)
+- **Who:** Open to ANY UCSD student (undergrad, MS, PhD) from ANY major/club!
 
-## How It Works:
+## How it works
 
 - Present solo or with a team (one 5-minute slot per group).
 - TNT officers will also be presenting what we’re working on, so come connect and see our research!

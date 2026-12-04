@@ -1,11 +1,11 @@
 ---
 title: Deep Learning Bootcamp Series
 date: 2026-11-15
-summary: 2 hour introductory sessions to topics in deep learning
+summary: Two-hour introductory sessions on topics in deep learning.
 cover: eeg-bootcamp-fall-2026-crowd.jpg
 ---
 
-Triton NeuroTech will be beginning our __Deep Learning Bootcamp Series__ this Tuesday, November 10th!
+Triton NeuroTech’s __Deep Learning Bootcamp Series__ runs Tuesday, November 10 and Sunday, November 15.
 
 The Bootcamp Series is open to all UCSD students, regardless of experience. __If you are a Project Team Member in the Software Track__, attendance to a single Deep Learning Bootcamp Session is required of you (equivalent to workday attendance).
 
@@ -14,8 +14,8 @@ The Bootcamp Series is open to all UCSD students, regardless of experience. __If
 
 - **Recommended Prerequisites:** Watch the deep learning series & LLM series from 3Blue1Brown
 
-## Bootcamp Sessions:
-- Deep Learning Bootcamp Session 1 - TUES NOV 10, 5-7 PM @WLH 2113
-- Deep Learning Bootcamp Session 2 - SUN NOV 15: 11-1PM @ FAH
+## Bootcamp sessions
+- **Session 1:** Tuesday, November 10, 5–7 PM, WLH 2113
+- **Session 2:** Sunday, November 15, 11 AM–1 PM, Franklin Antonio Hall
 
 **Please RSVP for your choice of session if you haven't done so yet! RSVP forms can be found on [this Google Form](https://forms.gle/FGtLouG279WsCipJ6).**

@@ -194,9 +194,13 @@ const ttUser = site.links.tiktok.split('@').pop();
   }
   .jn-frame {
     display: grid;
-    place-items: center;
+    /* fixed tracks, so the iframe fills the window instead of shrinking to its default width */
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    place-items: stretch;
     overflow: hidden;
   }
+  .jn-frame :global(.jn-fallback) { place-self: center; }
   .jn-frame-ig {
     height: calc(126px + 66.7cqw);
   }

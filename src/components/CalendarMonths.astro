@@ -32,7 +32,7 @@ const today = laDate();
                       <ul>
                         {d.items.map((e) => (
                           <li class={`tm-chip tm-${e.type}`} title={[e.title, whenText(e)].filter(Boolean).join(', ')}>
-                            {e.type === 'deadline' && <span class="tm-tag">Due</span>}
+                            {e.type === 'deadline' && <span class="tm-tag">{/\bopens?\b/i.test(e.title) ? 'Opens' : 'Due'}</span>}
                             {!e.allDay && firstDay(e) === d.date && <span class="tm-time">{clock(e.start)}</span>}
                             {e.title}{e.tentative && '?'}
                           </li>

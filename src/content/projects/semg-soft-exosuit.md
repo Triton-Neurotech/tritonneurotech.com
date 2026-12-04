@@ -10,8 +10,10 @@ image: ./images/exosuit-model.png
 gallery:
   - src: ./images/exosuit-bellow-cad.png
     caption: One of the TPU bellow designs for the fingers.
+    fit: contain
   - src: ./images/exosuit-bellow-strip.png
     caption: A full-finger bellow strip in CAD.
+    fit: contain
   - src: ../../designs/blueprint/img/drive/project-2026-emg-data-review.jpg
     caption: Reviewing recorded EMG data at a workday.
   - src: ./images/exosuit-band-live.jpg
@@ -28,10 +30,10 @@ An armband on the forearm records sEMG. A microcontroller on the arm classifies 
 
 The glove uses TPU bellows along the fingers. They add gentle resistance as the hand closes and assist as it opens.
 
-1. **sEMG input** from the armband
-2. **Signal processing** and movement-intent classification
-3. **Onboard control** that turns intent into actuator commands
-4. **Assisted movement** of the fingers
+1. **Sense.** The armband records sEMG from the forearm.
+2. **Classify.** Signal processing detects the intended movement.
+3. **Control.** The onboard microcontroller turns that intent into actuator commands.
+4. **Assist.** The glove helps the fingers move.
 
 ## Progress this fall
 
@@ -43,10 +45,10 @@ The glove uses TPU bellows along the fingers. They add gentle resistance as the 
 
 ### Software: four workdays, from Arduino to real muscle data
 
-1. **Oct 31 · Arduino basics** Came to build a traffic light, left with Pong and Snake running on sensors and a joystick.
-2. **Nov 7 · EMG 101** A live EMG band demo, then filtering and the ML models we could use.
-3. **Nov 14 · Fist detector** Filtered fist recordings and trained classifiers. 94% accuracy, but the model learned the recording, not the gesture.
-4. **Nov 21 · A fair dataset** Recorded five teammates on a Meta Neural Band in one sitting, with every moment labeled.
+1. **Oct 31 · Arduino basics.** Came to build a traffic light, left with Pong and Snake running on sensors and a joystick.
+2. **Nov 7 · EMG 101.** A live EMG band demo, then filtering and the ML models we could use.
+3. **Nov 14 · Fist detector.** Filtered fist recordings and trained classifiers. 94% accuracy, but the model learned the recording, not the gesture.
+4. **Nov 21 · A fair dataset.** Recorded five teammates on a Meta Neural Band in one sitting, with every moment labeled.
 
 > Biggest lesson so far: a high score means nothing if the test is unfair. Every model is now tested on rounds it has never seen.
 
@@ -54,12 +56,12 @@ The team also built an app that teaches the band to read your hand: a live fit c
 
 ## What's next
 
-1. **Mechanical design:** finalize the bellows and finger supports in CAD and start TPU fabrication.
-2. **Actuation:** choose pneumatics or servos and test tendon routing and finger movement.
-3. **Wireless:** connect the Meta armband to the onboard processor.
-4. **EMG model:** train the real-time finger-movement classifier.
-5. **Integration:** bring together the microcontroller, motor control and feedback sensors.
-6. **System testing:** make sure the full glove is reliable and responsive.
+1. **Mechanical design.** Finalize the bellows and finger supports in CAD and start TPU fabrication.
+2. **Actuation.** Choose pneumatics or servos and test tendon routing and finger movement.
+3. **Wireless.** Connect the Meta armband to the onboard processor.
+4. **EMG model.** Train the real-time finger-movement classifier.
+5. **Integration.** Bring together the microcontroller, motor control and feedback sensors.
+6. **System testing.** Make sure the full glove is reliable and responsive.
 
 ## How we'll measure it
 

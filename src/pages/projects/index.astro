@@ -41,7 +41,7 @@ let n = 0;
         <>
           <SubHead>{g.title}</SubHead>
           <p class="bp-proj-note" data-reveal>{g.note}</p>
-          <ol class="sg-bench bp-current">
+          <ol class:list={['sg-bench bp-current', { 'is-pair': g.items.length === 2 }]}>
             {g.items.map((x) => {
               n += 1;
               return (
@@ -59,7 +59,7 @@ let n = 0;
                     <h3 class="sg-card-title">{x.data.title}</h3>
                     <p class="sg-card-sum">{x.data.summary}</p>
                     {x.data.team.length > 0 && (
-                      <p class="bp-leads"><span class="bp-leads-k">Leads</span> {x.data.team.join(' · ')}</p>
+                      <p class="bp-leads"><span class="bp-leads-k">Leads</span> {x.data.team.map((t, i) => <>{i > 0 && ' · '}<span class="nw">{t}</span></>)}</p>
                     )}
                   </a>
                 </li>
@@ -79,7 +79,7 @@ let n = 0;
       {leads.length > 0 && (
         <>
           <SubHead>Project leads</SubHead>
-          <p class="sg-people-intro bp-leads-intro" data-reveal>The students who run this year's project teams.</p>
+          <p class="sg-people-intro bp-leads-intro" data-reveal>The students who run this year’s project teams.</p>
           <ul class="bp-officers bp-lead-grid">
             {leads.map((l) => (
               <li class="bp-officer" data-reveal>
@@ -91,7 +91,7 @@ let n = 0;
                   )}
                 </div>
                 <p class="bp-officer-name">{l.name}</p>
-                <p class="bp-officer-role"><a href={`/projects/${l.project.id}/`}>{l.project.data.title}</a>{l.role !== 'Lead' && <> · {l.role}</>}</p>
+                <p class="bp-officer-role">{l.role === 'Lead' ? (l.project.data.kind === 'research' ? 'Research lead' : 'Lead') : l.role}<br /><a href={`/projects/${l.project.id}/`}>{l.project.data.title}</a></p>
               </li>
             ))}
           </ul>

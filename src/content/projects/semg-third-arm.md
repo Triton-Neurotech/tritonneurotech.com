@@ -12,8 +12,9 @@ gallery:
     caption: The finished camera rig, built to film the hand from four angles.
   - src: ./images/third-arm-rig-build.jpg
     caption: Assembling the wooden frame.
+    position: 50% 15%
   - src: ./images/third-arm-band-pcb-render.png
-    caption: The team's own 8-channel EMG band, designed in KiCad.
+    caption: The team’s own 8-channel EMG band, designed in KiCad.
   - src: ./images/third-arm-band-pcb-layout.png
     caption: Its 4-layer, 45 × 25 mm board layout.
 ---
@@ -33,16 +34,16 @@ Decoding both, not just the pose, is what makes it possible to grip an object fi
 
 ## Progress this fall
 
-1. **Camera rig** A wooden frame with aluminum extrusions, so four iPhone cameras can move in two dimensions and see the hand and forearm without obstruction. 3D-printed pivots hold the cameras.
-2. **Our own EMG band** An 8-channel front end (TI ADS1298, 24-bit, 2 kHz) on a XIAO nRF52840 that streams over Bluetooth LE, with a 9-axis IMU and magnetometer, on a 4-layer 45 × 25 mm board.
-3. **EMG-to-pose pipeline** EMG streams in through RawMeta. Camera, AirPods IMU and EMG data are synced to one clock with LSL. MediaPipe motion tracking on the camera footage gives the "ground truth" hand pose that the decoder learns to predict.
+1. **Camera rig.** A wooden frame with aluminum extrusions, so four iPhone cameras can move in two dimensions and see the hand and forearm without obstruction. 3D-printed pivots hold the cameras.
+2. **Our own EMG band.** An 8-channel front end (TI ADS1298, 24-bit, 2 kHz) on a XIAO nRF52840 that streams over Bluetooth LE, with a 9-axis IMU and magnetometer, on a 4-layer 45 × 25 mm board.
+3. **EMG-to-pose pipeline.** EMG streams in through RawMeta. Camera, AirPods IMU and EMG data are synced to one clock with LSL. MediaPipe motion tracking on the camera footage gives the "ground truth" hand pose that the decoder learns to predict.
 
 ## What's next
 
-- **Stiffness rig:** a test bench, inspired by Shi et al. (2020), that treats muscles like springs to measure stiffness directly.
-- **EMG to stiffness:** decoding stiffness alongside pose.
-- **Robot hand:** separate flexor and extensor tendons, so the hand can reproduce both pose and stiffness.
-- **Robotic arm control:** driving the third arm from the decoded signals.
+1. **Stiffness rig.** A test bench, inspired by Shi et al. (2020), that treats muscles like springs to measure stiffness directly.
+2. **EMG to stiffness.** Decode stiffness alongside pose.
+3. **Robot hand.** Separate flexor and extensor tendons, so the hand can reproduce both pose and stiffness.
+4. **Robotic arm control.** Drive the third arm from the decoded signals.
 
 ## How we'll measure it
 

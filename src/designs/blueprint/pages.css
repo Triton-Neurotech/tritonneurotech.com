@@ -1465,9 +1465,6 @@ html.loader-on body .loader .loader-mark {
   height: auto;
   border-radius: var(--radius);
 }
-.pj-hero-img.is-model {
-  background: radial-gradient(ellipse at 50% 60%, var(--paper-2) 0%, transparent 70%);
-}
 .pj-hero-img.is-model img { border-radius: 0; }
 
 .pj-body {
@@ -1516,7 +1513,6 @@ html.loader-on body .loader .loader-mark {
 .sg .pj-prose h3 { margin: 1.6em 0 0.4em; font-size: 22px; color: var(--ink); }
 .sg .pj-prose ul { margin-top: 12px; }
 .sg .pj-prose li { padding: 12px 0; }
-.sg .pj-prose li strong { display: inline; font-size: 15px; margin-right: 6px; }
 /* ordered lists read as a timeline: a numbered dot on a rail */
 .sg .pj-prose ol {
   list-style: none;
@@ -1553,7 +1549,6 @@ html.loader-on body .loader .loader-mark {
   width: 2px;
   background: var(--line-2);
 }
-.sg .pj-prose ol > li strong { display: block; margin: 4px 0 2px; }
 .sg .pj-prose blockquote {
   margin: 24px 0 0;
   padding: 18px 22px;
@@ -1595,9 +1590,85 @@ html.loader-on body .loader .loader-mark {
   .pj-toc ol { display: flex; flex-wrap: wrap; gap: 4px 18px; }
   .pj-toc a { border: 0; padding: 4px 0; }
 }
-.sg .pj-prose ol > li strong { font-size: 16px !important; font-weight: 600 !important; color: var(--ink); }
 .is-figure .pj-shot { background: #fff; border: 1px solid var(--line-1); }
-.sg .pj-prose ul > li strong { font-size: inherit !important; font-weight: 600 !important; margin-right: 2px; }
 
 /* about: side paragraphs line up with the top of the lede */
 .sg .sg-about-cols { align-self: start; padding-top: 0.5em; }
+
+/* Bold text inside writing stays inline bold text. (plate.css styles every
+   .sg-prose strong as a small block label, which split sentences apart.) */
+.sg .sg-prose strong {
+  display: inline;
+  font-family: inherit !important;
+  font-size: inherit !important;
+  font-weight: 600 !important;
+  line-height: inherit;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: var(--ink);
+}
+/* except the title that starts a project timeline step */
+
+/* project page polish */
+.sg .pj-hero { align-items: start; }
+.sg .pj-hero-text { padding-top: 8px; }
+.pj-hero-img.is-photo img { aspect-ratio: 4 / 3; object-fit: cover; }
+.sg .pj-facts { grid-template-columns: auto minmax(0, 1fr); }
+.sg .pj-prose ol > li { padding-top: 3px; }
+.sg .pj-prose em { font-family: inherit; font-size: inherit; line-height: inherit; }
+.sg .pj-prose > ul:last-child { border-bottom: 0; }
+.sg .pj-prose table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+.sg .pj-prose th, .sg .pj-prose td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.sg .pj-prose th { font-weight: 600; color: var(--ink); }
+.sg .pj-prose p > img:only-child { max-width: min(100%, 560px); margin-inline: auto; }
+.pj-shot img { object-position: 50% 40%; }
+.sg .pj-body.no-toc { grid-template-columns: minmax(160px, 220px) minmax(0, 1fr); }
+.sg .pj-body.no-toc .pj-prose { grid-column: 2; }
+@media (max-width: 900px) { .sg .pj-body.no-toc { grid-template-columns: 1fr; } .sg .pj-body.no-toc .pj-prose { grid-column: 1; } }
+.sg .bp-photo-pano { aspect-ratio: 21 / 9 !important; }
+.sg .pj-prose.bp-doc-prose { margin-top: clamp(32px, 4vw, 56px); }
+.sg .pj-prose p + ul, .sg .pj-prose p + ol { margin-top: 18px; }
+.sg .pj-prose h3 + ul { margin-top: 8px; }
+.sg .pj-prose h3 { font-family: var(--display); font-size: 24px; line-height: 1.2; }
+
+/* tentative pill: wraps cleanly inside its own padding on phones */
+.sg .bp-cal-tentative {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  padding: 6px 14px;
+  border-radius: 18px;
+  line-height: 1.35;
+}
+/* stats labels use the full column */
+.sg .sg-figures span { max-width: 30ch; }
+/* "Next" card description */
+.sg .bp-next-b { max-width: 46ch; text-wrap: pretty; }
+/* headings and card titles: balanced lines, no lone last word */
+.sg h1, .sg h2, .sg h3, .sg h4 { text-wrap: balance; }
+.sg p { text-wrap: pretty; }
+/* home "this week": the two cards share padding and title style */
+.sg .bp-week-news { padding: clamp(20px, 2vw, 30px); }
+.sg .bp-week-title {
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: clamp(26px, 2.2vw, 34px);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+@media (min-width: 761px) {
+  /* "Back to top" sits on the same line as the copyright */
+  .sg .sg-colophon a { grid-row: 1; align-self: baseline; }
+  .sg .sg-colophon span { align-self: baseline; }
+}
+@media (min-width: 1100px) {
+  .sg .sg-bench.is-pair { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  /* two officers per row: one-line names keep their roles level with two-line names */
+  .sg .bp-officer-name { min-height: 2.4em; }
+}
+@media (min-width: 900px) { .sg figure.spec figcaption { white-space: nowrap; } }
+.pj-hero-img.is-photo img { object-position: 50% 15%; }
+.nw { white-space: nowrap; }
+@media (max-width: 760px) { .sg .bp-cal-tentative { display: flex; width: 100%; } }

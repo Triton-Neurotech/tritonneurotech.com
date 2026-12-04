@@ -32,7 +32,7 @@ const monShort = (ymd: string) => new Date(`${ymd}T00:00:00Z`).toLocaleDateStrin
             </time>
             <div class="tc-body">
               <p class="tc-kind">
-                <span class="tc-next-tag">Next up · </span>{e.type === 'deadline' ? 'Deadline' : 'Event'}
+                <span class="tc-next-tag">Next up · </span>{e.type === 'deadline' ? (/\bopens?\b/i.test(e.title) ? 'Applications open' : 'Deadline') : 'Event'}
               </p>
               <h4>{e.title}</h4>
               {whenText(e) && <p class="tc-meta">{whenText(e)}</p>}
@@ -60,6 +60,13 @@ const monShort = (ymd: string) => new Date(`${ymd}T00:00:00Z`).toLocaleDateStrin
       m.hidden = ![...m.querySelectorAll<HTMLElement>('.tc-item')].some((li) => !li.hidden);
     });
     root.querySelector<HTMLElement>('.tc-empty')!.hidden = all.some((li) => !li.hidden);
+    // A lone tile at the end of a month's two-column grid stretches across the row.
+    root.querySelectorAll<HTMLElement>('.tc-grid').forEach((g) => {
+      const shown = [...g.querySelectorAll<HTMLElement>('.tc-item')].filter((li) => !li.hidden);
+      shown.forEach((li) => li.classList.remove('is-wide'));
+      const cells = shown.reduce((n, li) => n + (li.classList.contains('is-next') ? 2 : 1), 0);
+      if (cells % 2 === 1) shown[shown.length - 1].classList.add('is-wide');
+    });
   });
 </script>
 
@@ -147,6 +154,7 @@ const monShort = (ymd: string) => new Date(`${ymd}T00:00:00Z`).toLocaleDateStrin
     color: var(--text);
   }
 
+  .tc-item.is-wide { grid-column: 1 / -1; }
   /* deadlines: pink */
   .tc-deadline {
     border-color: color-mix(in srgb, var(--pink) 35%, transparent);

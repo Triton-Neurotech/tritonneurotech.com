@@ -16,7 +16,7 @@ const { Content } = await render(post);
     <div class="sg-wrap">
       <DocHead back={{ href: '/calendar/', label: 'Calendar' }} kicker={fmtDate(post.data.date)}>{post.data.title}</DocHead>
       <p class="sg-ch-intro bp-doc-lede" data-reveal>{post.data.summary}</p>
-      <div class="sg-prose bp-doc-prose" data-reveal><Content /></div>
+      <div class="sg-prose pj-prose bp-doc-prose" data-reveal><Content /></div>
     </div>
   </section>
 </Layout>
