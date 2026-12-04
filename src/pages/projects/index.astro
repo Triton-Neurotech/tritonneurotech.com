@@ -47,7 +47,7 @@ let n = 0;
               return (
                 <li class="sg-card no-img" data-reveal>
                   <a href={`/projects/${x.id}/`}>
-                    <div class:list={['sg-card-plate', { 'has-img': x.data.image, 'is-diagram': x.data.image?.format === 'svg' }]}>
+                    <div class:list={['sg-card-plate', { 'has-img': x.data.image, 'is-diagram': ['svg', 'png'].includes(x.data.image?.format ?? '') }]}>
                       {x.data.image ? (
                         <Image class="plate-img" src={x.data.image} alt="" widths={[480, 800, 1200]} sizes="(max-width: 760px) 92vw, 46vw" quality={82} />
                       ) : (

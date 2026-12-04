@@ -6,7 +6,7 @@ kind: research
 tracks: [EEG, EMG, ML]
 summary: "Checking whether low-cost EEG really decodes motor imagery, or picks up eye movements, facial muscles and head motion instead."
 team: [Siddhant Gulati, Hanna Sun]
-image: ./images/brain-or-artifacts-diagram.svg
+image: ./images/cheap-eeg-model.png
 ---
 
 ## The question

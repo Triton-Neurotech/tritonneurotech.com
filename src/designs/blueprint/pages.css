@@ -1332,9 +1332,9 @@ html.loader-on body .loader .loader-mark {
   transition: transform 0.8s var(--ease);
 }
 .sg-card-plate.is-diagram .plate-img {
-  inset: 14% 3% 4% 26%;
-  width: 71%;
-  height: 82%;
+  inset: 8% 2% 2% 18%;
+  width: 80%;
+  height: 90%;
   object-fit: contain;
 }
 .sg-card a:hover .sg-card-plate.has-img:not(.is-diagram) .plate-img {

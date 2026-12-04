@@ -6,7 +6,7 @@ kind: build
 tracks: [EEG, ML, Hardware]
 summary: "An interface that reads your mental workload from EEG and takes over some of the work when you’re overloaded."
 team: [Shreyas Rajesh (Software lead), Shakil Musthafa (Hardware lead)]
-image: ./images/workload-cockpit-concept.jpg
+image: ./images/workload-model.png
 ---
 
 ## The idea
