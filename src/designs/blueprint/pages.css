@@ -1377,3 +1377,35 @@ html.loader-on body .loader .loader-mark {
 .sg-card-plate.has-img:not(.is-diagram)::before {
   display: none;
 }
+
+/* footer: social logo buttons under the club blurb */
+.sg .sg-foot-social {
+  display: flex;
+  gap: 10px;
+  margin-top: var(--s-5);
+  padding: 0;
+  list-style: none;
+}
+.sg .sg-foot-grid .sg-foot-social li + li {
+  margin-top: 0;
+}
+.sg .sg-foot-social a {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  color: var(--ink);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.sg .sg-foot-social a:hover {
+  background: var(--pink);
+  border-color: var(--pink);
+  color: #fff;
+}
+/* join: a calmer headline than the page titles */
+.sg .sg-join-big {
+  font-size: clamp(34px, 4.2vw, 60px);
+  line-height: 1.05;
+}

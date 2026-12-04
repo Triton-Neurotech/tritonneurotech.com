@@ -4,6 +4,7 @@ import { site } from '../../../site.config';
 import { pages, href, BASE } from '../pages';
 import TntMark from '../logo/TntMark.astro';
 import LogoLoader from './LogoLoader.astro';
+import Icon from '../../../components/Icon.astro';
 import '../signal.css';
 import '../plate.css';
 import '../pages.css';
@@ -81,6 +82,11 @@ const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · UC San D
             <a class="sg-foot-logo" href={href("")} aria-label="Triton NeuroTech home"><TntMark class="sg-foot-mark" /></a>
             <p class="sg-foot-name">Triton <em>NeuroTech</em></p>
             <p>{site.description}</p>
+            <ul class="sg-foot-social">
+              <li><a href={site.links.instagram} aria-label="Instagram"><Icon name="instagram" size={22} /></a></li>
+              <li><a href={site.links.discord} aria-label="Discord"><Icon name="discord" size={22} /></a></li>
+              <li><a href={site.links.tiktok} aria-label="TikTok"><Icon name="tiktok" size={22} /></a></li>
+            </ul>
           </div>
           <div>
             <p class="sg-kicker">Visit</p>
@@ -99,6 +105,7 @@ const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · UC San D
             <ul>
               <li><a href={site.links.discord}>Discord</a></li>
               <li><a href={site.links.instagram}>Instagram</a></li>
+              <li><a href={site.links.tiktok}>TikTok</a></li>
               <li><a href={site.links.linktree}>Linktree</a></li>
               <li><a href={site.links.conference}>CA Neurotech Conference</a></li>
             </ul>
