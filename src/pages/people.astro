@@ -4,9 +4,16 @@ import Photo from '../designs/blueprint/components/Photo.astro';
 import Layout from '../designs/blueprint/components/Layout.astro';
 import PageHead from '../designs/blueprint/components/PageHead.astro';
 import NextPage from '../designs/blueprint/components/NextPage.astro';
+import SubHead from '../designs/blueprint/components/SubHead.astro';
 import { page } from '../designs/blueprint/pages';
+import { parseLead } from '../lib/leads';
 const p = page('people');
 const officers = (await getCollection('officers')).sort((a, b) => a.data.order - b.data.order);
+// This year's project leads, in the order the projects page lists them.
+const projects = (await getCollection('projects'))
+  .filter((x) => x.data.year === '2026–27' && x.data.team.length > 0)
+  .sort((a, b) => a.data.title.localeCompare(b.data.title));
+const leads = projects.flatMap((x) => x.data.team.map((t) => ({ ...parseLead(t), project: x })));
 ---
 <Layout title="People" current="people">
   <section class="sg-chapter">
@@ -31,6 +38,27 @@ const officers = (await getCollection('officers')).sort((a, b) => a.data.order -
           );
         })}
       </ul>
+      {leads.length > 0 && (
+        <>
+          <SubHead>Project leads</SubHead>
+          <p class="sg-people-intro bp-leads-intro" data-reveal>The students who run this year's project teams.</p>
+          <ul class="bp-officers bp-lead-grid">
+            {leads.map((l) => (
+              <li class="bp-officer" data-reveal>
+                <div class="bp-officer-ph" aria-hidden={l.photo ? undefined : 'true'}>
+                  {l.photo ? (
+                    <img src={l.photo} alt={l.name} loading="lazy" />
+                  ) : (
+                    <svg viewBox="0 0 100 100" class="bp-officer-sil"><circle cx="50" cy="38" r="17" /><path d="M16 100c2-20 16-32 34-32s32 12 34 32z" /></svg>
+                  )}
+                </div>
+                <p class="bp-officer-name">{l.name}</p>
+                <p class="bp-officer-role"><a href={`/projects/${l.project.id}/`}>{l.project.data.title}</a>{l.role !== 'Lead' && <> · {l.role}</>}</p>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
       <div class="bp-photos">
         <Photo wide file="olympics-fall-2026-group-by-lifeguard-tower.jpg" position="50% 62%" alt="Twelve students stand in a row on the beach smiling, some giving thumbs-up and peace signs, in front of a yellow-and-white lifeguard tower and coastal cliffs." />
       </div>

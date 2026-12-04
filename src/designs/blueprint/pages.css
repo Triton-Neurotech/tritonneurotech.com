@@ -941,19 +941,27 @@ html.loader-on body .loader .loader-mark {
   margin-top: var(--head-gap);
   margin-bottom: clamp(40px, 4.5vw, 64px);
 }
-/* 12 officers: column counts that divide 12, so no orphan row */
+/* Officers: a centered wrap, so a short last row (11 officers) sits in the middle. */
 .bp-officers {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: clamp(36px, 3.6vw, 52px) clamp(16px, 1.8vw, 28px);
+  --cols: 6;
+  --gx: clamp(16px, 1.8vw, 28px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(36px, 3.6vw, 52px) var(--gx);
+}
+.bp-officers > .bp-officer {
+  flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gx)) / var(--cols));
+  min-width: 0;
 }
 @media (max-width: 1100px) {
-  .bp-officers { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .bp-officers { --cols: 4; }
 }
 @media (max-width: 760px) {
-  .bp-officers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bp-officers { --cols: 3; }
 }
 @media (max-width: 560px) {
-  .bp-officers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7) var(--s-4); }
+  .bp-officers { --cols: 2; --gx: var(--s-4); row-gap: var(--s-7); }
 }
 .sg .bp-officer-name {
   margin-top: 14px;
@@ -1085,11 +1093,51 @@ html.loader-on body .loader .loader-mark {
 .bp-cal-month {
   margin-top: clamp(48px, 6vw, 88px);
 }
+/* News on the calendar page: latest post on the left, earlier headlines beside it. */
+.bp-cal-newsgrid {
+  margin-top: 0;
+  align-items: start;
+}
 .bp-cal-news {
-  max-width: 68ch;
+  grid-column: 1 / span 7;
+  min-width: 0;
+}
+.bp-cal-news h3 {
+  font: 400 clamp(30px, 3.4vw, 48px) / 1.05 var(--serif);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-top: var(--s-3);
+}
+.bp-cal-news h3 a {
+  text-decoration: none;
+  color: inherit;
+}
+.bp-cal-news h3 a:hover {
+  color: var(--pink-text);
+}
+.bp-cal-news-sum {
+  font: italic 400 clamp(19px, 1.6vw, 23px) / 1.35 var(--serif);
+  color: var(--ink-2);
+  margin-top: var(--s-4);
+  max-width: 46ch;
+}
+.bp-cal-news .sg-prose {
+  margin-top: var(--s-5);
+}
+.bp-cal-earlier {
+  grid-column: 9 / -1;
+}
+.sg .bp-cal-earlier > .sg-kicker {
+  margin-bottom: var(--s-3);
+  font-size: var(--label);
+}
+.bp-cal-earlier .sg-headlines li:first-child a {
+  border-top: 1px solid var(--line);
 }
 @media (max-width: 760px) {
-  .bp-cal-list {
+  .bp-cal-list,
+  .bp-cal-news,
+  .bp-cal-earlier {
     grid-column: 1 / -1;
   }
   .bp-cal-month {
@@ -1235,4 +1283,56 @@ html.loader-on body .loader .loader-mark {
 .bp-doc-body .sg-prose > :first-child,
 .bp-doc-prose > :first-child {
   margin-top: 0;
+}
+
+/* people: project leads under the board */
+.sg .bp-leads-intro {
+  margin-top: 0;
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+.bp-lead-grid {
+  --cols: 5;
+}
+.bp-lead-grid .bp-officer-role a {
+  color: inherit;
+  text-decoration-color: var(--pink);
+  text-underline-offset: 3px;
+}
+.bp-lead-grid + .bp-photos {
+  margin-top: clamp(56px, 6vw, 96px);
+}
+@media (max-width: 1100px) {
+  .bp-lead-grid { --cols: 4; }
+}
+@media (max-width: 760px) {
+  .bp-lead-grid { --cols: 3; }
+}
+@media (max-width: 560px) {
+  .bp-lead-grid { --cols: 2; }
+}
+/* project page: lead headshots in the sidebar */
+.bp-doc-side .bp-side-leads {
+  display: grid;
+  gap: 12px;
+}
+.bp-side-leads li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.bp-side-leads img,
+.bp-side-leads .bp-side-ph {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  flex: none;
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+}
+.bp-side-leads small {
+  display: block;
+  color: var(--ink-2);
+  font-size: 13px;
 }

@@ -4,10 +4,12 @@
 - id: sanjith-shanmugavel
   name: Sanjith Shanmugavel
   role: Co-President
+  photo: /officers/sanjith-shanmugavel.jpg
   order: 1
 - id: hansel-puthenparambil
   name: Hansel Puthenparambil
   role: Co-President
+  photo: /officers/hansel-puthenparambil.jpg
   order: 2
 - id: uddhav-panchavati
   name: Uddhav Panchavati
@@ -22,32 +24,35 @@
 - id: olivia-cong
   name: Olivia Cong
   role: Internal Events Chair
+  photo: /officers/olivia-cong.jpg
   order: 5
 - id: thejo-tattala
   name: Thejo Tattala
   role: External Events Chair
+  photo: /officers/thejo-tattala.jpg
   order: 6
 - id: rona-cetin
   name: Rona Cetin
   role: Operations Chair
+  photo: /officers/rona-cetin.jpg
   order: 7
 - id: neil-bango
   name: Neil Bango
   role: Operations Officer
+  photo: /officers/neil-bango.jpg
   order: 8
-- id: raymond-quilario
-  name: Raymond Quilario
-  role: Marketing Chair
-  order: 9
 - id: antonio-dimafelix
   name: Antonio Dimafelix
   role: Multimedia Producer
-  order: 10
+  photo: /officers/antonio-dimafelix.jpg
+  order: 9
 - id: sakura-nishikawa
   name: Sakura Nishikawa
   role: Brand Designer
-  order: 11
+  photo: /officers/sakura-nishikawa.jpg
+  order: 10
 - id: samin-chowdhury
   name: Samin Chowdhury
   role: Community Lead
-  order: 12
+  photo: /officers/samin-chowdhury.jpg
+  order: 11

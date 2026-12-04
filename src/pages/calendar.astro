@@ -57,23 +57,25 @@ const { Content: LeadContent } = lead ? await render(lead) : { Content: null };
       </div>
       {lead && (
         <>
-          <SubHead>Latest news</SubHead>
-          <article class="sg-dispatch bp-cal-news" data-reveal>
-            <p class="sg-kicker"><time datetime={lead.data.date.toISOString()}>{fmtDate(lead.data.date)}</time></p>
-            <h3>{lead.data.title}</h3>
-            <p class="sg-dispatch-sum">{lead.data.summary}</p>
-            <div class="sg-prose">{LeadContent && <LeadContent />}</div>
-          </article>
-        </>
-      )}
-      {news.length > 1 && (
-        <>
-          <SubHead>Earlier news</SubHead>
-          <ul class="sg-headlines bp-headlines">
-            {news.slice(1).map((n) => (
-              <li data-reveal><a href={`/news/${n.id}/`}><time>{fmtDate(n.data.date)}</time>{n.data.title}</a></li>
-            ))}
-          </ul>
+          <SubHead>News</SubHead>
+          <div class="sg-news bp-cal-newsgrid">
+            <article class="bp-cal-news" data-reveal>
+              <p class="sg-kicker"><time datetime={lead.data.date.toISOString()}>{fmtDate(lead.data.date)}</time></p>
+              <h3><a href={`/news/${lead.id}/`}>{lead.data.title}</a></h3>
+              <p class="bp-cal-news-sum">{lead.data.summary}</p>
+              <div class="sg-prose">{LeadContent && <LeadContent />}</div>
+            </article>
+            {news.length > 1 && (
+              <aside class="bp-cal-earlier" aria-labelledby="earlier-h">
+                <h3 id="earlier-h" class="sg-kicker">Earlier news</h3>
+                <ul class="sg-headlines bp-headlines">
+                  {news.slice(1).map((n) => (
+                    <li><a href={`/news/${n.id}/`}><time datetime={n.data.date.toISOString()}>{fmtDate(n.data.date)}</time>{n.data.title}</a></li>
+                  ))}
+                </ul>
+              </aside>
+            )}
+          </div>
         </>
       )}
     </div>

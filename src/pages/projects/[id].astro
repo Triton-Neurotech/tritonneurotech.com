@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import { Image } from 'astro:assets';
 import Layout from '../../designs/blueprint/components/Layout.astro';
 import DocHead from '../../designs/blueprint/components/DocHead.astro';
+import { parseLead } from '../../lib/leads';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -25,7 +26,14 @@ const state = status === 'proposed' ? 'Proposed for 2026–27' : status === 'act
           {team.length > 0 && (
             <>
               <p class="sg-kicker">Leads</p>
-              <ul>{team.map((m) => <li>{m}</li>)}</ul>
+              <ul class="bp-side-leads">
+                {team.map(parseLead).map((l) => (
+                  <li>
+                    {l.photo ? <img src={l.photo} alt="" loading="lazy" /> : <span class="bp-side-ph" aria-hidden="true" />}
+                    <span>{l.name}{l.role !== 'Lead' && <small>{l.role}</small>}</span>
+                  </li>
+                ))}
+              </ul>
             </>
           )}
           {github && <a class="btn" href={github}>View the code <span aria-hidden="true">↗</span></a>}
