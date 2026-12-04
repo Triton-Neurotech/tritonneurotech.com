@@ -1111,7 +1111,7 @@ html.loader-on body .loader .loader-mark {
   border-radius: 999px;
   background: var(--pink-wash, #fbeef4);
   color: var(--pink-text);
-  font-size: 13px;
+  font-size: 15px;
 }
 .bp-cal-tentative span {
   font-size: 8px;
@@ -1316,7 +1316,7 @@ html.loader-on body .loader .loader-mark {
 .bp-side-leads small {
   display: block;
   color: var(--ink-2);
-  font-size: 13px;
+  font-size: 15px;
 }
 
 /* project cards: a photo fills the plate; a diagram sits on the paper */

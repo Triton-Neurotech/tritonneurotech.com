@@ -70,7 +70,7 @@ const monShort = (ymd: string) => new Date(`${ymd}T00:00:00Z`).toLocaleDateStrin
   }
   .tc-month-h {
     margin: 0 0 12px;
-    font: 500 13px / 1 var(--read, inherit);
+    font: 500 15px / 1 var(--read, inherit);
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--ink-3);
@@ -98,7 +98,7 @@ const monShort = (ymd: string) => new Date(`${ymd}T00:00:00Z`).toLocaleDateStrin
   }
   .tc-item {
     display: grid;
-    grid-template-columns: 58px 1fr;
+    grid-template-columns: 64px 1fr;
     gap: 14px;
     align-items: center;
     padding: 12px 14px 12px 12px;
@@ -116,19 +116,19 @@ const monShort = (ymd: string) => new Date(`${ymd}T00:00:00Z`).toLocaleDateStrin
   }
   .tc-mon,
   .tc-wd {
-    font-size: 11px;
+    font-size: 13px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--ink-3);
   }
   .tc-date strong {
     margin: 3px 0 2px;
-    font: 400 26px / 1 var(--serif);
+    font: 400 28px / 1 var(--serif);
     color: var(--ink);
   }
   .tc-kind {
-    margin: 0 0 3px;
-    font-size: 11px;
+    margin: 0 0 4px;
+    font-size: 13px;
     letter-spacing: 0.09em;
     text-transform: uppercase;
     color: var(--ink-3);
@@ -138,12 +138,12 @@ const monShort = (ymd: string) => new Date(`${ymd}T00:00:00Z`).toLocaleDateStrin
   }
   .tc-body h4 {
     margin: 0;
-    font: 400 clamp(17px, 1.4vw, 20px) / 1.2 var(--serif);
+    font: 400 clamp(20px, 1.6vw, 23px) / 1.2 var(--serif);
     color: var(--ink);
   }
   .tc-meta {
     margin: 3px 0 0;
-    font-size: 14px;
+    font-size: 16px;
     color: var(--text);
   }
 
@@ -176,7 +176,7 @@ const monShort = (ymd: string) => new Date(`${ymd}T00:00:00Z`).toLocaleDateStrin
     font-size: 34px;
   }
   .tc-item.is-next h4 {
-    font-size: clamp(22px, 2vw, 28px);
+    font-size: clamp(24px, 2.2vw, 30px);
   }
   .tc-item.is-next .tc-next-tag {
     display: inline;

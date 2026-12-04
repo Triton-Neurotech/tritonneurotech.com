@@ -15,8 +15,19 @@ const ttUser = site.links.tiktok.split('@').pop();
       <PageHead p={p} />
       <p class="sg-join-big" data-reveal>Keep an eye on our <span class="sg-loop-word">Instagram</span> and Discord.</p>
 
+      <div class="jn-discord" data-reveal>
+        <div>
+          <p class="jn-k">Discord</p>
+          <p class="jn-discord-t">Where everything gets announced first: workdays, events, project applications and pop-up socials.</p>
+        </div>
+        <div class="jn-actions">
+          <a class="sg-btn sg-btn-solid" href={site.links.discord}>Join our Discord <span aria-hidden="true">→</span></a>
+          <a class="jn-mail" href={`mailto:${site.email}`}>or email us</a>
+        </div>
+      </div>
+
       <div class="jn-feeds">
-        <figure class="jn-window" data-reveal>
+        <figure class="jn-window jn-window-ig" data-reveal>
           <figcaption class="jn-bar">
             <span class="jn-dots" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="jn-title">Instagram · @{igUser}</span>
@@ -27,18 +38,6 @@ const ttUser = site.links.tiktok.split('@').pop();
           </div>
           <a class="jn-open" href={site.links.instagram}>Follow on Instagram <span aria-hidden="true">↗</span></a>
         </figure>
-
-        <div class="jn-side">
-          <div class="jn-discord" data-reveal>
-            <div>
-              <p class="jn-k">Discord</p>
-              <p class="jn-discord-t">Where everything gets announced first: workdays, events, project applications and pop-up socials.</p>
-            </div>
-            <div class="jn-actions">
-              <a class="sg-btn sg-btn-solid" href={site.links.discord}>Join our Discord <span aria-hidden="true">→</span></a>
-              <a class="jn-mail" href={`mailto:${site.email}`}>or email us</a>
-            </div>
-          </div>
 
           <figure class="jn-window" data-reveal>
             <figcaption class="jn-bar">
@@ -51,7 +50,6 @@ const ttUser = site.links.tiktok.split('@').pop();
             </div>
             <a class="jn-open" href={site.links.tiktok}>Follow on TikTok <span aria-hidden="true">↗</span></a>
           </figure>
-        </div>
       </div>
 
 
@@ -86,37 +84,32 @@ const ttUser = site.links.tiktok.split('@').pop();
 </script>
 
 <style>
-  .jn-feeds {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(16px, 2vw, 28px);
-    margin-top: clamp(32px, 4vw, 56px);
-    align-items: stretch;
-  }
-  .jn-side {
-    display: grid;
-    grid-template-rows: auto 1fr;
-    gap: clamp(16px, 2vw, 28px);
-  }
-
-  /* Discord */
+  /* Discord: a full-width banner, text left, actions right */
   .jn-discord {
-    display: grid;
-    gap: 18px;
-    padding: clamp(20px, 2.2vw, 28px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px 40px;
+    margin-top: clamp(32px, 4vw, 56px);
+    padding: clamp(24px, 2.6vw, 36px);
     border-radius: 14px;
     background: var(--paper-blue);
   }
+  .jn-discord > div:first-child {
+    flex: 1 1 420px;
+  }
   .jn-k {
-    margin: 0 0 6px;
-    font-size: 12px;
+    margin: 0 0 8px;
+    font-size: 15px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--pink-text);
   }
   .jn-discord-t {
     margin: 0;
-    font: 400 clamp(19px, 1.6vw, 23px) / 1.3 var(--serif);
+    max-width: 34ch;
+    font: 400 clamp(24px, 2.1vw, 30px) / 1.25 var(--serif);
     color: var(--ink);
   }
   .jn-actions {
@@ -124,13 +117,23 @@ const ttUser = site.links.tiktok.split('@').pop();
     flex-wrap: wrap;
     align-items: center;
     gap: 10px 18px;
-    margin: 0;
   }
   .jn-mail {
-    font-size: 15px;
+    font-size: 17px;
     color: var(--ink-2);
     text-decoration-color: var(--pink);
     text-underline-offset: 3px;
+  }
+
+  /* Instagram + TikTok. TikTok's embed is a fixed 400px tall; Instagram's is a
+     126px header plus two rows of three square posts, so a 411px-wide Instagram
+     window comes out the same height. */
+  .jn-feeds {
+    display: grid;
+    grid-template-columns: 411px minmax(0, 1fr);
+    gap: clamp(16px, 2vw, 28px);
+    margin-top: clamp(16px, 2vw, 28px);
+    align-items: start;
   }
 
   /* the two feed windows */
@@ -150,7 +153,7 @@ const ttUser = site.links.tiktok.split('@').pop();
     padding: 10px 14px;
     border-bottom: 1px solid var(--rule);
     background: var(--paper-blue);
-    font-size: 13px;
+    font-size: 15px;
     color: var(--ink-2);
   }
   .jn-dots {
@@ -172,7 +175,7 @@ const ttUser = site.links.tiktok.split('@').pop();
   }
   .jn-live,
   .jn-tag {
-    font-size: 11px;
+    font-size: 13px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--pink-text);
@@ -205,22 +208,28 @@ const ttUser = site.links.tiktok.split('@').pop();
     border: 0;
     display: block;
   }
+  /* Instagram's profile embed is a 126px header plus two rows of three square posts */
+  .jn-window-ig {
+    container-type: inline-size;
+  }
   .jn-frame-ig {
-    min-height: 560px;
+    flex: none;
+    height: calc(126px + 66.7cqw);
   }
   .jn-frame-tt {
-    min-height: 360px;
+    flex: none;
+    height: 400px;
   }
   .jn-fallback {
     color: var(--ink-2);
-    font-size: 15px;
+    font-size: 17px;
   }
   .jn-open {
     display: flex;
     justify-content: space-between;
     padding: 12px 16px;
     border-top: 1px solid var(--rule);
-    font-size: 15px;
+    font-size: 17px;
     color: var(--ink);
     text-decoration: none;
   }
@@ -229,6 +238,5 @@ const ttUser = site.links.tiktok.split('@').pop();
   }
   @media (max-width: 860px) {
     .jn-feeds { grid-template-columns: 1fr; }
-    .jn-frame-ig { min-height: 520px; }
   }
 </style>
