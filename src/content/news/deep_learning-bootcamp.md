@@ -2,6 +2,7 @@
 title: Deep Learning Bootcamp Series
 date: 2026-11-15
 summary: 2 hour introductory sessions to topics in deep learning
+cover: eeg-bootcamp-fall-2026-crowd.jpg
 ---
 
 Triton NeuroTech will be beginning our __Deep Learning Bootcamp Series__ this Tuesday, November 10th!

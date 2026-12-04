@@ -2,6 +2,7 @@
 title: Fall 2026 - Project Team Announcements
 date: 2026-10-23
 summary: Project Teams are released!
+cover: project-team-wiring-bench.jpg
 ---
 
 Project Team Member application decisions were just sent out to emails.

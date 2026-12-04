@@ -2,6 +2,7 @@
 title: Fall 2026 kickoff
 date: 2026-09-28
 summary: Bootcamps, our first GBM and orientation are coming up.
+cover: members-group-fall-2026.jpg
 ---
 
 - **Bootcamps:** Weeks 3–4. No experience needed. Project teams form afterward.

@@ -1,40 +1,48 @@
 ---
-// Upcoming events and deadlines from the Notion snapshot, soonest first.
-// Split into upcoming/past at build time, then again in the browser, so the
-// page stays right between rebuilds.
-import { items, firstDay, lastDay, laDate, weekday, monthDay, whenText } from '../lib/calendar';
+// Upcoming events and deadlines from the Notion snapshot, grouped by month.
+// Past items are hidden at build time and again in the browser, so the list
+// stays right between rebuilds. The first upcoming item is shown as "Next up".
+import { items, firstDay, lastDay, laDate, weekday, whenText, monthName } from '../lib/calendar';
 
 const today = laDate();
-const upcoming = items.filter((e) => lastDay(e) >= today);
-const past = items.filter((e) => lastDay(e) < today).reverse();
+const months = new Map<string, typeof items>();
+for (const e of items) {
+  const ym = firstDay(e).slice(0, 7);
+  months.set(ym, [...(months.get(ym) ?? []), e]);
+}
+const nextId = items.find((e) => lastDay(e) >= today)?.id;
+const dayNum = (ymd: string) => Number(ymd.slice(8));
+const monShort = (ymd: string) => new Date(`${ymd}T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' });
 ---
 <div class="tc" data-cal>
-  {[upcoming, past].map((list, i) => {
-    const ol = (
-      <ol class="tc-list" data-cal-list={i ? 'past' : 'upcoming'}>
+  {[...months].map(([ym, list]) => (
+    <section class="tc-month" data-cal-month hidden={list.every((e) => lastDay(e) < today)}>
+      <h3 class="tc-month-h">{monthName(ym)}</h3>
+      <ol class="tc-grid">
         {list.map((e) => (
-          <li class={`tc-item tc-${e.type}`} data-last={lastDay(e)}>
+          <li
+            class:list={['tc-item', `tc-${e.type}`, { 'is-next': e.id === nextId }]}
+            data-last={lastDay(e)}
+            hidden={lastDay(e) < today}
+          >
             <time class="tc-date" datetime={e.start}>
-              <span>{weekday(firstDay(e))}</span>
-              <strong>{monthDay(firstDay(e))}</strong>
+              <span class="tc-mon">{monShort(firstDay(e))}</span>
+              <strong>{dayNum(firstDay(e))}</strong>
+              <span class="tc-wd">{weekday(firstDay(e))}</span>
             </time>
-            <div>
-              <p class="tc-kind">{e.type === 'deadline' ? 'Deadline' : 'Event'}{e.tentative && <em> · tentative</em>}</p>
-              <h3>{e.title}</h3>
+            <div class="tc-body">
+              <p class="tc-kind">
+                <span class="tc-next-tag">Next up · </span>{e.type === 'deadline' ? 'Deadline' : 'Event'}
+              </p>
+              <h4>{e.title}</h4>
               {whenText(e) && <p class="tc-meta">{whenText(e)}</p>}
             </div>
           </li>
         ))}
       </ol>
-    );
-    return i ? (
-      <details class="tc-past" hidden={!past.length}>
-        <summary>Earlier this year (<span data-cal-count>{past.length}</span>)</summary>
-        {ol}
-      </details>
-    ) : ol;
-  })}
-  <p class="tc-empty" hidden={upcoming.length > 0}>
+    </section>
+  ))}
+  <p class="tc-empty" hidden={items.some((e) => lastDay(e) >= today)}>
     Nothing on the calendar right now. Join the Discord to hear about the next event first.
   </p>
 </div>
@@ -44,96 +52,152 @@ const past = items.filter((e) => lastDay(e) < today).reverse();
     timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit',
   }).format(new Date());
   document.querySelectorAll<HTMLElement>('[data-cal]').forEach((root) => {
-    const up = root.querySelector('[data-cal-list="upcoming"]')!;
-    const past = root.querySelector('[data-cal-list="past"]')!;
-    const moved = [...up.querySelectorAll<HTMLElement>('li')].filter((li) => li.dataset.last! < today);
-    if (!moved.length) return;
-    past.prepend(...moved.reverse());
-    root.querySelector<HTMLElement>('.tc-past')!.hidden = false;
-    root.querySelector('[data-cal-count]')!.textContent = String(past.children.length);
-    root.querySelector<HTMLElement>('.tc-empty')!.hidden = up.children.length > 0;
+    const all = [...root.querySelectorAll<HTMLElement>('.tc-item')];
+    all.forEach((li) => (li.hidden = li.dataset.last! < today));
+    all.forEach((li) => li.classList.remove('is-next'));
+    all.find((li) => !li.hidden)?.classList.add('is-next');
+    root.querySelectorAll<HTMLElement>('[data-cal-month]').forEach((m) => {
+      m.hidden = ![...m.querySelectorAll<HTMLElement>('.tc-item')].some((li) => !li.hidden);
+    });
+    root.querySelector<HTMLElement>('.tc-empty')!.hidden = all.some((li) => !li.hidden);
   });
 </script>
 
 <style>
-  .tc-list {
+  .tc {
+    display: grid;
+    gap: clamp(22px, 2.4vw, 32px);
+  }
+  .tc-month-h {
+    margin: 0 0 12px;
+    font: 500 13px / 1 var(--read, inherit);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .tc-month-h::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+  .tc-grid {
     list-style: none;
     margin: 0;
     padding: 0;
-    border-top: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .tc-item[hidden],
+  .tc-month[hidden] {
+    display: none;
   }
   .tc-item {
     display: grid;
-    grid-template-columns: 88px 1fr;
-    gap: 20px;
-    padding: 18px 12px 18px 14px;
-    border-bottom: 1px solid var(--rule);
+    grid-template-columns: 58px 1fr;
+    gap: 14px;
+    align-items: center;
+    padding: 12px 14px 12px 12px;
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--paper, #fff) 70%, #fff);
   }
   .tc-date {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.1;
+    display: grid;
+    justify-items: center;
+    padding: 6px 0 7px;
+    border-radius: 9px;
+    background: var(--paper-blue);
+    line-height: 1;
   }
-  .tc-date span {
-    color: var(--ink-3);
-    font-size: 15px;
-  }
-  .tc-date strong {
-    font: italic 400 clamp(22px, 2vw, 28px) / 1 var(--serif);
-    color: var(--accent-blue);
-  }
-  .tc-deadline .tc-date strong {
-    color: var(--pink-text);
-  }
-  .tc-kind {
-    margin: 0 0 2px;
-    font-size: 12px;
+  .tc-mon,
+  .tc-wd {
+    font-size: 11px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--accent-blue);
-  }
-  .tc-kind em {
     color: var(--ink-3);
-    text-transform: none;
-    letter-spacing: 0;
+  }
+  .tc-date strong {
+    margin: 3px 0 2px;
+    font: 400 26px / 1 var(--serif);
+    color: var(--ink);
+  }
+  .tc-kind {
+    margin: 0 0 3px;
+    font-size: 11px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .tc-next-tag {
+    display: none;
+  }
+  .tc-body h4 {
+    margin: 0;
+    font: 400 clamp(17px, 1.4vw, 20px) / 1.2 var(--serif);
+    color: var(--ink);
+  }
+  .tc-meta {
+    margin: 3px 0 0;
+    font-size: 14px;
+    color: var(--text);
+  }
+
+  /* deadlines: pink */
+  .tc-deadline {
+    border-color: color-mix(in srgb, var(--pink) 35%, transparent);
+    background: var(--pink-wash, #fbeef4);
+  }
+  .tc-deadline .tc-date {
+    background: var(--pink);
+  }
+  .tc-deadline .tc-date strong,
+  .tc-deadline .tc-mon,
+  .tc-deadline .tc-wd {
+    color: #fff;
   }
   .tc-deadline .tc-kind {
     color: var(--pink-text);
   }
-  .tc-item h3 {
-    font: 400 clamp(19px, 1.6vw, 22px) / 1.2 var(--serif);
+
+  /* the next item spans both columns and is a little bigger */
+  .tc-item.is-next {
+    grid-column: 1 / -1;
+    grid-template-columns: 72px 1fr;
+    padding: 16px 18px 16px 16px;
+    border-color: var(--ink);
+    box-shadow: 0 1px 0 var(--ink);
+  }
+  .tc-item.is-next .tc-date strong {
+    font-size: 34px;
+  }
+  .tc-item.is-next h4 {
+    font-size: clamp(22px, 2vw, 28px);
+  }
+  .tc-item.is-next .tc-next-tag {
+    display: inline;
     color: var(--ink);
-    margin: 0;
+    font-weight: 600;
   }
-  .tc-deadline {
-    background: linear-gradient(90deg, var(--pink-wash), transparent 70%);
-    box-shadow: inset 3px 0 0 var(--pink);
+  .tc-deadline.is-next {
+    border-color: var(--pink);
+    box-shadow: 0 1px 0 var(--pink);
   }
-  .tc-meta {
-    margin: 4px 0 0;
-    font-size: 15px;
-    color: var(--text);
+  .tc-deadline.is-next .tc-next-tag {
+    color: var(--pink-text);
   }
-  .tc-past {
-    margin-top: 20px;
-  }
-  .tc-past summary {
-    cursor: pointer;
-    color: var(--ink-3);
-    font-size: 15px;
-  }
-  .tc-past .tc-list {
-    margin-top: 12px;
-    opacity: 0.75;
-  }
+
   .tc-empty {
     padding-block: 20px;
     color: var(--ink-3);
   }
   @media (max-width: 520px) {
-    .tc-item {
-      grid-template-columns: 64px 1fr;
-      gap: 14px;
+    .tc-grid {
+      grid-template-columns: 1fr;
     }
   }
 </style>

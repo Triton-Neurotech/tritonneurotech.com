@@ -24,6 +24,8 @@ const news = defineCollection({
     title: z.string(),
     date: z.coerce.date(),
     summary: z.string(),
+    // A photo from src/designs/blueprint/img/drive, e.g. "gbm-fall-2026-full-room.jpg"
+    cover: z.string().optional(),
   }),
 });
 
