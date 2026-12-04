@@ -1598,3 +1598,6 @@ html.loader-on body .loader .loader-mark {
 .sg .pj-prose ol > li strong { font-size: 16px !important; font-weight: 600 !important; color: var(--ink); }
 .is-figure .pj-shot { background: #fff; border: 1px solid var(--line-1); }
 .sg .pj-prose ul > li strong { font-size: inherit !important; font-weight: 600 !important; margin-right: 2px; }
+
+/* about: side paragraphs line up with the top of the lede */
+.sg .sg-about-cols { align-self: start; padding-top: 0.5em; }
