@@ -1336,8 +1336,3 @@ html.loader-on body .loader .loader-mark {
   color: var(--ink-2);
   font-size: 13px;
 }
-
-/* people: the board group photo is a portrait shot, so it gets a taller frame */
-.bp-photos-board .bp-photo-wide {
-  aspect-ratio: 4 / 3;
-}
