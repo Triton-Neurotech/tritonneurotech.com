@@ -27,8 +27,8 @@ export function nobreakHtml(html) {
     .split(/(<[^>]+>)/)
     .map((part) => {
       if (part.startsWith('<')) {
-        if (/^<(script|style|code|pre)\b/i.test(part)) skip = true;
-        else if (/^<\/(script|style|code|pre)>/i.test(part)) skip = false;
+        if (/^<(script|style|code|pre|title|textarea)\b/i.test(part)) skip = true;
+        else if (/^<\/(script|style|code|pre|title|textarea)>/i.test(part)) skip = false;
         return part;
       }
       return skip ? part : nobreak(part);
