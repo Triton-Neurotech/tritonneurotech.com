@@ -8,6 +8,7 @@ import SubHead from '../../designs/blueprint/components/SubHead.astro';
 import NextPage from '../../designs/blueprint/components/NextPage.astro';
 import { page } from '../../designs/blueprint/pages';
 import { wavePath } from '../../designs/blueprint/wave';
+import { parseLead } from '../../lib/leads';
 const p = page('projects');
 
 const YEAR = '2026–27';
@@ -20,6 +21,8 @@ const groups = [
   { title: 'BCI projects', note: 'Hardware + Software. End-to-end brain–computer & muscle-computer interfaces.', items: sorted.filter((x) => x.data.kind === 'build') },
   { title: 'Research projects', note: 'Software. An open question, real data, applied & theoretical ML, a write-up of what we found.', items: sorted.filter((x) => x.data.kind === 'research') },
 ];
+// Leads in the same order as the project cards.
+const leads = sorted.flatMap((x) => x.data.team.map((t) => ({ ...parseLead(t), project: x })));
 const pad = (n: number) => String(n).padStart(2, '0');
 let n = 0;
 ---
@@ -68,6 +71,27 @@ let n = 0;
         </>
       ))}
 
+      {leads.length > 0 && (
+        <>
+          <SubHead>Project leads</SubHead>
+          <p class="sg-people-intro bp-leads-intro" data-reveal>The students who run this year's project teams.</p>
+          <ul class="bp-officers bp-lead-grid">
+            {leads.map((l) => (
+              <li class="bp-officer" data-reveal>
+                <div class="bp-officer-ph" aria-hidden={l.photo ? undefined : 'true'}>
+                  {l.photo ? (
+                    <img src={l.photo} alt={l.name} loading="lazy" />
+                  ) : (
+                    <svg viewBox="0 0 100 100" class="bp-officer-sil"><circle cx="50" cy="38" r="17" /><path d="M16 100c2-20 16-32 34-32s32 12 34 32z" /></svg>
+                  )}
+                </div>
+                <p class="bp-officer-name">{l.name}</p>
+                <p class="bp-officer-role"><a href={`/projects/${l.project.id}/`}>{l.project.data.title}</a>{l.role !== 'Lead' && <> · {l.role}</>}</p>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
       <div class="bp-photos bp-photo-row3">
         <Photo file="project-workday-eeg-cap-lab.jpg" sizes="(max-width: 760px) 92vw, 28vw" alt="Members gather at a lab bench during a project workday while one of them wears an EEG cap." />
         <Photo file="project-workday-coding-table.jpg" position="50% 55%" sizes="(max-width: 760px) 46vw, 28vw" alt="Students code on laptops along both sides of a long table during a project work day." />
