@@ -14,6 +14,7 @@ export const site = {
   links: {
     discord: 'https://discord.gg/kTBabRrAXn',
     instagram: 'https://www.instagram.com/tritonneurotech/',
+    tiktok: 'https://www.tiktok.com/@tritonneurotok',
     linktree: 'https://linktr.ee/UCSD_TNT',
     conference: 'https://cntc2026.vercel.app/',
     linkedin: '', // optional

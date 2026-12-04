@@ -23,7 +23,7 @@ export const pages: PageDef[] = [
   { slug: 'projects', num: '03', title: 'Projects', blurb: 'This year’s five project teams, and who leads them.', fig: 'Fig. 4', cell: 'Purkinje cell', where: 'cerebellum', seed: 23 },
   { slug: 'calendar', num: '04', title: 'Calendar', blurb: 'What’s coming up, weekly workdays, and news from the club.', fig: 'Fig. 5', cell: 'Motor neuron', where: 'spinal cord', seed: 8 },
   { slug: 'people', num: '05', title: 'People', blurb: 'The officers who run the workdays, bootcamps and events.', fig: 'Fig. 6', cell: 'Interneuron', where: 'hippocampus', seed: 31 },
-  { slug: 'join', num: '06', title: 'Join', blurb: 'No experience needed. Start with a bootcamp.', fig: 'Fig. 7', cell: 'Growth cone', where: 'in culture', seed: 17 },
+  { slug: 'join', num: '06', title: 'Join', blurb: 'Follow along on Instagram and Discord.', fig: 'Fig. 7', cell: 'Growth cone', where: 'in culture', seed: 17 },
 ];
 export const page = (slug: string) => pages.find((p) => p.slug === slug)!;
 export const nextOf = (slug: string) => pages[(pages.findIndex((p) => p.slug === slug) + 1) % pages.length];

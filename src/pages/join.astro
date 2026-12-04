@@ -6,24 +6,215 @@ import PageHead from '../designs/blueprint/components/PageHead.astro';
 import NextPage from '../designs/blueprint/components/NextPage.astro';
 import { page } from '../designs/blueprint/pages';
 const p = page('join');
+const igUser = site.links.instagram.replace(/\/$/, '').split('/').pop();
+const ttUser = site.links.tiktok.split('@').pop();
 ---
 <Layout title="Join" current="join">
   <section class="sg-chapter sg-join">
     <div class="sg-wrap">
       <PageHead p={p} />
-      <p class="sg-join-big" data-reveal>New to neurotech?<br class="sg-br" /> Start with a <span class="sg-loop-word">bootcamp.</span></p>
-      <div class="sg-join-foot">
-        <p data-reveal>No experience needed. Bootcamps run in the fall and lead straight into project teams. Come to a workday, say hi on Discord, or write to us.</p>
-        <div class="sg-btns" data-reveal>
-          <a class="sg-btn sg-btn-solid" href={site.links.discord}>Join our Discord <span aria-hidden="true">→</span></a>
-          <a class="sg-btn" href={site.links.instagram}>Instagram</a>
-          <a class="sg-btn" href={`mailto:${site.email}`}>Email us</a>
+      <p class="sg-join-big" data-reveal>Keep an eye on our <span class="sg-loop-word">Instagram</span> and Discord.</p>
+
+      <div class="jn-feeds">
+        <figure class="jn-window" data-reveal>
+          <figcaption class="jn-bar">
+            <span class="jn-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="jn-title">Instagram · @{igUser}</span>
+            <span class="jn-live"><span aria-hidden="true"></span>Live</span>
+          </figcaption>
+          <div class="jn-frame jn-frame-ig" data-embed="instagram" data-src={`https://www.instagram.com/${igUser}/embed/`}>
+            <a class="jn-fallback" href={site.links.instagram}>Open @{igUser} on Instagram ↗</a>
+          </div>
+          <a class="jn-open" href={site.links.instagram}>Follow on Instagram <span aria-hidden="true">↗</span></a>
+        </figure>
+
+        <div class="jn-side">
+          <div class="jn-discord" data-reveal>
+            <div>
+              <p class="jn-k">Discord</p>
+              <p class="jn-discord-t">Where everything gets announced first: workdays, events, project applications and pop-up socials.</p>
+            </div>
+            <a class="sg-btn sg-btn-solid" href={site.links.discord}>Join our Discord <span aria-hidden="true">→</span></a>
+          </div>
+
+          <figure class="jn-window" data-reveal>
+            <figcaption class="jn-bar">
+              <span class="jn-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="jn-title">TikTok · @{ttUser}</span>
+              <span class="jn-tag">Just for fun</span>
+            </figcaption>
+            <div class="jn-frame jn-frame-tt" data-embed="tiktok" data-src={`https://www.tiktok.com/embed/@${ttUser}`}>
+              <a class="jn-fallback" href={site.links.tiktok}>Open @{ttUser} on TikTok ↗</a>
+            </div>
+            <a class="jn-open" href={site.links.tiktok}>Follow on TikTok <span aria-hidden="true">↗</span></a>
+          </figure>
+          <p class="jn-mail">Anything else? <a href={`mailto:${site.email}`}>Email us</a>.</p>
         </div>
       </div>
-      <div class="bp-photos bp-photos-solo">
-        <Photo file="join-cntc-2025-smiles.jpg" sizes="(max-width: 760px) 92vw, 880px" alt="Two Triton NeuroTech members smile arm in arm in front of the CNTC backdrop at the California Neurotechnology Conference 2025." />
+
+
+      <div class="bp-photos">
+        <Photo wide file="join-board-carrying-hansel.jpg" position="50% 32%" alt="Five Triton NeuroTech officers grin outside Franklin Antonio Hall while carrying a sixth, who lies across their arms flashing a peace sign." />
       </div>
     </div>
   </section>
   <NextPage slug="join" />
 </Layout>
+
+<script>
+  // The Instagram and TikTok embeds load only when they scroll into view, so they
+  // cost nothing until someone gets there.
+  function load(el: HTMLElement) {
+    const f = document.createElement('iframe');
+    f.src = el.dataset.src!;
+    f.title = el.dataset.embed === 'tiktok' ? 'Latest TikTok videos' : 'Latest Instagram posts';
+    f.loading = 'lazy';
+    el.replaceChildren(f);
+  }
+  const io = new IntersectionObserver(
+    (es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      load(e.target as HTMLElement);
+    }),
+    { rootMargin: '300px' },
+  );
+  document.querySelectorAll<HTMLElement>('[data-embed]').forEach((el) => io.observe(el));
+</script>
+
+<style>
+  .jn-side {
+    display: grid;
+    gap: clamp(16px, 2vw, 24px);
+  }
+  .jn-discord {
+    display: grid;
+    justify-items: start;
+    gap: 18px;
+    padding: clamp(20px, 2.2vw, 28px);
+    border-radius: 16px;
+    background: var(--paper-blue);
+  }
+  .jn-k {
+    margin: 0 0 6px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pink-text);
+  }
+  .jn-discord-t {
+    margin: 0;
+    max-width: 46ch;
+    font: 400 clamp(19px, 1.7vw, 24px) / 1.3 var(--serif);
+    color: var(--ink);
+  }
+
+  .jn-feeds {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: clamp(16px, 2vw, 28px);
+    margin-top: clamp(32px, 4vw, 56px);
+    align-items: start;
+  }
+  .jn-window {
+    margin: 0;
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    overflow: hidden;
+    background: #fff;
+  }
+  .jn-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper-blue);
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .jn-dots {
+    display: flex;
+    gap: 5px;
+  }
+  .jn-dots i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--rule);
+  }
+  .jn-title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .jn-live,
+  .jn-tag {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pink-text);
+    white-space: nowrap;
+  }
+  .jn-live span {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: var(--pink);
+    animation: jn-pulse 2s ease-in-out infinite;
+  }
+  @keyframes jn-pulse {
+    50% { opacity: 0.3; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .jn-live span { animation: none; }
+  }
+  .jn-frame {
+    display: grid;
+    place-items: center;
+    height: clamp(460px, 48vw, 620px);
+    overflow: auto;
+  }
+  .jn-frame :global(iframe) {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+  .jn-frame-tt {
+    height: 345px;
+    overflow: hidden;
+  }
+  .jn-fallback {
+    color: var(--ink-2);
+    font-size: 15px;
+  }
+  .jn-open {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-top: 1px solid var(--rule);
+    font-size: 15px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .jn-open:hover {
+    color: var(--pink-text);
+  }
+  .sg .jn-mail {
+    margin: 0;
+    color: var(--text);
+  }
+  .jn-mail a {
+    color: var(--ink);
+    text-decoration-color: var(--pink);
+    text-underline-offset: 3px;
+  }
+  @media (max-width: 860px) {
+    .jn-feeds { grid-template-columns: 1fr; }
+  }
+</style>
