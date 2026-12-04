@@ -3,8 +3,8 @@
   "timeZone": "America/Los_Angeles",
   "items": [
     {
-      "id": "seed0000000040008000000000000005",
-      "title": "Winter Project Application Release",
+      "id": "420024ba8e358094b46dd2d3b3876941",
+      "title": "Project Apps Open",
       "type": "deadline",
       "start": "2026-12-03",
       "end": null,
@@ -12,8 +12,8 @@
       "tentative": false
     },
     {
-      "id": "seed0000000040008000000000000008",
-      "title": "Bingo Board scavenger hunt",
+      "id": "41f024ba8e3580d69b3bfdcc8869aec2",
+      "title": "Task Master",
       "type": "event",
       "start": "2027-01-09",
       "end": null,
@@ -21,17 +21,17 @@
       "tentative": false
     },
     {
-      "id": "seed0000000040008000000000000010",
-      "title": "GBM",
+      "id": "41f024ba8e3580ffb044c9ed54e996e1",
+      "title": "Winter GBM",
       "type": "event",
-      "start": "2027-01-12T16:30:00-08:00",
-      "end": "2027-01-12T19:30:00-08:00",
-      "allDay": false,
+      "start": "2027-01-12",
+      "end": null,
+      "allDay": true,
       "tentative": false
     },
     {
-      "id": "seed0000000040008000000000000011",
-      "title": "Project Deadline",
+      "id": "41f024ba8e358045a1ecf989f6363bf0",
+      "title": "Project Apps Close",
       "type": "deadline",
       "start": "2027-01-14",
       "end": null,
@@ -39,7 +39,7 @@
       "tentative": false
     },
     {
-      "id": "seed0000000040008000000000000013",
+      "id": "420024ba8e35804e9cc7c05f743f7c26",
       "title": "Movie Night",
       "type": "event",
       "start": "2027-01-26",
@@ -48,8 +48,8 @@
       "tentative": false
     },
     {
-      "id": "seed0000000040008000000000000015",
-      "title": "HACKATHON",
+      "id": "420024ba8e35807e85d0dd51bdc67080",
+      "title": "Hackathon",
       "type": "event",
       "start": "2027-02-06",
       "end": "2027-02-07",
@@ -57,8 +57,8 @@
       "tentative": false
     },
     {
-      "id": "seed0000000040008000000000000017",
-      "title": "Project Teams Dinner",
+      "id": "420024ba8e35800d9b5bc1ebfa692001",
+      "title": "Teams Dinner",
       "type": "event",
       "start": "2027-02-10",
       "end": null,
@@ -66,7 +66,7 @@
       "tentative": false
     },
     {
-      "id": "seed0000000040008000000000000018",
+      "id": "420024ba8e358090a325ed1c254ad241",
       "title": "Grad Student Panel",
       "type": "event",
       "start": "2027-02-17",
@@ -75,8 +75,8 @@
       "tentative": false
     },
     {
-      "id": "seed0000000040008000000000000019",
-      "title": "Project Poster Due",
+      "id": "420024ba8e35801584ffebe4c46c7d99",
+      "title": "Posters Due",
       "type": "deadline",
       "start": "2027-02-20",
       "end": null,
@@ -84,8 +84,8 @@
       "tentative": false
     },
     {
-      "id": "seed0000000040008000000000000020",
-      "title": "Winter Project Symposium",
+      "id": "420024ba8e3580ca8e25cf7968ca9f97",
+      "title": "Symposium",
       "type": "event",
       "start": "2027-03-01",
       "end": null,

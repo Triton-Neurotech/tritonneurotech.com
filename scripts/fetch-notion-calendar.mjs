@@ -125,11 +125,14 @@ function normalize(pages) {
 
 const nextDay = (ymd) => new Date(Date.parse(`${ymd}T00:00:00Z`) + 864e5).toISOString().slice(0, 10);
 
+// "Hackathon (Day 2)" continues "Hackathon".
+const baseTitle = (t) => t.replace(/\s*\((day|part)\s*\d+\)$/i, '');
+
 // Same name + type, all-day, and starting the day after the previous one ends -> one range.
 function mergeRuns(items) {
   const out = [];
   for (const e of items) {
-    const prev = out.findLast((p) => p.allDay && e.allDay && p.title === e.title && p.type === e.type);
+    const prev = out.findLast((p) => p.allDay && e.allDay && baseTitle(p.title) === baseTitle(e.title) && p.type === e.type);
     if (prev && nextDay(prev.end ?? prev.start) === e.start) {
       prev.end = e.end ?? e.start;
       continue;
