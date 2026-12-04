@@ -1,0 +1,207 @@
+---
+// Month grid of the Notion calendar (desktop only; phones get CalendarList).
+// Without JS every month shows stacked; with JS one month shows at a time,
+// starting on the current month.
+import { months, monthName, laDate, whenText, firstDay, clock } from '../lib/calendar';
+
+const all = months();
+const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const today = laDate();
+---
+{all.length > 0 && (
+  <div class="tm" data-cal-months>
+    <div class="tm-nav" hidden>
+      <button type="button" class="btn" data-step="-1" aria-label="Previous month">←</button>
+      <p class="tm-title" aria-live="polite"></p>
+      <button type="button" class="btn" data-step="1" aria-label="Next month">→</button>
+    </div>
+    {all.map((m) => (
+      <section class="tm-month" data-ym={m.ym}>
+        <h3 class="tm-heading">{monthName(m.ym)}</h3>
+        <table class="tm-grid">
+          <thead>
+            <tr>{weekdays.map((w) => <th scope="col">{w}</th>)}</tr>
+          </thead>
+          <tbody>
+            {m.weeks.map((week) => (
+              <tr>
+                {week.map((d) => (
+                  <td class:list={[{ 'tm-out': !d.inMonth, 'tm-today': d.date === today }]} data-date={d.date}>
+                    <span class="tm-day">{Number(d.date.slice(8))}</span>
+                    {d.inMonth && d.items.length > 0 && (
+                      <ul>
+                        {d.items.map((e) => (
+                          <li class={`tm-chip tm-${e.type}`} title={[e.title, whenText(e)].filter(Boolean).join(', ')}>
+                            {e.type === 'deadline' && <span class="tm-tag">Due</span>}
+                            {!e.allDay && firstDay(e) === d.date && <span class="tm-time">{clock(e.start)}</span>}
+                            {e.title}{e.tentative && '?'}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+    ))}
+    <p class="tm-key"><span class="tm-chip tm-event">Event</span> <span class="tm-chip tm-deadline"><span class="tm-tag">Due</span>Deadline</span></p>
+  </div>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-cal-months]').forEach((root) => {
+    const today = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit',
+    }).format(new Date());
+    const months = [...root.querySelectorAll<HTMLElement>('.tm-month')];
+    const nav = root.querySelector<HTMLElement>('.tm-nav')!;
+    const title = nav.querySelector('.tm-title')!;
+    const [prev, next] = nav.querySelectorAll('button');
+    root.querySelectorAll('.tm-today').forEach((td) => td.classList.remove('tm-today'));
+    root.querySelector(`td[data-date="${today}"]:not(.tm-out)`)?.classList.add('tm-today');
+
+    // Open on this month, or the next month that has something, or the last one.
+    const ym = today.slice(0, 7);
+    let i = months.findIndex((m) => m.dataset.ym! >= ym);
+    if (i < 0) i = months.length - 1;
+
+    const show = () => {
+      months.forEach((m, j) => (m.hidden = j !== i));
+      title.textContent = months[i].querySelector('.tm-heading')!.textContent;
+      prev.disabled = i === 0;
+      next.disabled = i === months.length - 1;
+    };
+    nav.hidden = false;
+    root.classList.add('tm-js');
+    prev.addEventListener('click', () => { i = Math.max(0, i - 1); show(); });
+    next.addEventListener('click', () => { i = Math.min(months.length - 1, i + 1); show(); });
+    show();
+  });
+</script>
+
+<style>
+  .tm-nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .tm-nav[hidden] {
+    display: none;
+  }
+  .tm-nav .btn:disabled {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  .tm-title,
+  .tm-heading {
+    font: 400 clamp(24px, 2.4vw, 32px) / 1.1 var(--serif);
+    color: var(--ink);
+    margin: 0;
+    min-width: 10ch;
+    text-align: center;
+  }
+  .tm-heading {
+    text-align: left;
+    margin: 32px 0 12px;
+  }
+  .tm-js .tm-heading {
+    display: none;
+  }
+  .tm-month[hidden] {
+    display: none;
+  }
+  .tm-grid {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    background: #fff;
+    border: 1px solid var(--rule);
+  }
+  .tm-grid th {
+    padding: 8px;
+    font: 400 13px / 1 var(--read, serif);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    text-align: left;
+    border-bottom: 1px solid var(--rule);
+  }
+  .tm-grid td {
+    height: 104px;
+    padding: 6px;
+    vertical-align: top;
+    border: 1px solid var(--rule-soft);
+  }
+  .tm-out {
+    background: var(--paper-2);
+  }
+  .tm-out .tm-day {
+    color: var(--ink-3);
+    opacity: 0.5;
+  }
+  .tm-day {
+    display: inline-block;
+    min-width: 26px;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+  .tm-today .tm-day {
+    background: var(--pink);
+    color: #fff;
+    border-radius: 999px;
+    text-align: center;
+  }
+  .tm-grid ul {
+    list-style: none;
+    margin: 4px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 3px;
+  }
+  .tm-chip {
+    display: block;
+    padding: 2px 6px;
+    font-size: 13px;
+    line-height: 1.3;
+    border-radius: 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tm-event {
+    background: var(--blue-wash);
+    color: var(--accent-blue);
+  }
+  .tm-deadline {
+    background: var(--pink-wash);
+    color: var(--pink-text);
+    box-shadow: inset 2px 0 0 var(--pink);
+  }
+  .tm-tag {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-right: 5px;
+  }
+  .tm-time {
+    margin-right: 5px;
+    opacity: 0.8;
+  }
+  .tm-key {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .tm-key .tm-chip {
+    display: inline-block;
+  }
+  @media (max-width: 760px) {
+    .tm {
+      display: none;
+    }
+  }
+</style>

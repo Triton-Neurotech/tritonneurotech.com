@@ -6,15 +6,13 @@ import Layout from '../designs/blueprint/components/Layout.astro';
 import PageHead from '../designs/blueprint/components/PageHead.astro';
 import SubHead from '../designs/blueprint/components/SubHead.astro';
 import NextPage from '../designs/blueprint/components/NextPage.astro';
-import EventList from '../components/EventList.astro';
+import CalendarList from '../components/CalendarList.astro';
+import CalendarMonths from '../components/CalendarMonths.astro';
 import { page, fmtDate } from '../designs/blueprint/pages';
 const p = page('calendar');
-const { id: calId, timeZone } = site.calendar;
-const embed = calId
-  ? `https://calendar.google.com/calendar/embed?${new URLSearchParams({ src: calId, ctz: timeZone, mode: 'MONTH', showTitle: '0', showPrint: '0', showTz: '0', wkst: '1' })}`
-  : '';
-const googleAdd = calId ? `https://calendar.google.com/calendar/u/0/r?cid=${encodeURIComponent(calId)}` : '';
-const ics = calId ? `https://calendar.google.com/calendar/ical/${encodeURIComponent(calId)}/public/basic.ics` : '';
+// Events and deadlines come from the club's Notion calendar (docs/notion-calendar.md).
+const feed = new URL('/calendar.ics', Astro.site).href.replace(/^https?:/, 'webcal:');
+const googleAdd = `https://calendar.google.com/calendar/r?cid=${encodeURIComponent(feed)}`;
 const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data.date);
 const lead = news[0];
 const { Content: LeadContent } = lead ? await render(lead) : { Content: null };
@@ -26,13 +24,12 @@ const { Content: LeadContent } = lead ? await render(lead) : { Content: null };
       <div class="sg-news bp-cal">
         <section class="bp-cal-list" aria-labelledby="up-h" data-reveal>
           <h2 id="up-h" class="sg-kicker">Coming up</h2>
-          <EventList limit={8} />
-          {calId && (
-            <p class="bp-cal-sub">
-              <a class="btn btn-ink" href={googleAdd}>Add to Google Calendar</a>
-              <a class="btn" href={ics.replace(/^https:/, 'webcal:')}>Apple or Outlook</a>
-            </p>
-          )}
+          <CalendarList />
+          <p class="bp-cal-sub">
+            <a class="btn btn-ink" href={googleAdd}>Add to Google Calendar</a>
+            <a class="btn" href={feed}>Apple or Outlook</a>
+            <a class="btn" href="/calendar.ics" download>Download .ics</a>
+          </p>
         </section>
         <aside class="sg-standing" data-reveal>
           <div class="sg-standing-box">
@@ -47,11 +44,9 @@ const { Content: LeadContent } = lead ? await render(lead) : { Content: null };
           </ul>
         </aside>
       </div>
-      {embed && (
-        <div class="bp-cal-month" data-reveal>
-          <iframe src={embed} title="Triton NeuroTech Google Calendar, month view" loading="lazy"></iframe>
-        </div>
-      )}
+      <div class="bp-cal-month" data-reveal>
+        <CalendarMonths />
+      </div>
       <div class="bp-photos">
         <Photo wide file="olympics-fall-2026-full-club-golden-hour.jpg" position="50% 68%" alt="About forty-five students pose together on the sand at La Jolla Shores in warm late-afternoon light, with Scripps Pier, palm trees and a yellow lifeguard tower behind them." />
       </div>
