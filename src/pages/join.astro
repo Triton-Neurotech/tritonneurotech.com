@@ -5,26 +5,21 @@ import Layout from '../designs/blueprint/components/Layout.astro';
 import PageHead from '../designs/blueprint/components/PageHead.astro';
 import NextPage from '../designs/blueprint/components/NextPage.astro';
 import { page } from '../designs/blueprint/pages';
+import Icon from '../components/Icon.astro';
 const p = page('join');
 const igUser = site.links.instagram.replace(/\/$/, '').split('/').pop();
 const ttUser = site.links.tiktok.split('@').pop();
+const socials = [
+  { name: 'Instagram', sub: `@${igUser}`, href: site.links.instagram, icon: 'instagram' as const },
+  { name: 'Discord', sub: 'Announcements and chat', href: site.links.discord, icon: 'discord' as const },
+  { name: 'TikTok', sub: `@${ttUser}, just for fun`, href: site.links.tiktok, icon: 'tiktok' as const },
+];
 ---
 <Layout title="Join" current="join">
   <section class="sg-chapter sg-join">
     <div class="sg-wrap">
       <PageHead p={p} />
       <p class="sg-join-big" data-reveal>Keep an eye on our <span class="sg-loop-word">Instagram</span> and Discord.</p>
-
-      <div class="jn-discord" data-reveal>
-        <div>
-          <p class="jn-k">Discord</p>
-          <p class="jn-discord-t">Where everything gets announced first: workdays, events, project applications and pop-up socials.</p>
-        </div>
-        <div class="jn-actions">
-          <a class="sg-btn sg-btn-solid" href={site.links.discord}>Join our Discord <span aria-hidden="true">→</span></a>
-          <a class="jn-mail" href={`mailto:${site.email}`}>or email us</a>
-        </div>
-      </div>
 
       <div class="jn-feeds">
         <figure class="jn-window jn-window-ig" data-reveal>
@@ -36,22 +31,29 @@ const ttUser = site.links.tiktok.split('@').pop();
           <div class="jn-frame jn-frame-ig" data-embed="instagram" data-src={`https://www.instagram.com/${igUser}/embed/`}>
             <a class="jn-fallback" href={site.links.instagram}>Open @{igUser} on Instagram ↗</a>
           </div>
-          <a class="jn-open" href={site.links.instagram}>Follow on Instagram <span aria-hidden="true">↗</span></a>
         </figure>
 
-          <figure class="jn-window" data-reveal>
-            <figcaption class="jn-bar">
-              <span class="jn-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="jn-title">TikTok · @{ttUser}</span>
-              <span class="jn-tag">Just for fun</span>
-            </figcaption>
-            <div class="jn-frame jn-frame-tt" data-embed="tiktok" data-src={`https://www.tiktok.com/embed/@${ttUser}`}>
-              <a class="jn-fallback" href={site.links.tiktok}>Open @{ttUser} on TikTok ↗</a>
-            </div>
-            <a class="jn-open" href={site.links.tiktok}>Follow on TikTok <span aria-hidden="true">↗</span></a>
-          </figure>
+        <div class="jn-discord" data-reveal>
+          <p class="jn-k">Discord</p>
+          <p class="jn-discord-t">Where everything gets announced first: workdays, events, project applications and pop-up socials.</p>
+          <div class="jn-actions">
+            <a class="sg-btn sg-btn-solid" href={site.links.discord}>Join our Discord <span aria-hidden="true">→</span></a>
+            <a class="jn-mail" href={`mailto:${site.email}`}>or email us</a>
+          </div>
+        </div>
       </div>
 
+      <ul class="jn-socials" data-reveal>
+        {socials.map((x) => (
+          <li>
+            <a href={x.href}>
+              <span class="jn-social-ico"><Icon name={x.icon} size={30} /></span>
+              <span class="jn-social-name">{x.name}</span>
+              <span class="jn-social-sub">{x.sub}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
 
       <div class="bp-photos">
         <Photo wide file="join-board-carrying-hansel.jpg" position="50% 32%" alt="Five Triton NeuroTech officers grin outside Franklin Antonio Hall while carrying a sixth, who lies across their arms flashing a peace sign." />
@@ -67,7 +69,7 @@ const ttUser = site.links.tiktok.split('@').pop();
   function load(el: HTMLElement) {
     const f = document.createElement('iframe');
     f.src = el.dataset.src!;
-    f.title = el.dataset.embed === 'tiktok' ? 'Latest TikTok videos' : 'Latest Instagram posts';
+    f.title = 'Latest Instagram posts';
     f.loading = 'lazy';
     f.setAttribute('scrolling', 'no');
     el.replaceChildren(f);
@@ -84,23 +86,26 @@ const ttUser = site.links.tiktok.split('@').pop();
 </script>
 
 <style>
-  /* Discord: a full-width banner, text left, actions right */
+  /* Instagram (left) sets the row height; the Discord card stretches to match. */
+  .jn-feeds {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: clamp(16px, 2vw, 28px);
+    margin-top: clamp(32px, 4vw, 56px);
+    align-items: stretch;
+  }
+
   .jn-discord {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px 40px;
-    margin-top: clamp(32px, 4vw, 56px);
-    padding: clamp(24px, 2.6vw, 36px);
+    flex-direction: column;
+    justify-content: center;
+    gap: 22px;
+    padding: clamp(24px, 3vw, 44px);
     border-radius: 14px;
     background: var(--paper-blue);
   }
-  .jn-discord > div:first-child {
-    flex: 1 1 420px;
-  }
   .jn-k {
-    margin: 0 0 8px;
+    margin: 0;
     font-size: 15px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -108,8 +113,7 @@ const ttUser = site.links.tiktok.split('@').pop();
   }
   .jn-discord-t {
     margin: 0;
-    max-width: 34ch;
-    font: 400 clamp(24px, 2.1vw, 30px) / 1.25 var(--serif);
+    font: 400 clamp(24px, 2.2vw, 32px) / 1.25 var(--serif);
     color: var(--ink);
   }
   .jn-actions {
@@ -125,18 +129,6 @@ const ttUser = site.links.tiktok.split('@').pop();
     text-underline-offset: 3px;
   }
 
-  /* Instagram + TikTok. TikTok's embed is a fixed 400px tall; Instagram's is a
-     126px header plus two rows of three square posts, so a 411px-wide Instagram
-     window comes out the same height. */
-  .jn-feeds {
-    display: grid;
-    grid-template-columns: 411px minmax(0, 1fr);
-    gap: clamp(16px, 2vw, 28px);
-    margin-top: clamp(16px, 2vw, 28px);
-    align-items: start;
-  }
-
-  /* the two feed windows */
   .jn-window {
     display: flex;
     flex-direction: column;
@@ -173,8 +165,7 @@ const ttUser = site.links.tiktok.split('@').pop();
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .jn-live,
-  .jn-tag {
+  .jn-live {
     font-size: 13px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -196,11 +187,17 @@ const ttUser = site.links.tiktok.split('@').pop();
   @media (prefers-reduced-motion: reduce) {
     .jn-live span { animation: none; }
   }
+  /* Instagram's profile embed: a 126px header plus two rows of three square posts */
+  .jn-window-ig {
+    container-type: inline-size;
+  }
   .jn-frame {
-    flex: 1;
     display: grid;
     place-items: center;
     overflow: hidden;
+  }
+  .jn-frame-ig {
+    height: calc(126px + 66.7cqw);
   }
   .jn-frame :global(iframe) {
     width: 100%;
@@ -208,35 +205,61 @@ const ttUser = site.links.tiktok.split('@').pop();
     border: 0;
     display: block;
   }
-  /* Instagram's profile embed is a 126px header plus two rows of three square posts */
-  .jn-window-ig {
-    container-type: inline-size;
-  }
-  .jn-frame-ig {
-    flex: none;
-    height: calc(126px + 66.7cqw);
-  }
-  .jn-frame-tt {
-    flex: none;
-    height: 400px;
-  }
   .jn-fallback {
     color: var(--ink-2);
     font-size: 17px;
   }
-  .jn-open {
-    display: flex;
-    justify-content: space-between;
-    padding: 12px 16px;
-    border-top: 1px solid var(--rule);
-    font-size: 17px;
+
+  /* logo links */
+  .jn-socials {
+    list-style: none;
+    margin: clamp(20px, 2.4vw, 32px) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(12px, 1.6vw, 20px);
+  }
+  .jn-socials a {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 16px;
+    align-items: center;
+    padding: 18px 20px;
+    border: 1px solid var(--rule);
+    border-radius: 14px;
     color: var(--ink);
     text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
   }
-  .jn-open:hover {
-    color: var(--pink-text);
+  .jn-socials a:hover {
+    border-color: var(--pink);
+    background: var(--pink-wash, #fdf0f6);
+  }
+  .jn-social-ico {
+    grid-row: 1 / 3;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--paper-blue);
+    color: var(--ink);
+    transition: color 0.2s, background 0.2s;
+  }
+  .jn-socials a:hover .jn-social-ico {
+    background: var(--pink);
+    color: #fff;
+  }
+  .jn-social-name {
+    font: 400 22px / 1.1 var(--serif);
+  }
+  .jn-social-sub {
+    font-size: 15px;
+    color: var(--ink-3);
   }
   @media (max-width: 860px) {
     .jn-feeds { grid-template-columns: 1fr; }
+    .jn-socials { grid-template-columns: 1fr; }
   }
 </style>
