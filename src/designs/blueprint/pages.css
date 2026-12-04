@@ -1318,3 +1318,62 @@ html.loader-on body .loader .loader-mark {
   color: var(--ink-2);
   font-size: 13px;
 }
+
+/* project cards: a photo fills the plate; a diagram sits on the paper */
+.sg-card-plate.has-img {
+  padding: 0;
+}
+.sg-card-plate .plate-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease);
+}
+.sg-card-plate.is-diagram .plate-img {
+  inset: 14% 3% 4% 26%;
+  width: 71%;
+  height: 82%;
+  object-fit: contain;
+}
+.sg-card a:hover .sg-card-plate.has-img:not(.is-diagram) .plate-img {
+  transform: scale(1.03);
+}
+.sg-card-plate.has-img > .plate-status,
+.sg-card-plate.has-img > .plate-foot {
+  position: absolute;
+  left: var(--s-4);
+  right: var(--s-4);
+}
+.sg-card-plate.has-img > .plate-status {
+  top: var(--s-4);
+  right: auto;
+}
+.sg-card-plate.has-img > .plate-foot {
+  bottom: var(--s-3);
+}
+/* labels stay legible on photos */
+.sg-card-plate.has-img:not(.is-diagram) > .plate-status {
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+}
+.sg-card-plate.has-img:not(.is-diagram)::after {
+  content: '';
+  position: absolute;
+  inset: 55% 0 0;
+  background: linear-gradient(transparent, rgba(10, 24, 44, 0.55));
+  pointer-events: none;
+}
+.sg-card-plate.has-img:not(.is-diagram) > .plate-foot {
+  z-index: 1;
+  color: #fff;
+}
+.sg-card-plate.has-img:not(.is-diagram) .plate-n,
+.sg-card-plate.has-img:not(.is-diagram) .plate-kind {
+  color: #fff;
+}
+.sg-card-plate.has-img:not(.is-diagram)::before {
+  display: none;
+}

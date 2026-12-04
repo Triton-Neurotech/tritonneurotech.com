@@ -6,6 +6,7 @@ kind: research
 tracks: [EEG, ML]
 summary: "Do local learning rules make vision networks more brain-like? Comparing CNNs trained three ways against human EEG responses to the same images."
 team: [Amartya Raybo Ghosh, Sanaa Taneja]
+image: ./images/bioplausible-diagram.svg
 ---
 
 ## The question

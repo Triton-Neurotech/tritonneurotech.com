@@ -6,6 +6,7 @@ kind: build
 tracks: [EMG, ML, Hardware]
 summary: "Reconstructing a continuous 3D hand pose from forearm sEMG, then using it to drive an extra robotic limb worn alongside your own two."
 team: [Vilem Olmstead (Software lead), Aaran Kyros (Hardware lead)]
+image: ./images/third-arm-neural-band-pcb.jpg
 ---
 
 ## The idea

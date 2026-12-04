@@ -1,6 +1,7 @@
 ---
 // This year's project teams only. Past projects will get their own archive later.
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import Photo from '../../designs/blueprint/components/Photo.astro';
 import Layout from '../../designs/blueprint/components/Layout.astro';
 import PageHead from '../../designs/blueprint/components/PageHead.astro';
@@ -46,9 +47,13 @@ let n = 0;
               return (
                 <li class="sg-card no-img" data-reveal>
                   <a href={`/projects/${x.id}/`}>
-                    <div class="sg-card-plate">
+                    <div class:list={['sg-card-plate', { 'has-img': x.data.image, 'is-diagram': x.data.image?.format === 'svg' }]}>
+                      {x.data.image ? (
+                        <Image class="plate-img" src={x.data.image} alt="" widths={[480, 800, 1200]} sizes="(max-width: 760px) 92vw, 46vw" quality={82} />
+                      ) : (
+                        <svg viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d={wavePath(x.id, x.data.tracks.length)} /></svg>
+                      )}
                       <span class="plate-status">On the bench</span>
-                      <svg viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d={wavePath(x.id, x.data.tracks.length)} /></svg>
                       <span class="plate-foot"><span class="plate-n">{pad(n)}</span><span class="plate-kind">{x.data.tracks.join(' / ')}</span></span>
                     </div>
                     <h3 class="sg-card-title">{x.data.title}</h3>
@@ -63,9 +68,9 @@ let n = 0;
           </ol>
           {gi === 0 && (
             <div class="bp-photos bp-photo-mosaic">
-              <Photo file="project-robotic-hand-wiring.jpg" sizes="(max-width: 760px) 92vw, 56vw" alt="A student wires servo cables from a microcontroller into a robotic hand on a lab bench." />
-              <Photo file="project-team-wiring-bench.jpg" sizes="(max-width: 760px) 46vw, 28vw" alt="Four students gather at a lab bench, stripping wires and testing a circuit with a multimeter." />
-              <Photo file="project-rover-and-laptops.jpg" sizes="(max-width: 760px) 46vw, 28vw" alt="Three students work at a table of laptops and cables beside a small tracked robot rover." />
+              <Photo file="project-2026-camera-rig-build.jpg" position="50% 40%" sizes="(max-width: 760px) 92vw, 56vw" alt="Robotic Arm team members assemble the wooden frame of their hand-tracking camera rig." />
+              <Photo file="project-2026-emg-data-review.jpg" position="50% 55%" sizes="(max-width: 760px) 46vw, 28vw" alt="A member reviews live EMG plots on a laptop and a big lab screen during a Soft-Exosuit workday." />
+              <Photo file="project-2026-cutting-rig-wood.jpg" position="50% 45%" sizes="(max-width: 760px) 46vw, 28vw" alt="Cutting lumber for the camera rig at a miter saw, ear protection on." />
             </div>
           )}
         </>

@@ -6,6 +6,7 @@ kind: build
 tracks: [EMG, ML, Hardware]
 summary: A low-cost, fabric-based glove that helps move the fingers and wrist for rehabilitation, triggered by muscle signals from the forearm.
 team: [Tristan Lee (Software lead), Hriday Somaiya (Hardware lead)]
+image: ./images/exosuit-wristband-emg.jpg
 ---
 
 ## The idea
