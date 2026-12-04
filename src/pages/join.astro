@@ -27,19 +27,21 @@ const ttUser = site.links.tiktok.split('@').pop();
           </div>
         </figure>
 
-        <div class="jn-discord" data-reveal>
-          <p class="jn-k">Discord</p>
-          <p class="jn-discord-t">Where everything gets announced first: workdays, events, project applications and pop-up socials.</p>
-          <div class="jn-actions">
-            <a class="sg-btn sg-btn-solid" href={site.links.discord}>Join our Discord <span aria-hidden="true">→</span></a>
-            <a class="jn-mail" href={`mailto:${site.email}`}>or email us</a>
+        <div class="jn-side">
+          <div class="jn-discord" data-reveal>
+            <p class="jn-k">Discord</p>
+            <p class="jn-discord-t">Where everything gets announced first: workdays, events, project applications and pop-up socials.</p>
+            <div class="jn-actions">
+              <a class="sg-btn sg-btn-solid" href={site.links.discord}>Join our Discord <span aria-hidden="true">→</span></a>
+              <a class="jn-mail" href={`mailto:${site.email}`}>or email us</a>
+            </div>
+          </div>
+          <div class="jn-photo">
+            <Photo file="join-board-carrying-hansel.jpg" position="50% 40%" sizes="(max-width: 860px) 92vw, 46vw" alt="Five Triton NeuroTech officers grin outside Franklin Antonio Hall while carrying a sixth, who lies across their arms flashing a peace sign." />
           </div>
         </div>
       </div>
 
-      <div class="bp-photos">
-        <Photo wide file="join-board-carrying-hansel.jpg" position="50% 32%" alt="Five Triton NeuroTech officers grin outside Franklin Antonio Hall while carrying a sixth, who lies across their arms flashing a peace sign." />
-      </div>
     </div>
   </section>
   <NextPage slug="join" />
@@ -71,18 +73,35 @@ const ttUser = site.links.tiktok.split('@').pop();
   /* Instagram (left) sets the row height; the Discord card stretches to match. */
   .jn-feeds {
     display: grid;
-    grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(16px, 2vw, 28px);
     margin-top: clamp(32px, 4vw, 56px);
     align-items: stretch;
   }
 
+  .jn-side {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: clamp(16px, 2vw, 28px);
+    min-height: 0;
+  }
+  /* the photo fills whatever height is left under the Discord card */
+  .jn-photo {
+    position: relative;
+    min-height: 220px;
+  }
+  .jn-photo :global(.bp-photo) {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+    height: 100%;
+  }
   .jn-discord {
     display: flex;
     flex-direction: column;
     justify-content: center;
     gap: 22px;
-    padding: clamp(24px, 3vw, 44px);
+    padding: clamp(22px, 2.4vw, 32px);
     border-radius: 14px;
     background: var(--paper-blue);
   }
@@ -95,7 +114,7 @@ const ttUser = site.links.tiktok.split('@').pop();
   }
   .jn-discord-t {
     margin: 0;
-    font: 400 clamp(24px, 2.2vw, 32px) / 1.25 var(--serif);
+    font: 400 clamp(22px, 1.9vw, 27px) / 1.25 var(--serif);
     color: var(--ink);
   }
   .jn-actions {
