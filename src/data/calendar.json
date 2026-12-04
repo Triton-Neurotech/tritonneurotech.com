@@ -46,51 +46,6 @@
       "end": null,
       "allDay": true,
       "tentative": false
-    },
-    {
-      "id": "420024ba8e35807e85d0dd51bdc67080",
-      "title": "Hackathon",
-      "type": "event",
-      "start": "2027-02-06",
-      "end": "2027-02-07",
-      "allDay": true,
-      "tentative": false
-    },
-    {
-      "id": "420024ba8e35800d9b5bc1ebfa692001",
-      "title": "Teams Dinner",
-      "type": "event",
-      "start": "2027-02-10",
-      "end": null,
-      "allDay": true,
-      "tentative": false
-    },
-    {
-      "id": "420024ba8e358090a325ed1c254ad241",
-      "title": "Grad Student Panel",
-      "type": "event",
-      "start": "2027-02-17",
-      "end": null,
-      "allDay": true,
-      "tentative": false
-    },
-    {
-      "id": "420024ba8e35801584ffebe4c46c7d99",
-      "title": "Posters Due",
-      "type": "deadline",
-      "start": "2027-02-20",
-      "end": null,
-      "allDay": true,
-      "tentative": false
-    },
-    {
-      "id": "420024ba8e3580ca8e25cf7968ca9f97",
-      "title": "Symposium",
-      "type": "event",
-      "start": "2027-03-01",
-      "end": null,
-      "allDay": true,
-      "tentative": false
     }
   ]
 }
