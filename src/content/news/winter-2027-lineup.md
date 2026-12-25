@@ -5,7 +5,7 @@ summary: "Apply to a winter project team by January 14, and kick off the quarter
 cover: project-robotic-hand-wiring.jpg
 ---
 
-Winter project team applications are open now and close Thursday, January 14. The link is on our [Linktree](https://linktr.ee/UCSD_TNT).
+Winter project team applications are open now and close Thursday, January 14. The application can be found on the following [form](https://forms.gle/b2Bs7SDndaVJWh9ZA).
 
 Here's what's tentatively planned for January. Dates may still change:
 
